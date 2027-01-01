@@ -3,7 +3,7 @@
  "lote": 7,
  "nome_pt": "Placas de metacarpo 2,0 mm: reta (4 e 6 furos), colo, rotação, grade e base do polegar",
  "familia_catalogo": "placas_de_metacarpo_e_falange",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_metacarpo_base_polegar_2p0",

@@ -3,7 +3,7 @@
  "lote": 7,
  "nome_pt": "Placas de falange 1,5 mm: reta (4 e 6 furos), T, T pequena, Y, Z, condilar e gancho",
  "familia_catalogo": "placas_de_metacarpo_e_falange",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_falange_T_1p5",

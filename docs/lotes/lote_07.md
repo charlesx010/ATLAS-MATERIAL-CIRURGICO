@@ -1,6 +1,6 @@
 # Lote 07: metacarpo e falange (Fase 3)
 
-**Situação:** em aprovação. Folha de imagens: `previews/folha_lote_07.jpg`.
+**Situação:** aprovado em 01/01/2027. Falange com parafusos corticais de 1,5 mm, sem bloqueio. Folha de imagens: `previews/folha_lote_07.jpg`.
 
 - 14 placas. Metacarpo, 2,0 mm com furos bloqueados: reta (4 e 6 furos), colo, rotação, grade e base do polegar. Falange, 1,5 mm: reta (4 e 6 furos), T, T pequena, Y, Z, condilar e gancho.
 - As placas são moldadas aos ossos do atlas: folga média de 0,2 a 0,8 mm.
