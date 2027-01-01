@@ -9,14 +9,15 @@ RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 def main():
     qual = sys.argv[1] if len(sys.argv) > 1 else "hi"
-    import anatomicas, fios, ombro, parafusos, placas
+    import anatomicas, cotovelo, fios, ombro, parafusos, placas
     alvo = sys.argv[2:]
     if alvo == ["lote_01"]: alvo = parafusos.ids_lote()
     if alvo == ["lote_02"]: alvo = fios.ids_lote()
     if alvo == ["lote_03"]: alvo = placas.ids_lote()
     if alvo == ["lote_04"]: alvo = anatomicas.ids_lote()
+    if alvo == ["lote_06"]: alvo = cotovelo.ids_lote()
     if alvo == ["lote_05"]: alvo = ombro.ids_lote()
-    for pid in (alvo or list(dict.fromkeys([*PECAS, *parafusos.ids_lote(), *fios.ids_lote(), *placas.ids_lote(), *anatomicas.ids_lote(), *ombro.ids_lote()]))):
+    for pid in (alvo or list(dict.fromkeys([*PECAS, *parafusos.ids_lote(), *fios.ids_lote(), *placas.ids_lote(), *anatomicas.ids_lote(), *ombro.ids_lote(), *cotovelo.ids_lote()]))):
         t = time.time()
         f = obter(pid)
         out = os.path.join(RAIZ, "build", qual, pid)

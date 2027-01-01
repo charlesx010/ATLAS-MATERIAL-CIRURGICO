@@ -35,10 +35,10 @@ def _pontos(c, V):
     if "eixo" in c:
         C, T = linha(c, V[:, 0]); N = np.c_[-T[:, 1], T[:, 0]]; h, hx, hy = altura(c, V[:, 0], V[:, 1]); n = np.c_[-hx[:, None] * T - hy[:, None] * N, np.ones(len(V))]; n /= np.linalg.norm(n, axis=1)[:, None]
         p = np.c_[C + N * V[:, 1:2], h] + n * V[:, 2:3]
-        if "rigido" in c:                                               # [s, y1, y2]: além de y2 a peça (gancho) é rígida, presa ao plano da placa em s
-            s0, y1, y2 = c["rigido"]; C0, T0 = linha(c, np.array([s0])); h0, a, _ = altura(c, np.array([s0]), np.array([0.0])); a = a[0]; l = (1 + a * a) ** -.5
+        if "rigido" in c:                                               # [s, y1, y2, x mínimo opcional]: além de y2 a peça (gancho) é rígida, presa ao plano da placa em s
+            s0, y1, y2, *xm = c["rigido"]; C0, T0 = linha(c, np.array([s0])); h0, a, _ = altura(c, np.array([s0]), np.array([0.0])); a = a[0]; l = (1 + a * a) ** -.5
             X = np.r_[T0[0], a] * l; Y = np.r_[-T0[0, 1], T0[0, 0], 0]; Z = np.cross(X, Y); r = np.r_[C0[0], h0[0]] + np.outer(V[:, 0] - s0, X) + np.outer(V[:, 1], Y) + np.outer(V[:, 2], Z)
-            w = np.clip((V[:, 1] - y1) / (y2 - y1), 0, 1); u = np.clip((s0 + 9.5 - V[:, 0]) / 6, 0, 1); w = (w * w * (3 - 2 * w) * u * u * (3 - 2 * u))[:, None]; p = p * (1 - w) + r * w
+            w = np.clip((V[:, 1] - y1) / (y2 - y1), 0, 1); u = np.clip((s0 + 9.5 - V[:, 0]) / 6, 0, 1); w = (w * w * (3 - 2 * w) * u * u * (3 - 2 * u) * (np.clip((V[:, 0] - xm[0]) / 2.5, 0, 1) if xm else 1))[:, None]; p = p * (1 - w) + r * w
         return p
     h, hx, hy = altura(c, V[:, 0], V[:, 1]); n = np.c_[-hx, -hy, np.ones(len(V))]; n /= np.linalg.norm(n, axis=1)[:, None]
     return np.c_[V[:, 0], V[:, 1], h] + n * V[:, 2:3]
@@ -85,8 +85,9 @@ def perfilada(q, pid, esp, blocos, furos, material="titanio", filete=3.0, extra=
             c = placas.furo_dcp(q, esp, 3.05 * k, 1.85 * k, ax * k, 2).translate([x, y, 0]); pos.append(([x, y, esp + .45 * k], [0, 0, 1], "O"))
         else: c = Manifold.cylinder(esp * 4, k, k, 24, True).translate([x, y, 0])
         cort.append(c)
-    m -= Manifold.batch_boolean(cort, m3.OpType.Add)
-    if extra: m += extra(q, esp)
+    if cort: m -= Manifold.batch_boolean(cort, m3.OpType.Add)
+    if extra:
+        x = extra(q, esp); x, mais = x if isinstance(x, tuple) else (x, []); m += x; pos += mais
     ref = .9 if fino else 2.6
     if curva is not None: m = deformar(m, _P(_curvar, curva), ref)
     c = molde(pid); m = moldar(m, c, ref); perfilada.furos = moldar_furos(pos, c, _P(_curvar, curva) if curva is not None else None)

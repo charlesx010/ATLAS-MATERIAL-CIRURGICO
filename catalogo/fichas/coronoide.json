@@ -1,0 +1,46 @@
+{
+ "id": "coronoide",
+ "lote": 6,
+ "nome_pt": "Placa de coronoide",
+ "familia_catalogo": "placa_de_coronoide",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_coronoide"
+ ],
+ "medidas": [
+  {
+   "medida": "desenho",
+   "valor": "apoio anteromedial, furo desviado para o tubérculo sublime, direita e esquerda",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2023/09/Acumed-Surgical-Technique-EN-Elbow-Plating-System-ELB00-05-P.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos",
+   "valor": "5",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "bloqueados 2,4 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura",
+   "valor": "1,6 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimento e largura",
+   "valor": "27 x 19 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

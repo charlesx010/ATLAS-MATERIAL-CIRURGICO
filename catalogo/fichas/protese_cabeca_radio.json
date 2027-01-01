@@ -1,0 +1,50 @@
+{
+ "id": "protese_cabeca_radio",
+ "lote": 6,
+ "nome_pt": "Prótese de cabeça do rádio modular: 20, 22 e 24 mm",
+ "familia_catalogo": "protese_de_cabeca_do_radio",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "protese_cabeca_radio_20",
+  "protese_cabeca_radio_22",
+  "protese_cabeca_radio_24"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetros da cabeça",
+   "valor": "18 a 28 mm; modelos 20, 22 e 24",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/evolve-radial-head-systems/downloads/Evolve-Proline-operative-technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "haste",
+   "valor": "4,5 a 9,5 mm; modelo 6,5",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/evolve-radial-head-systems/downloads/Evolve-Proline-operative-technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "altura da cabeça",
+   "valor": "9,0 a 10,0 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "colar",
+   "valor": "2 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "profundidade da concavidade",
+   "valor": "1,7 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "tamanho na montagem",
+   "valor": "22 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "a cabeça do rádio do atlas mede 23,3 mm"
+  }
+ ]
+}

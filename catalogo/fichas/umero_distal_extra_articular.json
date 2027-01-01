@@ -1,0 +1,39 @@
+{
+ "id": "umero_distal_extra_articular",
+ "lote": 6,
+ "nome_pt": "Placa extra-articular de úmero distal: 7 furos",
+ "familia_catalogo": "placa_extra_articular_de_umero_distal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_umero_distal_extra_articular_7f"
+ ],
+ "medidas": [
+  {
+   "medida": "furos",
+   "valor": "7 na haste e 4 distais",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "3,5 mm; dois 2,7 distais",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "122 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura e largura",
+   "valor": "3,6 e 11,2 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

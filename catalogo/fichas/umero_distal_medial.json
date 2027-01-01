@@ -1,0 +1,50 @@
+{
+ "id": "umero_distal_medial",
+ "lote": 6,
+ "nome_pt": "Placa medial de úmero distal: 3, 5 e 7 furos",
+ "familia_catalogo": "placa_medial_de_umero_distal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_umero_distal_medial_3f",
+  "placa_umero_distal_medial_5f",
+  "placa_umero_distal_medial_7f"
+ ],
+ "medidas": [
+  {
+   "medida": "furos",
+   "valor": "3, 5 e 7 na haste, direita e esquerda",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Distal_Humerus_Plates_Flyer.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "bloqueados 2,7 distais, até 60 mm, e 3,5 na haste",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Distal_Humerus_Plates_Flyer.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "64, 90 e 116 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura",
+   "valor": "2,8 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura",
+   "valor": "10,4 mm na haste",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

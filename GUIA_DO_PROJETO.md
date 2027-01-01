@@ -14,8 +14,9 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 | Lote 03 (placas retas gerais) | Aprovado. Terço de tubo moldado na fíbula, a seu pedido |
 | Lote 04 (rádio distal e punho) | Aprovado, 6 famílias e 13 placas. Guia de corte retirado a seu pedido |
 | Lote 05 (clavícula e ombro) | Aprovado, 5 famílias e 13 placas |
+| Lote 06 (cotovelo) | Em aprovação, 7 famílias e 16 peças |
 | Montagens no osso | Placa de úmero proximal com 12 parafusos, a 8 mm do topo do tubérculo maior; haste cefalomedular no fêmur, toda dentro do osso |
-| Próximo passo | Lote 06: cotovelo. Depois: metacarpo e falange |
+| Próximo passo | Aprovação do lote 06. Depois: metacarpo e falange, ou fêmur proximal e distal |
 
 Peças-piloto: parafuso cortical 3,5, parafuso bloqueado 3,5, placa reta bloqueada 3,5 de 7 furos, placa de úmero proximal (tipo PHILOS), haste cefalomedular curta (tipo PFNA) e afastador de Hohmann.
 
@@ -99,7 +100,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 7. Limites conhecidos
 
-- **Medidas:** 141 têm fonte, 127 estão `a_confirmar` e 23 são decisões de desenho. Cada ficha diz se o documento foi aberto ou se a fonte veio de trecho de busca.
+- **Medidas:** 154 têm fonte, 148 estão `a_confirmar` e 30 são decisões de desenho. Cada ficha diz se o documento foi aberto ou se a fonte veio de trecho de busca.
 - **Atlas completo:** os testes usaram os ossos públicos do atlas. O arquivo principal do Blender ainda não foi testado, por passar do limite do Drive.
 - **Um só esqueleto:** o encaixe vale para os ossos do atlas, não para qualquer paciente.
 - **Conferência de malha:** a placa reta ainda tem 20 triângulos sobrepostos microscópicos, sem efeito visível esperado. O verificador da skill do Blender pode acusar "z-fighting".
@@ -108,7 +109,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 8. Pendências que dependem de você
 
-1. Nenhuma no momento. O lote 06 (cotovelo) está em produção.
+1. Aprovar o lote 06 (cotovelo) e escolher o grupo do lote 07.
 
 ## 9. Estrutura do repositório
 

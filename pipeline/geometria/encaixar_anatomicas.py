@@ -34,18 +34,23 @@ def pegada(mn):
     c = v[t].mean(1); ok = (n[:, 2] < -.75 * np.linalg.norm(n, axis=1)); return c[ok] if ok.sum() > 50 else v
 
 
-def moldar(m, pid, R, o, graus, gerar_plana, folga=.15, suave=1.0, eixo=None, faixa=None, rigido=None):
+def moldar(m, pid, R, o, graus, gerar_plana, folga=.15, suave=1.0, eixo=None, faixa=None, rigido=None, raso=None, arco=None):
     """Ajusta o polinômio por cima do osso: toca sem penetrar e fica o mais perto possível (programação linear)."""
     p = pegada(gerar_plana()); p = p[np.random.default_rng(0).choice(len(p), min(len(p), 900), replace=False)]
     xy = p[:, :2]
     if eixo is not None: C, T = an.linha(dict(eixo=eixo), p[:, 0]); xy = C + np.c_[-T[:, 1], T[:, 0]] * p[:, 1:2]
     if faixa: k = (p[:, 0] >= faixa[0]) & (p[:, 0] <= faixa[1]) & (p[:, 2] > -1) & (np.abs(p[:, 1]) < 9); p, xy = p[k], xy[k]
     z = raios(m, R, o, xy); ok = np.isfinite(z); z = z - p[:, 2]
-    # bordas que passam do osso não puxam a placa: só contam pontos até 4 mm abaixo da mediana local
     x0 = (p[:, 0].min() + p[:, 0].max()) / 2; ex = np.ptp(p[:, 0]) / 2; ey = max(np.ptp(p[:, 1]) / 2, 1); gx, gy = graus
     u, v = (p[:, 0] - x0) / ex, p[:, 1] / ey; B = np.stack([u ** i * v ** j for i in range(gx + 1) for j in range(gy + 1)], 1)
-    A, h = B[ok], z[ok]; c = A.mean(0); esc = np.array([1e-3 * suave * (i + j) ** 2 for i in range(gx + 1) for j in range(gy + 1)]); k = len(c)
-    r = linprog(np.r_[c + esc, -c + esc], A_ub=np.hstack([-A, A]), b_ub=-(h + folga), bounds=[(0, None)] * (2 * k))
+    A, h = B[ok], z[ok]; perto = np.ones(len(h), bool)
+    if raso:                                                            # bordas que passam do osso não puxam a placa: fora da conta quem está raso mm abaixo do ponto mais alto da mesma seção
+        s = p[ok, 0]; perto = np.array([h[i] > h[np.abs(s - s[i]) < 2.5].max() - raso for i in range(len(h))])
+    c = A[perto].mean(0); esc = np.array([1e-3 * suave * (i + j) ** 2 for i in range(gx + 1) for j in range(gy + 1)]); k = len(c)
+    U, w = np.hstack([-A, A]), -(h + folga)
+    if arco:                                                            # curva transversal máxima em mm: evita que a placa se enrole em ossos finos
+        j2 = np.array([float(j >= 2) for i in range(gx + 1) for j in range(gy + 1)]); U, w = np.vstack([U, np.r_[j2, j2]]), np.r_[w, arco]
+    r = linprog(np.r_[c + esc, -c + esc], A_ub=U, b_ub=w, bounds=[(0, None)] * (2 * k))
     a = (r.x[:k] - r.x[k:]).reshape(gx + 1, gy + 1); d = json.load(open(an.MOLDES)) if os.path.exists(an.MOLDES) else {}
     d[pid] = dict(x0=round(float(x0), 3), ex=round(float(ex), 3), ey=round(float(ey), 3), a=np.round(a, 4).tolist(), **({"eixo": np.round(eixo, 3).tolist()} if eixo is not None else {}), **({"rigido": rigido} if rigido else {})); json.dump(d, open(an.MOLDES, "w"), indent=1)
 

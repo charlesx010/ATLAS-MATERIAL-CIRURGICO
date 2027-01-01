@@ -9,6 +9,7 @@ import estudio, materiais_loader as mat
 
 MAO = ["radius", "ulna", "scaphoid", "lunate", "triquetrum", "pisiform", "trapezium", "trapezoid", "capitate", "hamate"] + [f"{n}_metacarpal" for n in ("first", "second", "third", "fourth", "fifth")]
 # cena: (ossos, montagem, direção da câmera, sobra em z nos dois sentidos)
+COTO = ["humerus", "ulna", "radius"]
 OMBRO = ["clavicle", "scapula"]
 LOTE_04 = {
     "volar": (MAO, "placa_volar_no_radio", (-.25, -1, .1), .012), "dorsal": (MAO, "placas_dorsais_no_radio", (-.38, 1, .12), .012), "dorsal_t": (MAO, "placa_dorsal_T_no_radio", (-.2, 1, .12), .014),
@@ -17,6 +18,10 @@ LOTE_04 = {
     "clav_sup": (OMBRO, "placa_superior_na_clavicula", (.25, -.6, 1), .004), "clav_lat": (OMBRO, "placa_lateral_na_clavicula", (.1, -.5, 1), .004),
     "gancho": (OMBRO, "placa_gancho_na_clavicula", (-.35, 1, .55), .01), "gancho_lado": (OMBRO, "placa_gancho_na_clavicula", (-.6, -.8, -.45), .01),
     "escapula": (OMBRO[1:], "placa_lateral_na_escapula", (-.45, 1, .12), .006), "acromio": (OMBRO[1:], "placa_no_acromio", (-.6, .7, .6), .012), "glenoide": (OMBRO[1:], "placa_na_glenoide", (-.75, .75, .1), .016),
+    "umero_dist": (COTO[:1], "placas_no_umero_distal", (.25, 1, .1), .01), "umero_dist_med": (COTO[:1], "placas_no_umero_distal", (1, .45, .05), .01), "apoio": (COTO[:1], "placa_posterolateral_com_apoio", (-.75, .8, .05), .01),
+    "extra": (COTO[:1], "placa_extra_articular_no_umero", (-.15, 1, .05), .012), "olecrano": (COTO[1:], "placa_no_olecrano", (.2, 1, .15), .008), "olecrano_lado": (COTO, "placa_no_olecrano", (-1, .25, .05), .012),
+    "coronoide": (COTO[1:], "placa_no_coronoide", (.8, -.75, .15), .022), "colo": (COTO[1:], "placa_no_colo_do_radio", (-1, .1, .05), .018), "borda": (COTO[1:], "placa_na_borda_da_cabeca_do_radio", (-1, .1, .05), .012),
+    "protese": (COTO, "protese_cabeca_radio_22", (-1, -.25, .05), .022),
     "tuberculo": (["humerus"], "placa_no_tuberculo_maior", (-1, -.35, .12), .014),
 }
 
@@ -55,7 +60,8 @@ def main():
         o.data.materials.clear(); o.data.materials.append(mat_osso(.16 if "--raiox" in a else 1.0)); o.data.shade_smooth()
         w = o.modifiers.new("w", "WELD"); w.merge_threshold = 1e-5
         s = o.modifiers.new("s", "SUBSURF"); s.render_levels = s.levels = 2; s.subdivision_type = "CATMULL_CLARK"
-    ims = mat.montar("osteossintese_umero_proximal") if q == "umero" else mat.montar({"fibula": "terco_de_tubo_na_fibula", "ponte": "placa_ponte_no_femur", **{k: v[1] for k, v in LOTE_04.items()}}[q]) if q in ("fibula", "ponte", *LOTE_04) else mat.encaixar({"femur": "haste_cefalomedular_curta_240", "patela": "banda_tensao_patela", "sindesmose": "botao_sindesmose"}[q])
+    if q == "protese": mat.cortar("protese_cabeca_radio_22")
+    ims = mat.encaixar(LOTE_04[q][1]) if q == "protese" else mat.montar("osteossintese_umero_proximal") if q == "umero" else mat.montar({"fibula": "terco_de_tubo_na_fibula", "ponte": "placa_ponte_no_femur", **{k: v[1] for k, v in LOTE_04.items()}}[q]) if q in ("fibula", "ponte", *LOTE_04) else mat.encaixar({"femur": "haste_cefalomedular_curta_240", "patela": "banda_tensao_patela", "sindesmose": "botao_sindesmose"}[q])
     if q == "escapula": ims += mat.montar("placa_medial_na_escapula")
     if q == "artrodese": mat.posar("punho_em_extensao")
     bpy.context.view_layer.update()

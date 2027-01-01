@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from materiais_pbr import material
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
-MOLDADAS = ("placa_volar", "placa_dorsal", "placa_ulna", "placa_ponte_punho", "placa_artrodese", "placa_encurtamento", "placa_clavicula", "placa_gancho", "placa_escapula", "placa_tuberculo")
+MOLDADAS = ("placa_volar", "placa_dorsal", "placa_ulna", "placa_ponte_punho", "placa_artrodese", "placa_encurtamento", "placa_clavicula", "placa_gancho", "placa_escapula", "placa_tuberculo", "placa_umero_distal", "placa_olecrano", "placa_coronoide", "placa_cabeca_radio")
 
 
 def normal_do_molde(c, x, y):
@@ -29,7 +29,7 @@ def alisar_faces(me, c):
     else: N = normal_do_molde(c, V[:, 0], V[:, 1])
     T = np.array([p.vertices[:] for p in me.polygons]); F = np.array([p.normal for p in me.polygons])
     co = np.einsum("fk,fjk->fj", F, N[T]); plana = np.abs(co).min(1) > .985
-    if "rigido" in c: plana &= ((d * L).sum(1)[T].max(1) < c["rigido"][1]) | (s[k][T].min(1) > c["rigido"][0] + 9.5)     # o gancho não segue o molde
+    if "rigido" in c: g = np.sign(c["rigido"][2] - c["rigido"][1]); plana &= ((g * (d * L).sum(1))[T].max(1) < g * c["rigido"][1]) | (s[k][T].min(1) > c["rigido"][0] + 9.5)     # o gancho não segue o molde
     topo = np.zeros(len(V), int); topo[T[plana]] = np.sign(co[plana]).astype(int)
     cn = np.array([k.vector for k in me.corner_normals]).reshape(-1, 3, 3); s = topo[T]; A = V[T]; e = np.linalg.norm(A - np.roll(A, 1, 1), axis=2).max(1); fino = np.linalg.norm(np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0]), axis=1) / e < .03
     t2 = topo.copy()

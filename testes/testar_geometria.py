@@ -48,7 +48,8 @@ for nome, pid, mg in (("terco_de_tubo_na_fibula", "placa_terco_tubo_3p5_6f_fibul
 # lote 04: folga média máxima, margem lateral mínima do parafuso. O estiloide da ulna só tem 5 mm de largura.
 L4 = {"placa_volar_no_radio": (1.2, 3), "placas_dorsais_no_radio": (1.2, 1.9), "placa_dorsal_T_no_radio": (1.8, 2.5), "placa_gancho_na_ulna": (1.8, 1.1), "placa_ponte_no_punho": (5, 2.2), "artrodese_do_punho": (4, 1.5), "encurtamento_da_ulna": (1.6, 2.9),
       "placa_superior_na_clavicula": (1.5, 2.5), "placa_lateral_na_clavicula": (1.6, 2.5), "placa_gancho_na_clavicula": (2.2, 2.5), "placa_lateral_na_escapula": (1.6, 1.5), "placa_medial_na_escapula": (1.2, .6),
-      "placa_na_glenoide": (2, 3), "placa_no_acromio": (1.8, 1.5), "placa_no_tuberculo_maior": (1.6, 5)}
+      "placa_na_glenoide": (2, 3), "placa_no_acromio": (1.8, 1.5), "placa_no_tuberculo_maior": (1.6, 5),
+      "placas_no_umero_distal": (1.9, 2.2), "placa_posterolateral_com_apoio": (2.7, 2.3), "placa_extra_articular_no_umero": (2.1, 2.9), "placa_no_olecrano": (1.9, 2.3), "placa_no_coronoide": (2, 2.5), "placa_no_colo_do_radio": (1.1, 2.9), "placa_na_borda_da_cabeca_do_radio": (1.2, 2.8)}
 PONTA = {"placa_medial_na_escapula": 3.3}                              # a borda do atlas é mais fina que o menor parafuso (8 mm)
 for nome, (fm, mg) in L4.items():
     eix = []

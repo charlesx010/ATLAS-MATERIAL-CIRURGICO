@@ -1,0 +1,56 @@
+{
+ "id": "placa_cabeca_radio",
+ "lote": 6,
+ "nome_pt": "Placas de cabeça do rádio: colo com 2 furos e borda com 3",
+ "familia_catalogo": "placa_de_cabeca_e_colo_do_radio",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_cabeca_radio_borda_3f",
+  "placa_cabeca_radio_colo_2f"
+ ],
+ "medidas": [
+  {
+   "medida": "modelos",
+   "valor": "colo e borda, haste com 2, 3 ou 4 furos combinados",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/2_4_Radial_Head_Plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "bloqueados 2,4 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/2_4_Radial_Head_Plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "posição",
+   "valor": "zona segura de 105 graus",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/2_4_Radial_Head_Plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos da cabeça",
+   "valor": "3 no colo e 5 na borda",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura",
+   "valor": "1,6 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura da cabeça",
+   "valor": "16 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

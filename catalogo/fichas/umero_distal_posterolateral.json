@@ -1,0 +1,53 @@
+{
+ "id": "umero_distal_posterolateral",
+ "lote": 6,
+ "nome_pt": "Placa posterolateral de úmero distal: 3, 5 e 7 furos, e com apoio lateral",
+ "familia_catalogo": "placa_posterolateral_de_umero_distal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_umero_distal_posterolateral_3f",
+  "placa_umero_distal_posterolateral_5f",
+  "placa_umero_distal_posterolateral_7f",
+  "placa_umero_distal_posterolateral_apoio_5f"
+ ],
+ "medidas": [
+  {
+   "medida": "furos",
+   "valor": "3, 5 e 7 na haste, com e sem apoio",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Distal_Humerus_Plates_Flyer.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "bloqueados 2,7 distais e 3,5 na haste",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Distal_Humerus_Plates_Flyer.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento com 5 furos",
+   "valor": "78 mm em outro sistema; modelo com 95",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2023/09/Acumed-Surgical-Technique-EN-Elbow-Plating-System-ELB00-05-P.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos distais",
+   "valor": "5; com apoio, mais 2 na aba",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura",
+   "valor": "2,6 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}
