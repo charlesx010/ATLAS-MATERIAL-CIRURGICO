@@ -1,0 +1,51 @@
+{
+ "id": "tibia_lateral_3p5",
+ "lote": 9,
+ "nome_pt": "Placa lateral de tíbia proximal 3,5: 6 furos",
+ "familia_catalogo": "placa_lateral_de_plato_tibial_3p5_mm",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_tibia_proximal_lateral_3p5_6f"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento",
+   "valor": "107 mm com 6 furos; 81 com 4 e 237 com 16",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/3_5_mm_lcp_proximal_tibia_plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos da cabeça",
+   "valor": "quatro convergentes, três de 2,0 mm para fio e três bloqueados oblíquos",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/3_5_mm_lcp_proximal_tibia_plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura",
+   "valor": "3,3 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/pangea/resources/tibia/Pangea-Design-Rationale-Proximal-Lateral-Tibia.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura da cabeça",
+   "valor": "36 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

@@ -34,7 +34,7 @@ def pegada(mn):
     c = v[t].mean(1); ok = (n[:, 2] < -.75 * np.linalg.norm(n, axis=1)); return c[ok] if ok.sum() > 50 else v
 
 
-def moldar(m, pid, R, o, graus, gerar_plana, folga=.15, suave=1.0, eixo=None, faixa=None, rigido=None, raso=None, arco=None):
+def moldar(m, pid, R, o, graus, gerar_plana, folga=.15, suave=1.0, eixo=None, faixa=None, rigido=None, raso=None, arco=None, raio=None):
     """Ajusta o polinômio por cima do osso: toca sem penetrar e fica o mais perto possível (programação linear)."""
     p = pegada(gerar_plana()); p = p[np.random.default_rng(0).choice(len(p), min(len(p), 900), replace=False)]
     xy = p[:, :2]
@@ -42,6 +42,7 @@ def moldar(m, pid, R, o, graus, gerar_plana, folga=.15, suave=1.0, eixo=None, fa
     if faixa: k = (p[:, 0] >= faixa[0]) & (p[:, 0] <= faixa[1]) & (p[:, 2] > -1) & (np.abs(p[:, 1]) < 9); p, xy = p[k], xy[k]
     z = raios(m, R, o, xy); ok = np.isfinite(z); z = z - p[:, 2]
     x0 = (p[:, 0].min() + p[:, 0].max()) / 2; ex = np.ptp(p[:, 0]) / 2; ey = max(np.ptp(p[:, 1]) / 2, 1); gx, gy = graus
+    if raio: ey = np.abs(p[:, 1]).max()                                  # cabeça deslocada: a escala cobre o lado mais largo
     u, v = (p[:, 0] - x0) / ex, p[:, 1] / ey; B = np.stack([u ** i * v ** j for i in range(gx + 1) for j in range(gy + 1)], 1)
     A, h = B[ok], z[ok]; perto = np.ones(len(h), bool)
     if raso:                                                            # bordas que passam do osso não puxam a placa: fora da conta quem está raso mm abaixo do ponto mais alto da mesma seção
@@ -50,6 +51,11 @@ def moldar(m, pid, R, o, graus, gerar_plana, folga=.15, suave=1.0, eixo=None, fa
     U, w = np.hstack([-A, A]), -(h + folga)
     if arco:                                                            # curva transversal máxima em mm: evita que a placa se enrole em ossos finos
         j2 = np.array([float(j >= 2) for i in range(gx + 1) for j in range(gy + 1)]); U, w = np.vstack([U, np.r_[j2, j2]]), np.r_[w, arco]
+    if raio:                                                            # raio mínimo de curvatura da placa em mm, nas duas direções e na diagonal: evita dobra nos cantos
+        D2 = lambda t, n: np.stack([i * (i - 1) * t ** max(i - 2, 0) for i in range(n + 1)], 1); D1 = lambda t, n: np.stack([i * t ** max(i - 1, 0) for i in range(n + 1)], 1); D0 = lambda t, n: np.stack([t ** i for i in range(n + 1)], 1)
+        s_ = np.random.default_rng(1).choice(len(u), min(len(u), 700), replace=False); us, vs = u[s_], v[s_]; pr = lambda X, Y: np.einsum("ki,kj->kij", X, Y).reshape(len(us), -1)
+        XX, YY, XY = pr(D2(us, gx), D0(vs, gy)) / ex ** 2, pr(D0(us, gx), D2(vs, gy)) / ey ** 2, pr(D1(us, gx), D1(vs, gy)) / (ex * ey)
+        for K in (XX, YY, .5 * (XX + YY) + XY, .5 * (XX + YY) - XY): U, w = np.vstack([U, np.hstack([K, -K]), np.hstack([-K, K])]), np.r_[w, np.full(2 * len(K), 1 / raio)]
     r = linprog(np.r_[c + esc, -c + esc], A_ub=U, b_ub=w, bounds=[(0, None)] * (2 * k))
     a = (r.x[:k] - r.x[k:]).reshape(gx + 1, gy + 1); d = json.load(open(an.MOLDES)) if os.path.exists(an.MOLDES) else {}
     d[pid] = dict(x0=round(float(x0), 3), ex=round(float(ex), 3), ey=round(float(ey), 3), a=np.round(a, 4).tolist(), **({"eixo": np.round(eixo, 3).tolist()} if eixo is not None else {}), **({"rigido": rigido} if rigido else {})); json.dump(d, open(an.MOLDES, "w"), indent=1)
@@ -65,7 +71,9 @@ def apoiar(m, R, o, b, folga=.15, voltas=4, rolar=.15):
 
 
 def conferir(m, v, R, t):
-    w = v @ R.T + t; s = trimesh.proximity.signed_distance(m, w[:: max(1, len(w) // 2500)]); return float(-s.max())
+    w = v @ R.T + t; w = w[:: max(1, len(w) // 2500)]; s = trimesh.proximity.signed_distance(m, w); k = np.flatnonzero(s > .3)
+    if len(k): s[k] = np.where(m.contains(w[k]), s[k], -np.abs(s[k]))       # o sinal da distância falha em pontos isolados: confirma por raios
+    return float(-s.max())
 
 
 def M4(R, t):

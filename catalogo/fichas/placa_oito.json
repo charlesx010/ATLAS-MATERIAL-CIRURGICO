@@ -1,0 +1,52 @@
+{
+ "id": "placa_oito",
+ "lote": 9,
+ "nome_pt": "Placa em oito de crescimento guiado: 12 e 16 mm",
+ "familia_catalogo": "placa_de_crescimento_guiado_oito",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_oito_12",
+  "placa_oito_16"
+ ],
+ "medidas": [
+  {
+   "medida": "tamanhos",
+   "valor": "12 e 16 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/8_plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "distância entre centros",
+   "valor": "12 e 16 mm",
+   "status": "confirmada",
+   "fonte": "https://link.springer.com/article/10.1007/s11751-006-0003-3",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "fio central",
+   "valor": "1,5 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/8_plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura",
+   "valor": "2,0 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "osso da montagem",
+   "valor": "fêmur adulto",
+   "status": "decisao_de_desenho",
+   "observacao": "o atlas não tem osso com fise aberta"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

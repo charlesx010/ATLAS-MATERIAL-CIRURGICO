@@ -1,0 +1,41 @@
+{
+ "id": "patela_borda",
+ "lote": 9,
+ "nome_pt": "Placa de borda lateral da patela: 6 furos",
+ "familia_catalogo": "placa_de_patela",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_patela_borda_lateral_6f"
+ ],
+ "medidas": [
+  {
+   "medida": "parafusos",
+   "valor": "2,4 e 2,7",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2021/va-locking-patella-plating-system",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura",
+   "valor": "1,8 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "36 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "número de furos",
+   "valor": "6",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

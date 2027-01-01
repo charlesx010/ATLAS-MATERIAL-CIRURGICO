@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from materiais_pbr import material
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
-MOLDADAS = ("placa_volar", "placa_dorsal", "placa_ulna", "placa_ponte_punho", "placa_artrodese", "placa_encurtamento", "placa_clavicula", "placa_gancho", "placa_escapula", "placa_tuberculo", "placa_umero_distal", "placa_olecrano", "placa_coronoide", "placa_cabeca_radio", "placa_metacarpo", "placa_falange", "placa_femur_proximal", "placa_estabilizadora")
+MOLDADAS = ("placa_volar", "placa_dorsal", "placa_ulna", "placa_ponte_punho", "placa_artrodese", "placa_encurtamento", "placa_clavicula", "placa_gancho", "placa_escapula", "placa_tuberculo", "placa_umero_distal", "placa_olecrano", "placa_coronoide", "placa_cabeca_radio", "placa_metacarpo", "placa_falange", "placa_femur_proximal", "placa_estabilizadora", "placa_femur_distal", "placa_osteotomia", "placa_patela", "placa_tibia", "placa_oito")
 
 
 def normal_do_molde(c, x, y):

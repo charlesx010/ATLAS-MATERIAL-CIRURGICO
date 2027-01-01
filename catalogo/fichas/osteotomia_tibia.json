@@ -1,0 +1,55 @@
+{
+ "id": "osteotomia_tibia",
+ "lote": 9,
+ "nome_pt": "Placa de osteotomia tibial de abertura: padrão e pequena",
+ "familia_catalogo": "placa_de_osteotomia_tibial_de_abertura",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_osteotomia_tibia_padrao",
+  "placa_osteotomia_tibia_pequena"
+ ],
+ "medidas": [
+  {
+   "medida": "furos",
+   "valor": "os dois distais são só bloqueados; ponta afilada",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2009/tomofix-medial-high-tibia",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento da pequena",
+   "valor": "112 mm",
+   "status": "confirmada",
+   "fonte": "https://pdf.medicalexpo.com/pdf/depuy-synthes/tomofix/79814-91927.html",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "comprimento da padrão",
+   "valor": "115 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura",
+   "valor": "3 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura",
+   "valor": "16 mm na haste",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

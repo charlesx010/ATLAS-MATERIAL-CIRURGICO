@@ -1,0 +1,72 @@
+{
+ "id": "femur_distal_lateral",
+ "lote": 9,
+ "nome_pt": "Placa bloqueada lateral de fêmur distal: 5 e 9 furos na haste",
+ "familia_catalogo": "placa_bloqueada_lateral_de_femur_distal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_femur_distal_lateral_5f",
+  "placa_femur_distal_lateral_9f"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura",
+   "valor": "5,0 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/pangea/resources/femur/Pangea-Design-Rationale-Distal-Lateral-Femur.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos da cabeça",
+   "valor": "cinco em volta de um central fixo a 95 graus, todos para 5,0",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2010/45-mm-va--lcp-curved-condylar-plate",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos à venda",
+   "valor": "4 a 20 furos, 160 a 441 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/pangea/resources/femur/Pangea-Design-Rationale-Distal-Lateral-Femur.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "posição",
+   "valor": "5 a 10 mm da borda anterior e da distal",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/pangea/resources/femur/Pangea-Design-Rationale-Distal-Lateral-Femur.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "haste",
+   "valor": "furos alternados e bordas recortadas",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/pangea/resources/femur/Pangea-Design-Rationale-Distal-Lateral-Femur.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento no modelo",
+   "valor": "134 e 206 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "mais curta que a da fonte para o mesmo número de furos"
+  },
+  {
+   "medida": "largura da cabeça",
+   "valor": "36 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

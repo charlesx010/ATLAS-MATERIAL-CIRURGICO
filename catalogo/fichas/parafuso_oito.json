@@ -1,0 +1,34 @@
+{
+ "id": "parafuso_oito",
+ "lote": 9,
+ "nome_pt": "Parafuso canulado 4,5 de rosca total: 16, 24 e 32 mm",
+ "familia_catalogo": "placa_de_crescimento_guiado_oito",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_canulado_4p5_rtx16",
+  "parafuso_canulado_4p5_rtx24",
+  "parafuso_canulado_4p5_rtx32"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimentos",
+   "valor": "16, 24 e 32 mm, rosca total",
+   "status": "confirmada",
+   "fonte": "https://link.springer.com/article/10.1007/s11751-006-0003-3",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "broca",
+   "valor": "3,2 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/8_plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "igual à do canulado 4,5 do lote 01",
+   "status": "a_confirmar"
+  }
+ ]
+}

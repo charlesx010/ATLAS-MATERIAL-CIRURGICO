@@ -1,0 +1,50 @@
+{
+ "id": "patela_malha",
+ "lote": 9,
+ "nome_pt": "Placa em malha para patela: 13 furos",
+ "familia_catalogo": "placa_de_patela",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_patela_malha_13f"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura",
+   "valor": "1,8 mm em aço ou 2,0 em titânio; modelo em titânio",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2021/va-locking-patella-plating-system",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos e parafusos",
+   "valor": "13 a 25 furos; bloqueados 2,4 e 2,7",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2021/va-locking-patella-plating-system",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "forma",
+   "valor": "malha com janelas, cortada e moldada na hora",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2021/va-locking-patella-plating-system",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "distribuição dos furos",
+   "valor": "1 central, 6 no anel e 6 nas pernas",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura",
+   "valor": "35 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

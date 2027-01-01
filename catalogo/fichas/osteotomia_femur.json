@@ -1,0 +1,56 @@
+{
+ "id": "osteotomia_femur",
+ "lote": 9,
+ "nome_pt": "Placa de osteotomia medial do fêmur distal",
+ "familia_catalogo": "placa_de_osteotomia_femoral_distal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_osteotomia_femur_medial"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura",
+   "valor": "4 mm",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2008/tomofix-medial-distal-femur-mdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos",
+   "valor": "quatro bloqueados isolados 5,0 na cabeça e quatro combinados 4,5/5,0 alternados na haste",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2008/tomofix-medial-distal-femur-mdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "inclinação da cabeça",
+   "valor": "20 graus",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2008/tomofix-medial-distal-femur-mdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "104 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura",
+   "valor": "16 mm na haste",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

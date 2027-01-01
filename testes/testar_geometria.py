@@ -55,6 +55,18 @@ L4 = {"placa_volar_no_radio": (1.2, 3), "placas_dorsais_no_radio": (1.2, 1.9), "
       "placa_reta_na_falange": (.4, 1.9), "placa_em_T_na_falange": (.4, 2.1), "placa_em_T_pequena_na_falange_media": (.4, 1.3), "placa_em_Y_na_falange": (.4, 1.8), "placa_em_Z_na_falange": (.5, 1.3), "placa_condilar_na_falange": (.4, .9), "placa_gancho_na_falange": (.4, 1.5)}
 L4.update({"dhs_no_femur": (2.3, 8), "dhs_com_lamina_helicoidal": (2.3, 8), "dhs_com_placa_trocanterica": (2.9, 8), "dcs_no_femur": (4.3, 8), "placa_lamina_95_no_femur": (4.3, 7), "placa_lamina_130_no_femur": (1.3, 8),
            "sistema_de_colo_no_femur": (1.5, 10), "placa_proximal_no_femur": (3.2, 6), "placa_gancho_no_femur": (3.4, 6)})       # placas retas sobre a saliência do trocânter: folga maior que nas moldadas
+L9 = {"placa_lateral_no_femur_distal": (3.4, 2), "placa_medial_no_femur_distal": (3.5, 2), "osteotomia_medial_do_femur": (3, 1.6), "placa_oito_no_femur_distal": (1, 5), "placa_lateral_3p5_no_plato": (2.7, 4), "placa_lateral_4p5_no_plato": (3.1, 3.8), "placa_medial_no_plato": (1.9, 4),
+      "osteotomia_de_abertura_da_tibia": (1.9, 2.5), "placa_posteromedial_no_plato": (1.9, 2.5), "placa_posterior_no_plato": (2.1, 5), "placa_em_malha_na_patela": (1.1, 1.9), "placa_de_borda_na_patela": (1.4, 2)}
+L4.update(L9)
+sys.path.insert(0, os.path.join(R, 'pipeline/geometria')); import anatomicas as _an, joelho as _jo                                        # cantos das placas do joelho sem dobra: raio de curvatura do molde
+for p_, d_ in _jo.D.items():
+    if "patela" in p_: continue
+    if "folga_fibula_mm" in enc[p_][0] or "tibia" in p_: ok(enc[p_][0].get("folga_fibula_mm", -1) >= 1.5, f"{p_}: placa a {enc[p_][0].get('folga_fibula_mm')} mm da fíbula")
+    Q = np.array([(x + r * np.cos(t), y + r * np.sin(t)) for g in d_["blocos"] for x, y, r in g for t in np.linspace(0, 6.28, 9)]); c_ = _an.molde(p_); k_ = 0
+    for dx, dy in ((1, 0), (0, 1), (.707, .707), (.707, -.707)):
+        h_ = lambda s: _an.altura(c_, Q[:, 0] + s * dx * .5, Q[:, 1] + s * dy * .5)[0]; k_ = max(k_, float(np.abs(h_(1) - 2 * h_(0) + h_(-1)).max() / .25))
+    ok(1 / max(k_, 1e-6) > (6 if "posterior" in p_ else 13), f"{p_}: canto dobrado, raio {1 / k_:.1f} mm")
+    ok(np.abs(Q[:, 1]).max() <= 1.15 * c_["ey"], f"{p_}: cabeça fora da faixa do molde")
 DIAM = lambda p: float(re.search(r"_(\d+(?:p\d+)?)(?:_r\w*?)?x\d+$", p)[1].replace("p", "."))
 PONTA = {"placa_medial_na_escapula": 3.3}                              # a borda do atlas é mais fina que o menor parafuso (8 mm)
 for nome, (fm, mg) in L4.items():

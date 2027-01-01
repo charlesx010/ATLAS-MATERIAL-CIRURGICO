@@ -66,14 +66,19 @@ def moldar_furos(furos, c, f=None):
     return out
 
 
-def perfilada(q, pid, esp, blocos, furos, material="titanio", filete=3.0, extra=None, curva=None):
-    """blocos: grupos de círculos (x, y, r) ligados por envoltória. furos: (x, y, tipo, k, inclinação x, inclinação y) em graus.
+def perfilada(q, pid, esp, blocos, furos, material="titanio", filete=3.0, extra=None, curva=None, janelas=False):
+    """janelas: abre os vãos internos do contorno (placas em malha).
+    blocos: grupos de círculos (x, y, r) ligados por envoltória. furos: (x, y, tipo, k, inclinação x, inclinação y) em graus.
     tipo: B bloqueado, C combinado, O oval, K fio de Kirschner."""
     fino = q["seg"] > 64; q = placas._q(q, max(6, len(furos))); n = 72 if fino else 28; S = CrossSection()
     for g in blocos: S = S + CrossSection.batch_hull([CrossSection.circle(r, n).translate([x, y]) for x, y, r in g])
     S = S.offset(filete, m3.JoinType.Round, 2, n).offset(-filete, m3.JoinType.Round, 2, n)
     pol = suavizar_contorno(np.asarray(max(S.to_polygons(), key=len)), .5, .3 if fino else 1.3)
     m = almofada(pol, 0, esp, .32 * esp, .16 * esp, 7 if fino else 3); cort, pos = [], []
+    if janelas:
+        for v in sorted(S.to_polygons(), key=len)[:-1]:
+            v = suavizar_contorno(np.asarray(v), .5, .3 if fino else 1.0); a = np.dot(v[:, 0], np.roll(v[:, 1], -1)) - np.dot(v[:, 1], np.roll(v[:, 0], -1)); W_ = CrossSection([v if a > 0 else v[::-1]])
+            b = .16 * esp; cort += [Manifold.extrude(W_, esp * 3).translate([0, 0, -esp]), *[Manifold.extrude(W_.offset(b * (k + 1) / 3, m3.JoinType.Round, 2, n), esp).translate([0, 0, z]) for k in range(3) for z in (esp - b * (3 - k) / 3, -esp + b * (3 - k) / 3)]]
     for x, y, t, k, ax, ay in furos:
         R = Manifold.rotate; top = esp - .06 * k
         if t == "B":

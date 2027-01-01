@@ -1,0 +1,57 @@
+{
+ "id": "femur_distal_medial",
+ "lote": 9,
+ "nome_pt": "Placa bloqueada medial de fêmur distal 3,5: 4 furos na haste",
+ "familia_catalogo": "placa_medial_de_femur_distal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_femur_distal_medial_4f"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura",
+   "valor": "4,0 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/pangea/resources/femur/Pangea-Design-Rationale-Distal-Medial-Femur-Plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos à venda",
+   "valor": "2 a 6 furos, 96 a 152 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/pangea/resources/femur/Pangea-Design-Rationale-Distal-Medial-Femur-Plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos da cabeça e do colo",
+   "valor": "10",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/pangea/resources/femur/Pangea-Design-Rationale-Distal-Medial-Femur-Plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento no modelo",
+   "valor": "124 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "meio da faixa da fonte"
+  },
+  {
+   "medida": "distribuição dos furos",
+   "valor": "3, 2 e 5 em fila",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

@@ -82,6 +82,22 @@ if len(sys.argv) > 3:
             assert all(p > 2 for p in pontas), (m, lado, pontas); assert all(o.matrix_world.to_3x3().determinant() > 0 for o in ims)
             print(f"PASS {m} lado {lado}: placa a {min(ds)*1000:.2f} mm; pontas dentro da cabeça e do colo: {[round(p, 1) for p in pontas]}")
 
+    # joelho: placa encosta no osso certo e nenhum parafuso toca a fíbula
+    for lado in "RL":
+        atlas.load_region("02_membro_inferior", side=lado, layers=["L1"], catalog_root=raiz)
+        osso = lambda n: next(o for o in bpy.data.objects if o.name == f"bone.{n}.{lado}")
+        perto = lambda o, p: ((o.matrix_world.inverted() @ p) - o.closest_point_on_mesh(o.matrix_world.inverted() @ p)[1]).length * 1000
+        for m, n in (("placa_lateral_no_femur_distal", "femur"), ("placa_medial_no_femur_distal", "femur"), ("osteotomia_medial_do_femur", "femur"), ("placa_oito_no_femur_distal", "femur"), ("placa_lateral_3p5_no_plato", "tibia"), ("placa_lateral_4p5_no_plato", "tibia"), ("placa_medial_no_plato", "tibia"),
+                     ("osteotomia_de_abertura_da_tibia", "tibia"), ("placa_posteromedial_no_plato", "tibia"), ("placa_posterior_no_plato", "tibia"), ("placa_em_malha_na_patela", "patella"), ("placa_de_borda_na_patela", "patella")):
+            ims = [o for o in mat.montar(m, side=lado) if o.type == "MESH"]; itens = mat._encaixes()["_montagens"][m]; o_ = osso(n)
+            d = min(perto(o_, ims[0].matrix_world @ v.co) for v in list(ims[0].data.vertices)[::31]); assert d < 1, (m, lado, d); txt = ""
+            if n == "tibia":
+                fi = osso("fibula"); livre = []
+                for o, i in zip(ims[1:], itens[1:]):
+                    L = int(i["peca"].split("x")[-1]) / 1000; raio = 2.5 if "4p5" in i["peca"] or "5p0" in i["peca"] else 1.75; livre.append(min(perto(fi, o.matrix_world @ Vector((0, 0, -L * u))) for u in [k / 20 for k in range(21)]) - raio)
+                assert min(livre) > .5, (m, lado, livre); txt = f"; fíbula livre por {min(livre):.1f} mm"
+            print(f"PASS {m} lado {lado}: placa a {d:.2f} mm{txt}")
+
 # função original do atlas apontando para a nossa biblioteca
 for pid in mat.listar():
     obs = atlas.load_implant(pid, cache_dir=R + "/modelos/hi")

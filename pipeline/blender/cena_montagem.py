@@ -34,6 +34,23 @@ LOTE_04 = {
     "trocanterica": (["femur"], "dhs_com_placa_trocanterica", (-1, -.45, .12), .012), "trocanterica_rx": (["femur"], "dhs_com_placa_trocanterica", (-.35, -1, .1), .012), "dcs": (["femur"], "dcs_no_femur", (-.45, -1, .1), .012),
     "lam95": (["femur"], "placa_lamina_95_no_femur", (-.45, -1, .1), .012), "lam130": (["femur"], "placa_lamina_130_no_femur", (-.45, -1, .1), .012), "colo_f": (["femur"], "sistema_de_colo_no_femur", (-.45, -1, .1), .012),
     "prox": (["femur"], "placa_proximal_no_femur", (-1, -.45, .1), .012), "prox_rx": (["femur"], "placa_proximal_no_femur", (-.35, -1, .1), .012), "gancho_f": (["femur"], "placa_gancho_no_femur", (-1, -.45, .15), .012), "gancho_rx": (["femur"], "placa_gancho_no_femur", (-.35, -1, .1), .012),
+    "fd_lat": (["femur", "tibia", "fibula"], "placa_lateral_no_femur_distal", (-1, -0.35, 0.08), 0.02),
+    "fd_rx": (["femur", "tibia", "fibula"], "placa_lateral_no_femur_distal", (-0.2, -1, 0.08), 0.02),
+    "fd_med": (["femur", "tibia", "fibula"], "placa_medial_no_femur_distal", (1, -0.5, 0.08), 0.02),
+    "ost_f": (["femur", "tibia", "fibula"], "osteotomia_medial_do_femur", (1, -0.5, 0.08), 0.02),
+    "oito": (["femur", "tibia", "fibula"], "placa_oito_no_femur_distal", (1, -0.35, 0.08), 0.05),
+    "tl35": (["femur", "tibia", "fibula"], "placa_lateral_3p5_no_plato", (-1, -0.7, 0.1), 0.02),
+    "tl35_rx": (["tibia", "fibula"], "placa_lateral_3p5_no_plato", (-0.1, -1, 0.12), 0.016),
+    "tl45": (["femur", "tibia", "fibula"], "placa_lateral_4p5_no_plato", (-1, -0.7, 0.1), 0.02),
+    "tl45_rx": (["tibia", "fibula"], "placa_lateral_4p5_no_plato", (-0.1, -1, 0.12), 0.016),
+    "tm": (["femur", "tibia", "fibula"], "placa_medial_no_plato", (1, -0.7, 0.1), 0.02),
+    "ost_t": (["femur", "tibia", "fibula"], "osteotomia_de_abertura_da_tibia", (1, -0.7, 0.1), 0.02),
+    "ost_t_rx": (["tibia", "fibula"], "osteotomia_de_abertura_da_tibia", (0.1, -1, 0.12), 0.016),
+    "tpm": (["femur", "tibia", "fibula"], "placa_posteromedial_no_plato", (0.8, 0.8, 0.08), 0.02),
+    "tpost": (["femur", "tibia", "fibula"], "placa_posterior_no_plato", (-0.15, 1, 0.08), 0.03),
+    "pat_m": (["patella", "femur", "tibia", "fibula"], "placa_em_malha_na_patela", (-0.15, -1, 0.1), 0.02),
+    "pat_b": (["patella", "femur", "tibia", "fibula"], "placa_de_borda_na_patela", (-1, -0.3, 0.1), 0.02),
+    "pat_rx": (["patella", "femur", "tibia", "fibula"], "placa_em_malha_na_patela", (-1, -0.1, 0.1), 0.01),
     "tuberculo": (["humerus"], "placa_no_tuberculo_maior", (-1, -.35, .12), .014),
 }
 
@@ -94,8 +111,8 @@ def main():
     estudio.area(c + (-V * 2.0 + lado * 1.2 + Vector((0, 0, 1.6))) * T, c, 1.0 * T, 45 * T * T, (.75, .9, 1))
     if q in ("fibula", "ponte", *LOTE_04): estudio.area(c + (V * 3.0 + Vector((0, 0, .9))) * T, c, 3.2 * T, 60 * T * T)     # placa polida de frente para a câmera
     if q in LOTE_04 and d[1] > 0: estudio.area(c + (V * 3.0 - Vector((0, 0, 1.5))) * T, c, 3.2 * T, 55 * T * T)          # luz baixa para a face dorsal
-    if alvo == ["femur"] and q in LOTE_04:                                  # placa polida: luz grande onde a face externa reflete a câmera
-        n = (ims[0].matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); n = n if n.x < 0 else -n; rf = (2 * n.dot(V) * n - V).normalized(); estudio.area(c + rf * 3.0 * T, c, 3.4 * T, 70 * T * T)
+    if "femur" in alvo + ["tibia" in alvo and "femur"] and q in LOTE_04:                                  # placa polida: luz grande onde a face externa reflete a câmera
+        n = (ims[0].matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); n = n if n.dot(V) > 0 else -n; rf = (2 * n.dot(V) * n - V).normalized(); estudio.area(c + rf * 3.0 * T, c, 3.4 * T, 70 * T * T)
     bpy.context.scene.render.filepath = a[2]; bpy.ops.render.render(write_still=True); print("RENDER", a[2])
 
 

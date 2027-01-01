@@ -1,0 +1,59 @@
+{
+ "id": "tibia_posteromedial",
+ "lote": 9,
+ "nome_pt": "Placa posteromedial de tíbia proximal 3,5: 4 furos",
+ "familia_catalogo": "placa_posteromedial_e_medial_de_plato",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_tibia_posteromedial_4f"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura",
+   "valor": "3,0 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/pangea/resources/tibia/Pangea-Design-Rationale-Proximal-Posteromedial.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos",
+   "valor": "1 a 10 furos, 72 a 186 mm; cerca de 110 com 4",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2010/35-lcp-posteromedial-proximal-tibia-plate",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furo alongado",
+   "valor": "um, para ajustar a altura",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2010/35-lcp-posteromedial-proximal-tibia-plate",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos da cabeça",
+   "valor": "quatro",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2010/35-lcp-posteromedial-proximal-tibia-plate",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos da cabeça no modelo",
+   "valor": "três",
+   "status": "decisao_de_desenho",
+   "observacao": "o quarto não coube sem cruzar no osso do atlas"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}
