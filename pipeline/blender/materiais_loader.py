@@ -68,3 +68,15 @@ def encaixar(pid, side="R", **k):
 def montar(montagem, side="R", **k):
     return [o for n, i in enumerate(_encaixes()["_montagens"][montagem])
             for o in carregar(i["peca"], matriz=_matriz(i["matriz_mm"]), side=side, nome=i["peca"] if n == 0 else f"{i['peca']}.{n:02d}", **k)]
+
+
+def posar(pose, side="R"):
+    """Move os ossos do atlas já carregados na cena (só na cena; o arquivo do atlas não muda). Ex.: posar("punho_em_extensao")."""
+    F = Matrix.Scale(-1, 4, (1, 0, 0)) if side.upper() == "L" else Matrix.Identity(4); n = 0
+    bpy.context.view_layer.update()
+    for g in _encaixes()["_poses"][pose]:
+        M = F @ _matriz(g["matriz_mm"]) @ F
+        for o in list(bpy.data.objects):
+            k = o.name.split(".")
+            if len(k) > 2 and k[0] == "bone" and k[2] == side.upper() and any(a == k[1] or (a in ("metacarpal", "phalanx") and a in k[1]) for a in g["ossos"]): o.matrix_world = M @ o.matrix_world; n += 1
+    bpy.context.view_layer.update(); return n

@@ -1,18 +1,17 @@
 {
  "id": "encurtamento_ulna",
  "lote": 4,
- "nome_pt": "Placa de encurtamento da ulna e guia de corte",
+ "nome_pt": "Placa de encurtamento da ulna",
  "familia_catalogo": "placa_de_encurtamento_da_ulna",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
-  "guia_corte_ulna",
   "placa_encurtamento_ulna_6f"
  ],
  "medidas": [
   {
    "medida": "sistema",
-   "valor": "placa bloqueada própria, guias de broca pareados e serra de lâmina dupla",
+   "valor": "placa bloqueada própria, 6 furos",
    "status": "confirmada",
    "fonte": "https://doi.org/10.1055/s-0034-1375965",
    "leitura": "trecho de busca"
@@ -32,18 +31,6 @@
    "medida": "parafusos",
    "valor": "2,7 mm",
    "status": "a_confirmar"
-  },
-  {
-   "medida": "encurtamento do guia",
-   "valor": "4 mm, corte a 45 graus",
-   "status": "decisao_de_desenho",
-   "observacao": "exemplo; muda por parâmetro"
-  },
-  {
-   "medida": "guia",
-   "valor": "bloco próprio, com os furos da placa afastados 4 mm",
-   "status": "decisao_de_desenho",
-   "observacao": "desenho genérico"
   }
  ]
 }

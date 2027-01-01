@@ -14,7 +14,8 @@ Biblioteca 3D genérica de implantes e instrumentais, compatível com o `open-or
 - Hohmann: cabo reto e plano, como nas caixas de fragmentos.
 - Lote 01 aprovado em 01/01/2027. Bloqueado 2,7 fica azul. Placa de úmero a 8 mm do tubérculo maior.
 - Lote 02 aprovado em 01/01/2027. Epifisiólise 6,5 mantida, com medidas a confirmar. Fase 3 começa pelas placas retas gerais.
-- Lote 03 aprovado em 01/01/2027. Terço de tubo é moldado na fíbula; placa-ponte do fêmur fica reta. Lote 04: rádio distal e punho.
+- Lote 03 aprovado em 01/01/2027. Terço de tubo é moldado na fíbula; placa-ponte do fêmur fica reta.
+- Lote 04 aprovado em 01/01/2027, sem guia de corte da ulna (retirado a pedido). Artrodese de punho com placa curva e mão em 10 graus de extensão. Lote 05: clavícula e ombro.
 - Referências: fontes públicas, inclusive sites de fabricantes e lojas.
 
 ## Regras

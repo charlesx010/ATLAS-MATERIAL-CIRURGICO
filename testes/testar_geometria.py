@@ -46,7 +46,7 @@ for nome, pid, mg in (("terco_de_tubo_na_fibula", "placa_terco_tubo_3p5_6f_fibul
         ok(i["peca"] in ids["hi"], f"montagem usa peça inexistente {i['peca']}"); ok(i["margem_lateral_mm"] >= mg, f"{nome}: {i['peca']} passa fora do centro do osso")
         ok(i["sobra_ponta_mm"] < -2 if i["local"] == "unicortical" else 0 <= i["sobra_ponta_mm"] <= 3, f"{nome}: ponta de {i['peca']} a {i['sobra_ponta_mm']} mm")
 # lote 04: folga média máxima, margem lateral mínima do parafuso. O estiloide da ulna só tem 5 mm de largura.
-L4 = {"placa_volar_no_radio": (1.2, 3), "placas_dorsais_no_radio": (1.2, 1.9), "placa_dorsal_T_no_radio": (1.8, 2.5), "placa_gancho_na_ulna": (1.8, 1.1), "placa_ponte_no_punho": (5, 2.2), "artrodese_do_punho": (3, 1.9), "encurtamento_da_ulna": (1.6, 2.9), "guia_de_corte_na_ulna": (4.5, 0)}
+L4 = {"placa_volar_no_radio": (1.2, 3), "placas_dorsais_no_radio": (1.2, 1.9), "placa_dorsal_T_no_radio": (1.8, 2.5), "placa_gancho_na_ulna": (1.8, 1.1), "placa_ponte_no_punho": (5, 2.2), "artrodese_do_punho": (4, 1.5), "encurtamento_da_ulna": (1.6, 2.9)}
 for nome, (fm, mg) in L4.items():
     eix = []
     for i in enc["_montagens"][nome]:

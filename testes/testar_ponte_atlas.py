@@ -42,6 +42,8 @@ for lado in "RL":
 # lado esquerdo: placas assimétricas são espelhadas e as normais continuam para fora
 for lado in "RL":
     atlas.load_region("01_membro_superior", side=lado, layers=["L1"], catalog_root=raiz)
+    antes = next(o for o in bpy.data.objects if o.name == f"bone.third_metacarpal.{lado}").matrix_world.copy(); n = mat.posar("punho_em_extensao", side=lado); o3 = next(o for o in bpy.data.objects if o.name == f"bone.third_metacarpal.{lado}")
+    assert n >= 13, n; c3 = sum((v.co for v in o3.data.vertices), Vector()) / len(o3.data.vertices); dy = (o3.matrix_world @ c3 - antes @ c3).y; assert .008 < dy < .025, dy          # a mão vai para dorsal nos dois lados
     for m in ("placa_volar_no_radio", "placas_dorsais_no_radio", "placa_gancho_na_ulna", "artrodese_do_punho"):
         ims = [o for o in mat.montar(m, side=lado) if o.type == "MESH"]; os_ = next(o for o in bpy.data.objects if o.name == ("bone.ulna." if "ulna" in m else "bone.radius.") + lado); im = os_.matrix_world.inverted()
         me = ims[0].data; cn = me.corner_normals; ruim = sum(cn[l].vector.dot(f.normal) < 0 for f in me.polygons for l in f.loop_indices)

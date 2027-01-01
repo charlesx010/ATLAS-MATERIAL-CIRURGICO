@@ -1,5 +1,5 @@
 """Render de uma montagem sobre o osso do atlas.
-Uso: python cena_montagem.py <glb_ossos_descompactado> umero|femur|patela|sindesmose|fibula|ponte|volar|dorsal|ponte_punho|artrodese|ulna|encurtamento|guia <saida.png> [--res 1400] [--am 64]"""
+Uso: python cena_montagem.py <glb_ossos_descompactado> umero|femur|patela|sindesmose|fibula|ponte|volar|dorsal|ponte_punho|artrodese|ulna|encurtamento <saida.png> [--res 1400] [--am 64]"""
 import os, sys
 import bpy
 from mathutils import Vector
@@ -11,8 +11,8 @@ MAO = ["radius", "ulna", "scaphoid", "lunate", "triquetrum", "pisiform", "trapez
 # cena: (ossos, montagem, direção da câmera, sobra em z nos dois sentidos)
 LOTE_04 = {
     "volar": (MAO, "placa_volar_no_radio", (-.25, -1, .1), .012), "dorsal": (MAO, "placas_dorsais_no_radio", (-.38, 1, .12), .012), "dorsal_t": (MAO, "placa_dorsal_T_no_radio", (-.2, 1, .12), .014),
-    "ponte_punho": (MAO, "placa_ponte_no_punho", (-.12, 1, .1), .004), "artrodese": (MAO, "artrodese_do_punho", (-.12, 1, .1), .006), "ulna": (MAO, "placa_gancho_na_ulna", (1, -.35, -.05), .006),
-    "encurtamento": (MAO, "encurtamento_da_ulna", (.3, -1, .05), .012), "guia": (MAO, "guia_de_corte_na_ulna", (.55, -1, .05), .012),
+    "ponte_punho": (MAO, "placa_ponte_no_punho", (-.12, 1, .1), .004), "artrodese": (MAO, "artrodese_do_punho", (-.3, 1, .1), .006), "ulna": (MAO, "placa_gancho_na_ulna", (1, -.35, -.05), .006),
+    "encurtamento": (MAO, "encurtamento_da_ulna", (.3, -1, .05), .012),
 }
 
 
@@ -51,6 +51,7 @@ def main():
         w = o.modifiers.new("w", "WELD"); w.merge_threshold = 1e-5
         s = o.modifiers.new("s", "SUBSURF"); s.render_levels = s.levels = 2; s.subdivision_type = "CATMULL_CLARK"
     ims = mat.montar("osteossintese_umero_proximal") if q == "umero" else mat.montar({"fibula": "terco_de_tubo_na_fibula", "ponte": "placa_ponte_no_femur", **{k: v[1] for k, v in LOTE_04.items()}}[q]) if q in ("fibula", "ponte", *LOTE_04) else mat.encaixar({"femur": "haste_cefalomedular_curta_240", "patela": "banda_tensao_patela", "sindesmose": "botao_sindesmose"}[q])
+    if q == "artrodese": mat.posar("punho_em_extensao")
     bpy.context.view_layer.update()
     P = [o.matrix_world @ Vector(c) for o in ims for c in o.bound_box]
     if q == "umero": P += [Vector((.024, -.02, .024)), Vector((-.03, .02, -.11))]; d = (-.80, -.85, .18)

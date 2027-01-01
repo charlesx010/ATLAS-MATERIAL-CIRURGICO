@@ -3,7 +3,7 @@
  "lote": 4,
  "nome_pt": "Placa de ulna distal com ganchos",
  "familia_catalogo": "placa_de_ulna_distal",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_ulna_distal_gancho"

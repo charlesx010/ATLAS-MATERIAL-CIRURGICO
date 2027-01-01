@@ -3,7 +3,7 @@
  "lote": 4,
  "nome_pt": "Placa de artrodese de punho: padrão, curta e reta",
  "familia_catalogo": "placa_de_artrodese_de_punho",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_artrodese_punho_curta",
@@ -37,9 +37,10 @@
    "status": "a_confirmar"
   },
   {
-   "medida": "dobra",
-   "valor": "10 graus de extensão, vale de 3 a 4 mm no carpo",
-   "status": "a_confirmar"
+   "medida": "contorno",
+   "valor": "curvas moldadas ao punho do atlas em 10 graus de extensão",
+   "status": "decisao_de_desenho",
+   "observacao": "a reta continua plana"
   },
   {
    "medida": "largura",

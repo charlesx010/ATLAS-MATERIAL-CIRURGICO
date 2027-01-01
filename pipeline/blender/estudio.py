@@ -71,7 +71,7 @@ def main():
     res = op("--res", 1400); preparar((res, int(res * .66)), op("--am", 64))
     grupo = op("--grupo", "").split(",") if "--grupo" in a else []
     foco = op("--foco", 0.0) / 1000          # mostra só os últimos N mm, com as pontas alinhadas
-    PLANAS = ("placa", "guia_corte", "arruela", "cerclagem", "cabo"); y = 0
+    PLANAS = ("placa", "arruela", "cerclagem", "cabo"); y = 0
     for i in grupo:                          # peças deitadas lado a lado, cabeças alinhadas à esquerda
         antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{RAIZ}/modelos/hi/{i}.glb")
         novos = [o for o in bpy.data.objects if o not in antes and o.type == "MESH"]

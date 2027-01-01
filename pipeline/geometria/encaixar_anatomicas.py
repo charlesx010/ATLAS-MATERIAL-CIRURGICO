@@ -76,6 +76,9 @@ def parafuso(m, R, t, furo, tipo, comps, modo):
     a = np.cross([0, 1, 0] if abs(d[1]) < .9 else [1, 0, 0], d); a /= np.linalg.norm(a)
     return dict(peca=f"parafuso_{tipo}x{k}", local={"bi": "bicortical", "sub": "subcondral", "uni": "unicortical"}.get(modo, "subcondral"), margem_lateral_mm=round(margem, 1), sobra_ponta_mm=round(float(k - saida), 1), matriz_mm=M4(np.c_[a, np.cross(d, a), d], o))
 
+EXT = 15.0                                                               # o punho do atlas está 5 graus fletido: 15 levam a 10 de extensão
+GRAU = 1.0
+
 
 def main():
     pasta = sys.argv[1]; E = os.path.join(RAIZ, "catalogo/encaixes.json"); e = json.load(open(E)); mont = e["_montagens"]; W = QUALIDADE["web"]
@@ -120,11 +123,20 @@ def main():
         cm = centro(mc[dedo], mc[dedo].bounds[0][2] + 33); ex = centro(rad, zr + alvo) - cm; R = quadro(ex, [0, 1, 0]); mont[chave] = rigida(pid, mao, "bone.radius.R", R, cm - R[:, 0] * xm, funcs, .02)
     punho("placa_ponte_punho_171", -53, 75, [(i, "cortical_2p7", "bi") for i in (0, 2, 3)] + [(i, "cortical_3p5", "bi") for i in (7, 9, 10)], "placa_ponte_no_punho", "third")
     A9 = [(i, "cortical_3p5", "bi") for i in (0, 1, 2, 3)] + [(i, "bloqueado_2p7", "bi") for i in (4, 5, 6, 7)] + [(8, "bloqueado_2p7", "sub")]
-    # o punho do atlas está neutro: só a placa reta encosta. As curvas pedem cerca de 10 graus de extensão da mão na cena.
-    punho("placa_artrodese_punho_reta", -40.5, 35, A9, "artrodese_do_punho", "third")
+    # pose de cena: punho em 10 graus de extensão, rotação dividida: metade na radiocarpal e metade na mediocarpal. O atlas não muda.
+    def gira(c, graus):
+        M = trimesh.transformations.rotation_matrix(math.radians(graus), np.cross([0, 1, 0], er), c); return M
+    lun, cap = osso(pasta, "lunate"), osso(pasta, "capitate"); c1 = np.r_[lun.centroid[:2], lun.bounds[1][2]]; c2 = np.r_[cap.centroid[:2], cap.bounds[1][2]]
+    A = gira(c1, EXT / 2); D = A @ gira(c2, EXT / 2); prox = ("scaphoid", "lunate", "triquetrum", "pisiform")
+    e.setdefault("_poses", {})["punho_em_extensao"] = [dict(ossos=list(prox), matriz_mm=A.round(5).tolist()), dict(ossos=["trapezium", "trapezoid", "capitate", "hamate", "metacarpal", "phalanx"], matriz_mm=D.round(5).tolist())]
+    def posto(n): m = osso(pasta, n); m.apply_transform(A if n in prox else D); return m
+    mao = trimesh.util.concatenate([rad] + [posto(n) for n in ("lunate", "scaphoid", "capitate", "trapezoid", "hamate", "triquetrum", "second_metacarpal", "third_metacarpal", "fourth_metacarpal")]); mc["third"] = posto("third_metacarpal")
+    cm = centro(mc["third"], mc["third"].bounds[0][2] + 33); R = quadro(centro(rad, zr + 75) - [4, 0, 0] - cm, [0, 1, 0])
+    for n, x, itens, chave in (("padrao", -40.5, [i for i in A9 if i[0] != 3], "artrodese_do_punho"), ("curta", -32, [], None)):
+        it = fazer(f"placa_artrodese_punho_{n}", mao, "bone.radius.R", "01_membro_superior", R, cm - R[:, 0] * x, (4, 0), itens, None, suave=GRAU)
+        if chave: mont[chave] = it
     R = quadro(eu, [0, -1, 0]); c0 = centro(uln, zu + 62)
     mont["encurtamento_da_ulna"] = rigida("placa_encurtamento_ulna_6f", uln, "bone.ulna.R", R, c0, [(i, "bloqueado_2p7", "bi") for i in (0, 1, 4, 5)])
-    mont["guia_de_corte_na_ulna"] = rigida("guia_corte_ulna", uln, "bone.ulna.R", R, c0, [])
     json.dump(e, open(E, "w"), indent=1, ensure_ascii=False)
 
 

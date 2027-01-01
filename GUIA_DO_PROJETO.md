@@ -12,7 +12,7 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 | Lote 01 (parafusos e arruelas) | Aprovado |
 | Lote 02 (fios, cerclagem, hastes elásticas, grampos, botão) | Aprovado. Fase 2 fechada |
 | Lote 03 (placas retas gerais) | Aprovado. Terço de tubo moldado na fíbula, a seu pedido |
-| Lote 04 (rádio distal e punho) | 6 famílias, 13 placas e 1 guia de corte, **aguardando sua aprovação** |
+| Lote 04 (rádio distal e punho) | Aprovado, 6 famílias e 13 placas. Guia de corte retirado a seu pedido |
 | Montagens no osso | Placa de úmero proximal com 12 parafusos, a 8 mm do topo do tubérculo maior; haste cefalomedular no fêmur, toda dentro do osso |
 | Próximo passo | Seu sim no lote 04. Depois: clavícula e ombro, cotovelo, metacarpo e falange |
 

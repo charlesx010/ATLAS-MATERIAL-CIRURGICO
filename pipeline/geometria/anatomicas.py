@@ -124,32 +124,12 @@ def ponte(comp=188.0):
     X += -d; return dict(esp=3.2, blocos=b, furos=f, filete=4, curva=(x, np.c_[X, z]))
 
 
-def artrodese(comp, dobra):
-    """Quatro furos 3,5 no rádio, um no capitato e quatro 2,7 no metacarpo."""
-    e = (comp - 117.5) / 2; f = [(comp / 2 - 7 - 12.5 * i, 0, "C", 1.0, 1, 0) for i in range(4 if comp > 100 else 3)]
+def artrodese(comp):
+    """Quatro furos 3,5 no rádio, um no capitato e quatro 2,7 no metacarpo. As curvas vêm do molde feito no punho em extensão."""
+    f = [(comp / 2 - 7 - 12.5 * i, 0, "C", 1.0, 1, 0) for i in range(4 if comp > 100 else 3)]
     f += [(-comp / 2 + 5.5 + 8.6 * i, 0, "C", K24, -1, 0) for i in range(4 if comp > 100 else 3)] + [(-comp / 2 + (45.5 if comp > 100 else 34.5), 0, "B", K24, 0, 0)]
     b = [[(-comp / 2 + 3.7, 0, 3.7), (-comp / 2 + 36, 0, 3.9)], [(-comp / 2 + 36, 0, 3.9), (comp / 2 - 50, 0, 5.3)], [(comp / 2 - 50, 0, 5.3), (comp / 2 - 5.3, 0, 5.3)]]
-    x = np.linspace(-comp / 2, comp / 2, 900); c = None
-    if dobra:                                                           # vale sobre o carpo e extensão do punho
-        v, a = dobra; xc = -comp / 2 + (52 if comp > 100 else 41); inc = math.radians(a) * (1 - suave(x, xc - 9, xc + 9)); z = np.r_[0, np.cumsum(-np.sin(inc[:-1]) * np.diff(x))]; z -= z[-1]
-        z = z - v * np.exp(-((x - xc) / 13.0) ** 2); dx = np.sqrt(np.maximum(1e-9, np.diff(x) ** 2 - np.diff(z) ** 2)); c = np.c_[np.r_[0, np.cumsum(dx)] - comp / 2, z]
-    return dict(esp=3.5, blocos=b, furos=f, filete=4, curva=(x, c) if c is not None else None, material="aco")
-
-
-ENCURTA = 4.0                                                           # osso retirado entre os dois cortes, ao longo da ulna
-FUROS_GUIA = [s * (a + ENCURTA / 2) for s, a in ((-1, 24.0), (-1, 14.4), (1, 14.4), (1, 24.0))]   # furos da placa afastados pelo encurtamento
-
-
-def guia_corte(q):
-    """Bloco-guia de osteotomia oblíqua da ulna: dois cortes paralelos e luvas de broca nos furos da placa."""
-    fino = q["seg"] > 64; s = 64 if fino else 20
-    b = almofada(suavizar_contorno(np.array([(-32, -7.5), (32, -7.5), (32, 7.5), (-32, 7.5)], float), 1.6, .4 if fino else 1.6), 0, 15, 1.1, .5, 6 if fino else 3)
-    fend = [Manifold.cube([.9, 11.4, 60], True).rotate([0, 45, 0]).translate([x, 0, 7.5]) for x in (-(ENCURTA - 1.27) / 2, (ENCURTA - 1.27) / 2)]
-    fur = [Manifold.cylinder(40, 1.45, 1.45, s, True).translate([x, 0, 0]) for x in FUROS_GUIA] + [Manifold.cylinder(40, .85, .85, s, True).translate([x, 4.8, 0]) for x in (-21, 21)]
-    sulco = [Manifold.cylinder(70, 6.5, 6.5, s, True).rotate([0, 90, 0]).translate([0, 0, -4.3])]
-    luva = [revolver([(1.45, 13), (3.3, 13), (3.3, 18.5), (2.9, 19), (1.45, 19)], q["seg"]).translate([x, 0, 0]) for x in FUROS_GUIA]
-    guia_corte.furos = [(np.array([x, 0, 19.0]), np.array([0, 0, 1.0]), "B") for x in FUROS_GUIA]
-    return {"guia": (b - Manifold.batch_boolean(fend + fur + sulco, m3.OpType.Add) + Manifold.batch_boolean(luva, m3.OpType.Add), "aco_escovado")}
+    return dict(esp=3.5, blocos=b, furos=f, filete=4, material="aco")
 
 
 def _an(pid, d):
@@ -163,15 +143,21 @@ D = {
     "placa_volar_radio_5x3": volar(5, 3, INCL), "placa_volar_radio_4x3": volar(4, 3, INCL), "placa_volar_radio_longa_4x8": volar(4, 8, INCL),
     "placa_dorsal_radio_reta_6f": dorsal("reta"), "placa_dorsal_radio_L_3x4": dorsal("L"), "placa_dorsal_radio_T_3x3": dorsal("T"),
     "placa_ulna_distal_gancho": ulna_gancho(), "placa_ponte_punho_188": ponte(188.0), "placa_ponte_punho_171": ponte(171.0),
-    "placa_artrodese_punho_padrao": artrodese(117.5, (4.0, 10)), "placa_artrodese_punho_curta": artrodese(94.0, (3.0, 10)), "placa_artrodese_punho_reta": artrodese(117.5, None),
+    "placa_artrodese_punho_padrao": artrodese(117.5), "placa_artrodese_punho_curta": artrodese(94.0), "placa_artrodese_punho_reta": artrodese(117.5),
 }
 PECAS = {**{i: _an(i, d) for i, d in D.items()},
-         "placa_encurtamento_ulna_6f": _P(placas.reta, furos=6, larg=9, esp=3.0, passo=9.6, comp=62, tipo="combinado", k=K24, alivio=False, afila=.2, material="titanio"),
-         "guia_corte_ulna": guia_corte}
+         "placa_encurtamento_ulna_6f": _P(placas.reta, furos=6, larg=9, esp=3.0, passo=9.6, comp=62, tipo="combinado", k=K24, alivio=False, afila=.2, material="titanio")}
 
 
 def obter(pid): return PECAS.get(pid)
-PARAFUSOS = ["parafuso_bloqueado_2p0x10", "parafuso_bloqueado_2p0x14", "parafuso_bloqueado_2p0x16", "parafuso_bloqueado_2p0x8", "parafuso_bloqueado_2p4x10", "parafuso_bloqueado_2p4x14", "parafuso_bloqueado_2p4x18", "parafuso_bloqueado_2p4x20", "parafuso_bloqueado_2p4x22", "parafuso_bloqueado_2p7x12", "parafuso_bloqueado_2p7x14", "parafuso_bloqueado_2p7x16", "parafuso_bloqueado_2p7x18", "parafuso_cortical_2p7x16", "parafuso_cortical_2p7x18", "parafuso_cortical_2p7x24", "parafuso_cortical_3p5x26"]   # comprimentos pedidos pelas montagens
-def ids_lote(): return list(PECAS) + PARAFUSOS
+EXTRAS = ["parafuso_bloqueado_2p0x10"]
+
+
+def parafusos_das_montagens():
+    """Comprimentos de parafuso pedidos por catalogo/encaixes.json."""
+    return sorted({i["peca"] for m in json.load(open(MOLDES.replace("moldes", "encaixes"), encoding="utf-8"))["_montagens"].values() for i in m if i["peca"].startswith("parafuso")} | set(EXTRAS))
+
+
+def ids_lote(): return list(PECAS) + parafusos_das_montagens()
 def furos(pid, q="web"):
     PECAS[pid](QUALIDADE[q]); return perfilada.furos

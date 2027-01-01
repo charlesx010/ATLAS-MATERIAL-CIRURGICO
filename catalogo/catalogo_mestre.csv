@@ -8,8 +8,8 @@ parafuso_cortical_4p5_mm;Parafuso cortical 4,5 mm;4.5 mm cortical screw;trauma;p
 parafuso_esponjoso_4p0_mm;Parafuso esponjoso 4,0 mm;4.0 mm cancellous screw;trauma;parafusos;metáfises pequenas;10-60 mm, rosca parcial e total;aço, titânio;A;2;aprovado
 parafuso_esponjoso_6p5_mm;Parafuso esponjoso 6,5 mm;6.5 mm cancellous screw;trauma;parafusos;metáfises grandes, pelve;30-120 mm, rosca 16, 32 e total;aço, titânio;A;2;aprovado
 parafuso_maleolar_4p5_mm;Parafuso maleolar 4,5 mm;4.5 mm malleolar screw;trauma;parafusos;tornozelo;25-70 mm;aço;A;2;aprovado
-parafuso_bloqueado_2p0_mm;Parafuso bloqueado 2,0 mm;2.0 mm locking screw;trauma;parafusos;ulna distal, mão;6-30 mm;aço, titânio;A;2;em_aprovacao
-parafuso_bloqueado_2p4_2p7_mm;Parafuso bloqueado 2,4/2,7 mm;2.4/2.7 mm locking screw;trauma;parafusos;punho, pé;8-60 mm;aço, titânio;A;2;em_aprovacao
+parafuso_bloqueado_2p0_mm;Parafuso bloqueado 2,0 mm;2.0 mm locking screw;trauma;parafusos;ulna distal, mão;6-30 mm;aço, titânio;A;2;aprovado
+parafuso_bloqueado_2p4_2p7_mm;Parafuso bloqueado 2,4/2,7 mm;2.4/2.7 mm locking screw;trauma;parafusos;punho, pé;8-60 mm;aço, titânio;A;2;aprovado
 parafuso_bloqueado_3p5_mm;Parafuso bloqueado 3,5 mm;3.5 mm locking screw;trauma;parafusos;geral;10-95 mm;aço, titânio;A;2;aprovado
 parafuso_bloqueado_5p0_mm;Parafuso bloqueado 5,0 mm;5.0 mm locking screw;trauma;parafusos;fêmur, tíbia;14-120 mm;aço, titânio;A;2;aprovado
 parafuso_bloqueado_de_angulo_variavel;Parafuso bloqueado de ângulo variável;variable-angle locking screw;trauma;parafusos;periarticular;2,4 / 2,7 / 3,5 / 5,0 mm;aço, titânio;B;2;aprovado
@@ -52,12 +52,12 @@ placa_posterolateral_de_umero_distal;Placa posterolateral de úmero distal;poste
 placa_de_olecrano;Placa de olécrano;olecranon plate;trauma;placas_membro_superior;ulna proximal;2-12 furos, D/E;aço, titânio;B;3;planejado
 placa_de_coronoide;Placa de coronoide;coronoid plate;trauma;placas_membro_superior;ulna proximal;D/E;titânio;B;3;planejado
 placa_de_cabeca_e_colo_do_radio;Placa de cabeça e colo do rádio;radial head and neck plate;trauma;placas_membro_superior;rádio proximal;T, L, borda;aço, titânio;B;3;planejado
-placa_volar_de_radio_distal;Placa volar de rádio distal;volar distal radius plate;trauma;placas_membro_superior;rádio distal;estreita, larga, longa, D/E;titânio, aço;C;3;em_aprovacao
-placa_dorsal_de_radio_distal;Placa dorsal de rádio distal;dorsal distal radius plate;trauma;placas_membro_superior;rádio distal;L, T, coluna radial;titânio, aço;B;3;em_aprovacao
-placa_ponte_de_punho;Placa ponte de punho;wrist spanning plate;trauma;placas_membro_superior;punho;180 mm;aço, titânio;B;3;em_aprovacao
-placa_de_ulna_distal;Placa de ulna distal;distal ulna hook plate;trauma;placas_membro_superior;ulna distal;gancho;titânio, aço;B;3;em_aprovacao
-placa_de_encurtamento_da_ulna;Placa de encurtamento da ulna;ulnar shortening plate;trauma;placas_membro_superior;ulna;com guia de corte;aço, titânio;B;3;em_aprovacao
-placa_de_artrodese_de_punho;Placa de artrodese de punho;wrist fusion plate;trauma;placas_membro_superior;punho;curva curta, padrão, reta;aço, titânio;B;3;em_aprovacao
+placa_volar_de_radio_distal;Placa volar de rádio distal;volar distal radius plate;trauma;placas_membro_superior;rádio distal;estreita, larga, longa, D/E;titânio, aço;C;3;aprovado
+placa_dorsal_de_radio_distal;Placa dorsal de rádio distal;dorsal distal radius plate;trauma;placas_membro_superior;rádio distal;L, T, coluna radial;titânio, aço;B;3;aprovado
+placa_ponte_de_punho;Placa ponte de punho;wrist spanning plate;trauma;placas_membro_superior;punho;180 mm;aço, titânio;B;3;aprovado
+placa_de_ulna_distal;Placa de ulna distal;distal ulna hook plate;trauma;placas_membro_superior;ulna distal;gancho;titânio, aço;B;3;aprovado
+placa_de_encurtamento_da_ulna;Placa de encurtamento da ulna;ulnar shortening plate;trauma;placas_membro_superior;ulna;6 e 8 furos;aço, titânio;B;3;aprovado
+placa_de_artrodese_de_punho;Placa de artrodese de punho;wrist fusion plate;trauma;placas_membro_superior;punho;curva curta, padrão, reta;aço, titânio;B;3;aprovado
 placas_de_metacarpo_e_falange;Placas de metacarpo e falange;metacarpal and phalangeal plates;trauma;placas_membro_superior;mão;reta, T, Y, lateral;titânio, aço;B;3;planejado
 placa_de_sinfise_pubica;Placa de sínfise púbica;symphyseal plate;trauma;placas_pelve_membro_inferior;pelve;4-6 furos;aço;B;4;planejado
 placa_pre_curvada_de_pelve_e_acetabulo;Placa pré-curvada de pelve e acetábulo;pelvic brim plate;trauma;placas_pelve_membro_inferior;acetábulo;infrapectínea, suprapectínea;aço;C;4;planejado

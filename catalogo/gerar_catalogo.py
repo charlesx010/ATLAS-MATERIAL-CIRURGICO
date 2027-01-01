@@ -66,7 +66,7 @@ Placa volar de rádio distal|volar distal radius plate|rádio distal|estreita, l
 Placa dorsal de rádio distal|dorsal distal radius plate|rádio distal|L, T, coluna radial|titânio, aço|B
 Placa ponte de punho|wrist spanning plate|punho|180 mm|aço, titânio|B
 Placa de ulna distal|distal ulna hook plate|ulna distal|gancho|titânio, aço|B
-Placa de encurtamento da ulna|ulnar shortening plate|ulna|com guia de corte|aço, titânio|B
+Placa de encurtamento da ulna|ulnar shortening plate|ulna|6 e 8 furos|aço, titânio|B
 Placa de artrodese de punho|wrist fusion plate|punho|curva curta, padrão, reta|aço, titânio|B
 Placas de metacarpo e falange|metacarpal and phalangeal plates|mão|reta, T, Y, lateral|titânio, aço|B
 """),
