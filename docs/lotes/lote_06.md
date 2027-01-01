@@ -1,6 +1,6 @@
 # Lote 06: cotovelo (Fase 3)
 
-**Situação:** em aprovação. Folha de imagens: `previews/folha_lote_06.jpg`.
+**Situação:** aprovado em 01/01/2027. Placa medial mantida acima da ponta do epicôndilo; dois furos da placa com apoio ficam vazios. Folha de imagens: `previews/folha_lote_06.jpg`.
 
 - 7 famílias e 16 peças: úmero distal medial (3, 5 e 7 furos), posterolateral (3, 5 e 7 furos, e 5 furos com apoio lateral), extra-articular (7 furos), olécrano (3 e 5 furos), coronoide, cabeça do rádio (colo e borda) e prótese de cabeça do rádio (20, 22 e 24 mm).
 - As placas são moldadas aos ossos do atlas. A inclinação dos furos bloqueados foi escolhida por `inclinar.py`, para os parafusos ficarem no osso sem se cruzarem.

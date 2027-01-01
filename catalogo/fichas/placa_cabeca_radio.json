@@ -3,7 +3,7 @@
  "lote": 6,
  "nome_pt": "Placas de cabeça do rádio: colo com 2 furos e borda com 3",
  "familia_catalogo": "placa_de_cabeca_e_colo_do_radio",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_cabeca_radio_borda_3f",

@@ -17,6 +17,7 @@ Biblioteca 3D genérica de implantes e instrumentais, compatível com o `open-or
 - Lote 03 aprovado em 01/01/2027. Terço de tubo é moldado na fíbula; placa-ponte do fêmur fica reta.
 - Lote 04 aprovado em 01/01/2027, sem guia de corte da ulna (retirado a pedido). Artrodese de punho com placa curva e mão em 10 graus de extensão. Lote 05: clavícula e ombro.
 - Lote 05 aprovado em 01/01/2027. Placa-gancho: só a de 18 mm montada no osso. Lote 06: cotovelo.
+- Lote 06 aprovado em 01/01/2027. Placa medial de úmero distal fica acima da ponta do epicôndilo; na placa com apoio, dois furos distais ficam vazios. Lote 07: metacarpo e falange.
 - Referências: fontes públicas, inclusive sites de fabricantes e lojas.
 
 ## Regras

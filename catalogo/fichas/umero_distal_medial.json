@@ -3,7 +3,7 @@
  "lote": 6,
  "nome_pt": "Placa medial de úmero distal: 3, 5 e 7 furos",
  "familia_catalogo": "placa_medial_de_umero_distal",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_umero_distal_medial_3f",

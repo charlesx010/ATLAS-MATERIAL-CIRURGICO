@@ -46,12 +46,12 @@ placa_gancho_de_clavicula;Placa gancho de clavícula;clavicle hook plate;trauma;
 placa_de_escapula_e_glenoide;Placa de escápula e glenoide;scapula plate;trauma;placas_membro_superior;escápula;borda lateral, espinha;aço, titânio;B;3;aprovado
 placa_bloqueada_de_umero_proximal;Placa bloqueada de úmero proximal;proximal humerus locking plate;trauma;placas_membro_superior;úmero proximal;3 e 5 furos, longa;aço, titânio;C;3;aprovado
 placa_de_tuberculo_maior;Placa de tubérculo maior;greater tuberosity plate;trauma;placas_membro_superior;úmero proximal;curta;titânio;B;3;aprovado
-placa_extra_articular_de_umero_distal;Placa extra-articular de úmero distal;extra-articular distal humerus plate;trauma;placas_membro_superior;úmero distal;4-10 furos, D/E;aço, titânio;B;3;em_aprovacao
-placa_medial_de_umero_distal;Placa medial de úmero distal;medial distal humerus plate;trauma;placas_membro_superior;úmero distal;3-9 furos;aço, titânio;B;3;em_aprovacao
-placa_posterolateral_de_umero_distal;Placa posterolateral de úmero distal;posterolateral distal humerus plate;trauma;placas_membro_superior;úmero distal;3-9 furos, com apoio lateral;aço, titânio;B;3;em_aprovacao
-placa_de_olecrano;Placa de olécrano;olecranon plate;trauma;placas_membro_superior;ulna proximal;2-12 furos, D/E;aço, titânio;B;3;em_aprovacao
-placa_de_coronoide;Placa de coronoide;coronoid plate;trauma;placas_membro_superior;ulna proximal;D/E;titânio;B;3;em_aprovacao
-placa_de_cabeca_e_colo_do_radio;Placa de cabeça e colo do rádio;radial head and neck plate;trauma;placas_membro_superior;rádio proximal;T, L, borda;aço, titânio;B;3;em_aprovacao
+placa_extra_articular_de_umero_distal;Placa extra-articular de úmero distal;extra-articular distal humerus plate;trauma;placas_membro_superior;úmero distal;4-10 furos, D/E;aço, titânio;B;3;aprovado
+placa_medial_de_umero_distal;Placa medial de úmero distal;medial distal humerus plate;trauma;placas_membro_superior;úmero distal;3-9 furos;aço, titânio;B;3;aprovado
+placa_posterolateral_de_umero_distal;Placa posterolateral de úmero distal;posterolateral distal humerus plate;trauma;placas_membro_superior;úmero distal;3-9 furos, com apoio lateral;aço, titânio;B;3;aprovado
+placa_de_olecrano;Placa de olécrano;olecranon plate;trauma;placas_membro_superior;ulna proximal;2-12 furos, D/E;aço, titânio;B;3;aprovado
+placa_de_coronoide;Placa de coronoide;coronoid plate;trauma;placas_membro_superior;ulna proximal;D/E;titânio;B;3;aprovado
+placa_de_cabeca_e_colo_do_radio;Placa de cabeça e colo do rádio;radial head and neck plate;trauma;placas_membro_superior;rádio proximal;T, L, borda;aço, titânio;B;3;aprovado
 placa_volar_de_radio_distal;Placa volar de rádio distal;volar distal radius plate;trauma;placas_membro_superior;rádio distal;estreita, larga, longa, D/E;titânio, aço;C;3;aprovado
 placa_dorsal_de_radio_distal;Placa dorsal de rádio distal;dorsal distal radius plate;trauma;placas_membro_superior;rádio distal;L, T, coluna radial;titânio, aço;B;3;aprovado
 placa_ponte_de_punho;Placa ponte de punho;wrist spanning plate;trauma;placas_membro_superior;punho;180 mm;aço, titânio;B;3;aprovado
@@ -219,7 +219,7 @@ protese_anatomica_de_ombro;Prótese anatômica de ombro;anatomic shoulder arthro
 protese_reversa_de_ombro;Prótese reversa de ombro;reverse shoulder arthroplasty;artroplastia;ombro_cotovelo_outros;ombro;glenosfera 36-42, metaglene, bandeja, inserto;titânio, cromo-cobalto, polietileno;C;7;planejado
 hemiartroplastia_de_ombro_para_fratura;Hemiartroplastia de ombro para fratura;fracture shoulder hemiarthroplasty;artroplastia;ombro_cotovelo_outros;ombro;com aletas;titânio, cromo-cobalto;C;7;planejado
 protese_total_de_cotovelo;Prótese total de cotovelo;total elbow arthroplasty;artroplastia;ombro_cotovelo_outros;cotovelo;articulada;titânio, cromo-cobalto, polietileno;C;7;planejado
-protese_de_cabeca_do_radio;Prótese de cabeça do rádio;radial head prosthesis;artroplastia;ombro_cotovelo_outros;cotovelo;monopolar, bipolar;cromo-cobalto, titânio;B;7;em_aprovacao
+protese_de_cabeca_do_radio;Prótese de cabeça do rádio;radial head prosthesis;artroplastia;ombro_cotovelo_outros;cotovelo;monopolar, bipolar;cromo-cobalto, titânio;B;7;aprovado
 protese_de_tornozelo;Prótese de tornozelo;total ankle arthroplasty;artroplastia;ombro_cotovelo_outros;tornozelo;3 componentes;cromo-cobalto, polietileno;C;7;planejado
 protese_de_silicone_mcf;Prótese de silicone MCF;silicone MCP implant;artroplastia;ombro_cotovelo_outros;mão;00-9;silicone;B;7;planejado
 endoprotese_tumoral_modular;Endoprótese tumoral modular;modular tumour endoprosthesis;artroplastia;ombro_cotovelo_outros;fêmur, tíbia, úmero;segmentos;titânio, cromo-cobalto;C;7;planejado
