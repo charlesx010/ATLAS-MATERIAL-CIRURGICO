@@ -1,24 +1,24 @@
 id;nome_pt;nome_en;area;familia;regiao;variantes;materiais;complexidade;fase;status
-parafuso_cortical_1p5_mm;Parafuso cortical 1,5 mm;1.5 mm cortical screw;trauma;parafusos;mão e pé;6-24 mm;aço, titânio;A;2;planejado
-parafuso_cortical_2p0_mm;Parafuso cortical 2,0 mm;2.0 mm cortical screw;trauma;parafusos;mão e pé;6-38 mm;aço, titânio;A;2;planejado
-parafuso_cortical_2p4_mm;Parafuso cortical 2,4 mm;2.4 mm cortical screw;trauma;parafusos;punho, mão;6-40 mm;aço, titânio;A;2;planejado
-parafuso_cortical_2p7_mm;Parafuso cortical 2,7 mm;2.7 mm cortical screw;trauma;parafusos;punho, pé, tornozelo;10-60 mm;aço, titânio;A;2;planejado
-parafuso_cortical_3p5_mm;Parafuso cortical 3,5 mm;3.5 mm cortical screw;trauma;parafusos;geral;10-110 mm;aço, titânio;A;2;piloto_em_aprovacao
-parafuso_cortical_4p5_mm;Parafuso cortical 4,5 mm;4.5 mm cortical screw;trauma;parafusos;fêmur, tíbia, úmero;14-140 mm;aço, titânio;A;2;planejado
-parafuso_esponjoso_4p0_mm;Parafuso esponjoso 4,0 mm;4.0 mm cancellous screw;trauma;parafusos;metáfises pequenas;10-60 mm, rosca parcial e total;aço, titânio;A;2;planejado
-parafuso_esponjoso_6p5_mm;Parafuso esponjoso 6,5 mm;6.5 mm cancellous screw;trauma;parafusos;metáfises grandes, pelve;30-120 mm, rosca 16, 32 e total;aço, titânio;A;2;planejado
-parafuso_maleolar_4p5_mm;Parafuso maleolar 4,5 mm;4.5 mm malleolar screw;trauma;parafusos;tornozelo;25-70 mm;aço;A;2;planejado
-parafuso_bloqueado_2p4_2p7_mm;Parafuso bloqueado 2,4/2,7 mm;2.4/2.7 mm locking screw;trauma;parafusos;punho, pé;8-60 mm;aço, titânio;A;2;planejado
-parafuso_bloqueado_3p5_mm;Parafuso bloqueado 3,5 mm;3.5 mm locking screw;trauma;parafusos;geral;10-95 mm;aço, titânio;A;2;piloto_em_aprovacao
-parafuso_bloqueado_5p0_mm;Parafuso bloqueado 5,0 mm;5.0 mm locking screw;trauma;parafusos;fêmur, tíbia;14-120 mm;aço, titânio;A;2;planejado
+parafuso_cortical_1p5_mm;Parafuso cortical 1,5 mm;1.5 mm cortical screw;trauma;parafusos;mão e pé;6-24 mm;aço, titânio;A;2;em_aprovacao
+parafuso_cortical_2p0_mm;Parafuso cortical 2,0 mm;2.0 mm cortical screw;trauma;parafusos;mão e pé;6-38 mm;aço, titânio;A;2;em_aprovacao
+parafuso_cortical_2p4_mm;Parafuso cortical 2,4 mm;2.4 mm cortical screw;trauma;parafusos;punho, mão;6-40 mm;aço, titânio;A;2;em_aprovacao
+parafuso_cortical_2p7_mm;Parafuso cortical 2,7 mm;2.7 mm cortical screw;trauma;parafusos;punho, pé, tornozelo;10-60 mm;aço, titânio;A;2;em_aprovacao
+parafuso_cortical_3p5_mm;Parafuso cortical 3,5 mm;3.5 mm cortical screw;trauma;parafusos;geral;10-110 mm;aço, titânio;A;2;aprovado
+parafuso_cortical_4p5_mm;Parafuso cortical 4,5 mm;4.5 mm cortical screw;trauma;parafusos;fêmur, tíbia, úmero;14-140 mm;aço, titânio;A;2;em_aprovacao
+parafuso_esponjoso_4p0_mm;Parafuso esponjoso 4,0 mm;4.0 mm cancellous screw;trauma;parafusos;metáfises pequenas;10-60 mm, rosca parcial e total;aço, titânio;A;2;em_aprovacao
+parafuso_esponjoso_6p5_mm;Parafuso esponjoso 6,5 mm;6.5 mm cancellous screw;trauma;parafusos;metáfises grandes, pelve;30-120 mm, rosca 16, 32 e total;aço, titânio;A;2;em_aprovacao
+parafuso_maleolar_4p5_mm;Parafuso maleolar 4,5 mm;4.5 mm malleolar screw;trauma;parafusos;tornozelo;25-70 mm;aço;A;2;em_aprovacao
+parafuso_bloqueado_2p4_2p7_mm;Parafuso bloqueado 2,4/2,7 mm;2.4/2.7 mm locking screw;trauma;parafusos;punho, pé;8-60 mm;aço, titânio;A;2;em_aprovacao
+parafuso_bloqueado_3p5_mm;Parafuso bloqueado 3,5 mm;3.5 mm locking screw;trauma;parafusos;geral;10-95 mm;aço, titânio;A;2;aprovado
+parafuso_bloqueado_5p0_mm;Parafuso bloqueado 5,0 mm;5.0 mm locking screw;trauma;parafusos;fêmur, tíbia;14-120 mm;aço, titânio;A;2;em_aprovacao
 parafuso_bloqueado_de_angulo_variavel;Parafuso bloqueado de ângulo variável;variable-angle locking screw;trauma;parafusos;periarticular;2,4 / 2,7 / 3,5 / 5,0 mm;aço, titânio;B;2;planejado
-parafuso_bloqueado_periprotetico;Parafuso bloqueado periprotético;periprosthetic locking screw;trauma;parafusos;fêmur;8-18 mm, ponta romba;aço, titânio;A;2;planejado
-parafuso_canulado_3p0_3p5_4p0_mm;Parafuso canulado 3,0/3,5/4,0 mm;small cannulated screw;trauma;parafusos;escafoide, maléolo, pé;10-70 mm;aço, titânio;A;2;planejado
-parafuso_canulado_4p5_mm;Parafuso canulado 4,5 mm;4.5 mm cannulated screw;trauma;parafusos;tornozelo, tálus;20-80 mm;aço, titânio;A;2;planejado
-parafuso_canulado_6p5_7p0_7p3_mm;Parafuso canulado 6,5/7,0/7,3 mm;large cannulated screw;trauma;parafusos;colo do fêmur, sacroilíaca;40-150 mm, rosca 16, 32 e total;aço, titânio;A;2;planejado
-parafuso_de_compressao_sem_cabeca;Parafuso de compressão sem cabeça;headless compression screw;trauma;parafusos;escafoide, falanges, cabeça do rádio;2,0-7,5 mm;titânio;B;2;planejado
-parafuso_de_bloqueio_para_haste;Parafuso de bloqueio para haste;interlocking bolt;trauma;parafusos;fêmur, tíbia, úmero;4,0 / 5,0 / 6,0 mm;titânio;A;2;planejado
-arruela_lisa_e_espiculada;Arruela lisa e espiculada;plain and spiked washer;trauma;parafusos;geral;7 / 13 / 16 mm;aço, titânio;A;2;planejado
+parafuso_bloqueado_periprotetico;Parafuso bloqueado periprotético;periprosthetic locking screw;trauma;parafusos;fêmur;8-18 mm, ponta romba;aço, titânio;A;2;em_aprovacao
+parafuso_canulado_3p0_3p5_4p0_mm;Parafuso canulado 3,0/3,5/4,0 mm;small cannulated screw;trauma;parafusos;escafoide, maléolo, pé;10-70 mm;aço, titânio;A;2;em_aprovacao
+parafuso_canulado_4p5_mm;Parafuso canulado 4,5 mm;4.5 mm cannulated screw;trauma;parafusos;tornozelo, tálus;20-80 mm;aço, titânio;A;2;em_aprovacao
+parafuso_canulado_6p5_7p0_7p3_mm;Parafuso canulado 6,5/7,0/7,3 mm;large cannulated screw;trauma;parafusos;colo do fêmur, sacroilíaca;40-150 mm, rosca 16, 32 e total;aço, titânio;A;2;em_aprovacao
+parafuso_de_compressao_sem_cabeca;Parafuso de compressão sem cabeça;headless compression screw;trauma;parafusos;escafoide, falanges, cabeça do rádio;2,0-7,5 mm;titânio;B;2;em_aprovacao
+parafuso_de_bloqueio_para_haste;Parafuso de bloqueio para haste;interlocking bolt;trauma;parafusos;fêmur, tíbia, úmero;4,0 / 5,0 / 6,0 mm;titânio;A;2;em_aprovacao
+arruela_lisa_e_espiculada;Arruela lisa e espiculada;plain and spiked washer;trauma;parafusos;geral;7 / 13 / 16 mm;aço, titânio;A;2;em_aprovacao
 parafuso_pino_pediatrico_de_epifisiolise;Parafuso-pino pediátrico de epifisiólise;SCFE screw;trauma;parafusos;quadril pediátrico;rosca 16 e 32 mm;aço, titânio;A;2;planejado
 fio_de_kirschner;Fio de Kirschner;Kirschner wire;trauma;fios_e_cerclagem;geral;"0,8-3,0 mm; 150 e 310 mm; liso e rosqueado";aço;A;2;planejado
 fio_guia_rosqueado;Fio guia rosqueado;threaded guide wire;trauma;fios_e_cerclagem;geral;1,1-3,2 mm;aço;A;2;planejado
@@ -34,7 +34,7 @@ placa_de_minifragmentos_1p5_2p0_mm;Placa de minifragmentos 1,5/2,0 mm;mini-fragm
 placa_um_terco_de_tubo;Placa um terço de tubo;one-third tubular plate;trauma;placas_retas;fíbula, ulna;3-12 furos, convencional e bloqueada;aço, titânio;A;3;planejado
 placa_dcp_3p5_mm;Placa DCP 3,5 mm;3.5 mm dynamic compression plate;trauma;placas_retas;antebraço;4-12 furos;aço;A;3;planejado
 placa_de_baixo_contato_3p5_mm;Placa de baixo contato 3,5 mm;3.5 mm limited-contact plate;trauma;placas_retas;antebraço, clavícula;4-14 furos;aço, titânio;B;3;planejado
-placa_reta_bloqueada_3p5_mm;Placa reta bloqueada 3,5 mm;3.5 mm locking compression plate;trauma;placas_retas;antebraço, úmero;4-16 furos;aço, titânio;B;3;piloto_em_aprovacao
+placa_reta_bloqueada_3p5_mm;Placa reta bloqueada 3,5 mm;3.5 mm locking compression plate;trauma;placas_retas;antebraço, úmero;4-16 furos;aço, titânio;B;3;aprovado
 placa_reta_bloqueada_4p5_mm_estreita;Placa reta bloqueada 4,5 mm estreita;narrow 4.5 mm locking plate;trauma;placas_retas;tíbia, úmero;4-16 furos;aço, titânio;B;3;planejado
 placa_reta_bloqueada_4p5_mm_larga;Placa reta bloqueada 4,5 mm larga;broad 4.5 mm locking plate;trauma;placas_retas;fêmur;6-18 furos;aço, titânio;B;3;planejado
 placa_de_reconstrucao_3p5_mm;Placa de reconstrução 3,5 mm;3.5 mm reconstruction plate;trauma;placas_retas;pelve, clavícula;4-20 furos, reta e curva;aço, titânio;B;3;planejado
@@ -43,7 +43,7 @@ placa_superior_de_clavicula;Placa superior de clavícula;superior clavicle plate
 placa_anterossuperior_de_clavicula_com_extensao_lateral;Placa anterossuperior de clavícula com extensão lateral;lateral clavicle plate;trauma;placas_membro_superior;clavícula;3-8 furos, D/E;aço, titânio;B;3;planejado
 placa_gancho_de_clavicula;Placa gancho de clavícula;clavicle hook plate;trauma;placas_membro_superior;acromioclavicular;ganchos 12-18 mm, D/E;aço, titânio;B;3;planejado
 placa_de_escapula_e_glenoide;Placa de escápula e glenoide;scapula plate;trauma;placas_membro_superior;escápula;borda lateral, espinha;aço, titânio;B;3;planejado
-placa_bloqueada_de_umero_proximal;Placa bloqueada de úmero proximal;proximal humerus locking plate;trauma;placas_membro_superior;úmero proximal;3 e 5 furos, longa;aço, titânio;C;3;piloto_em_aprovacao
+placa_bloqueada_de_umero_proximal;Placa bloqueada de úmero proximal;proximal humerus locking plate;trauma;placas_membro_superior;úmero proximal;3 e 5 furos, longa;aço, titânio;C;3;aprovado
 placa_de_tuberculo_maior;Placa de tubérculo maior;greater tuberosity plate;trauma;placas_membro_superior;úmero proximal;curta;titânio;B;3;planejado
 placa_extra_articular_de_umero_distal;Placa extra-articular de úmero distal;extra-articular distal humerus plate;trauma;placas_membro_superior;úmero distal;4-10 furos, D/E;aço, titânio;B;3;planejado
 placa_medial_de_umero_distal;Placa medial de úmero distal;medial distal humerus plate;trauma;placas_membro_superior;úmero distal;3-9 furos;aço, titânio;B;3;planejado
@@ -87,7 +87,7 @@ placa_de_lisfranc_e_coluna_medial;Placa de Lisfranc e coluna medial;Lisfranc and
 placa_de_halux_valgo_e_artrodese_mtf;Placa de hálux valgo e artrodese MTF;MTP fusion and bunion plate;trauma;placas_pelve_membro_inferior;antepé;0-10 graus, D/E;titânio, aço;B;4;planejado
 placa_de_crescimento_guiado_oito;Placa de crescimento guiado (oito);guided growth plate;trauma;placas_pelve_membro_inferior;joelho pediátrico;12 e 16 mm;titânio;A;4;planejado
 placa_de_osteotomia_pediatrica_de_quadril;Placa de osteotomia pediátrica de quadril;paediatric hip plate;trauma;placas_pelve_membro_inferior;quadril pediátrico;100-150 graus;aço;B;4;planejado
-haste_cefalomedular_curta;Haste cefalomedular curta;short cephalomedullary nail;trauma;hastes;fêmur proximal;"170-240 mm; lâmina, 1 ou 2 parafusos";titânio;C;5;piloto_em_aprovacao
+haste_cefalomedular_curta;Haste cefalomedular curta;short cephalomedullary nail;trauma;hastes;fêmur proximal;"170-240 mm; lâmina, 1 ou 2 parafusos";titânio;C;5;aprovado
 haste_cefalomedular_longa;Haste cefalomedular longa;long cephalomedullary nail;trauma;hastes;fêmur;300-480 mm, D/E;titânio;C;5;planejado
 haste_femoral_anterograda;Haste femoral anterógrada;antegrade femoral nail;trauma;hastes;fêmur;piriforme e trocantérica, 9-15 mm;titânio, aço;C;5;planejado
 haste_femoral_retrograda;Haste femoral retrógrada;retrograde femoral nail;trauma;hastes;fêmur distal;160-440 mm;titânio;C;5;planejado
@@ -127,7 +127,7 @@ porta_agulha;Porta-agulha;needle holder;instrumental;corte_e_dissecao;geral;Mayo
 fio_de_sutura_com_agulha;Fio de sutura com agulha;suture and needle;instrumental;corte_e_dissecao;geral;agulhas 1/2, 3/8, reta;aço, polímero;B;6;planejado
 pinca_backhaus;Pinça Backhaus;towel clamp;instrumental;corte_e_dissecao;geral;9 e 13 cm;aço;A;6;planejado
 bisturi_eletrico_e_placa;Bisturi elétrico e placa;electrosurgical pencil;instrumental;corte_e_dissecao;geral;caneta, bipolar;polímero, aço;B;6;planejado
-afastador_de_hohmann;Afastador de Hohmann;Hohmann retractor;instrumental;afastadores;geral;"6-70 mm; ponta curta, longa, romba";aço;A;6;piloto_em_aprovacao
+afastador_de_hohmann;Afastador de Hohmann;Hohmann retractor;instrumental;afastadores;geral;"6-70 mm; ponta curta, longa, romba";aço;A;6;em_aprovacao
 afastador_de_bennett;Afastador de Bennett;Bennett retractor;instrumental;afastadores;fêmur;45-70 mm;aço;A;6;planejado
 afastador_de_farabeuf;Afastador de Farabeuf;Farabeuf retractor;instrumental;afastadores;geral;par 12-18 cm;aço;A;6;planejado
 afastador_de_langenbeck;Afastador de Langenbeck;Langenbeck retractor;instrumental;afastadores;geral;diversas lâminas;aço;A;6;planejado

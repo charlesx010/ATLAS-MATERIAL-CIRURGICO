@@ -2,7 +2,7 @@
  "id": "afastador_hohmann_18",
  "nome_pt": "Afastador de Hohmann 18 mm",
  "familia_catalogo": "afastador_de_hohmann",
- "status": "piloto_em_aprovacao",
+ "status": "em_aprovacao",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "medidas": [
   {
@@ -10,23 +10,29 @@
    "valor": "18 mm",
    "status": "confirmada",
    "fonte": "https://unicat.msf.org/cat/product/14214",
-   "leitura": "trecho de busca; documento original não aberto"
+   "leitura": "documento aberto e conferido"
   },
   {
    "medida": "comprimento",
    "valor": "240 mm ao longo da curva",
    "status": "confirmada",
    "fonte": "https://unicat.msf.org/cat/product/14214",
-   "leitura": "trecho de busca; documento original não aberto"
+   "leitura": "documento aberto e conferido"
   },
   {
-   "medida": "curvaturas",
-   "valor": "lâmina, colo e ponta",
+   "medida": "cabo",
+   "valor": "reto e plano, com furo",
+   "status": "decisao_de_desenho",
+   "observacao": "pedido do Dr. Charles: padrão das caixas de fragmentos"
+  },
+  {
+   "medida": "curvatura da lâmina",
+   "valor": "suave, 11 a 46 graus até a ponta",
    "status": "a_confirmar"
   },
   {
    "medida": "espessura",
-   "valor": "1,1 a 4,6 mm",
+   "valor": "3,6 mm no cabo",
    "status": "a_confirmar"
   }
  ]

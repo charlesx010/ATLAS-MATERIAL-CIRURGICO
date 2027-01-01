@@ -1,4 +1,4 @@
-"""Foto de estúdio de cada peça.  Uso: python estudio.py <id> [--res 1400] [--am 64] [--esc 1]"""
+"""Foto de estúdio de cada peça.  Uso: python estudio.py <id> | <nome_da_foto> --grupo id1,id2,... [--res 1400] [--am 64] [--esc 1]"""
 import math, os, sys
 import bpy
 from mathutils import Vector, Euler
@@ -69,11 +69,23 @@ def main():
     op = lambda k, d: type(d)(a[a.index(k) + 1]) if k in a else d
     bpy.ops.wm.read_factory_settings(use_empty=True)
     res = op("--res", 1400); preparar((res, int(res * .66)), op("--am", 64))
-    bpy.ops.import_scene.gltf(filepath=f"{RAIZ}/modelos/hi/{pid}.glb")
+    grupo = op("--grupo", "").split(",") if "--grupo" in a else []
+    y = 0
+    for i in grupo:                          # peças deitadas lado a lado, cabeças alinhadas à esquerda
+        antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{RAIZ}/modelos/hi/{i}.glb")
+        novos = [o for o in bpy.data.objects if o not in antes and o.type == "MESH"]
+        larg = max(o.dimensions.x for o in novos); y -= larg * (.5 if y else 0)
+        for o in novos:
+            o.rotation_mode = "XYZ"; o.rotation_euler = (0, 0, 0) if i.startswith("arruela") else (0, math.radians(-90), 0)
+            o.location = (larg / 2 if i.startswith("arruela") else 0, y, 0 if i.startswith("arruela") else larg / 2)
+        y -= larg * 1.15
+    if not grupo: bpy.ops.import_scene.gltf(filepath=f"{RAIZ}/modelos/hi/{pid}.glb")
+    bpy.context.view_layer.update()
     obs = [o for o in bpy.data.objects if o.type == "MESH"]
     rot, direcao, folga = POSES.get(pid, ((0, 0, 24), (-.1, -1, .8), 1.1))
     if pid.startswith("haste_cefalo"):      # vista montada, deitada para aproveitar o quadro
         rot, direcao = (0, -78, 12), (0, -1, .42)
+    if grupo: rot, direcao = (0, 0, 0), (-.62, -.62, .62)
     R = Euler([math.radians(x) for x in rot]).to_matrix().to_4x4()
     for o in obs:
         o.rotation_mode = "XYZ"; o.matrix_world = R @ o.matrix_world

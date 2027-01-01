@@ -2,7 +2,7 @@
  "id": "parafuso_cortical_3p5x32",
  "nome_pt": "Parafuso cortical 3,5 x 32 mm",
  "familia_catalogo": "parafuso_cortical_3p5_mm",
- "status": "piloto_em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "medidas": [
   {
@@ -16,28 +16,28 @@
    "valor": "2,4 mm",
    "status": "confirmada",
    "fonte": "https://www.wheelessonline.com/bones/cortex-screw-3-5-mm/",
-   "leitura": "trecho de busca; documento original não aberto"
+   "leitura": "documento aberto e conferido"
   },
   {
    "medida": "passo",
    "valor": "1,25 mm",
    "status": "confirmada",
    "fonte": "https://www.medicalexpo.com/prod/medimetal/product-69306-759353.html",
-   "leitura": "trecho de busca; documento original não aberto"
+   "leitura": "trecho de busca"
   },
   {
    "medida": "cabeça",
    "valor": "6,0 mm",
    "status": "confirmada",
    "fonte": "https://eustore.movora.com/3-5mm-cortical-screw-self-tap-hex56mm-11995 (outras fontes: 5,0 e 5,9)",
-   "leitura": "trecho de busca; documento original não aberto"
+   "leitura": "trecho de busca"
   },
   {
    "medida": "sextavado",
    "valor": "2,5 mm",
    "status": "confirmada",
    "fonte": "https://www.wheelessonline.com/bones/cortex-screw-3-5-mm/",
-   "leitura": "trecho de busca; documento original não aberto"
+   "leitura": "documento aberto e conferido"
   },
   {
    "medida": "altura da cabeça",

@@ -1,0 +1,41 @@
+{
+ "id": "cortical_2p0",
+ "lote": 1,
+ "nome_pt": "Parafuso cortical 2,0 mm",
+ "familia_catalogo": "parafuso_cortical_2p0_mm",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_cortical_2p0x16",
+  "parafuso_cortical_2p0x28",
+  "parafuso_cortical_2p0x8"
+ ],
+ "medidas": [
+  {
+   "medida": "núcleo",
+   "valor": "1,3 mm",
+   "status": "confirmada",
+   "fonte": "https://orthocare.in/product/cortex-screws-2-0mm/",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "4,0 mm",
+   "status": "confirmada",
+   "fonte": "https://orthocare.in/product/cortex-screws-2-0mm/",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "sextavado",
+   "valor": "1,5 mm",
+   "status": "confirmada",
+   "fonte": "https://orthocare.in/product/cortex-screws-2-0mm/",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "passo",
+   "valor": "0,6 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

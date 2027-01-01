@@ -2,7 +2,7 @@
  "id": "placa_reta_bloqueada_3p5_7f",
  "nome_pt": "Placa reta bloqueada 3,5 mm, 7 furos",
  "familia_catalogo": "placa_reta_bloqueada_3p5_mm",
- "status": "piloto_em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "medidas": [
   {
@@ -10,19 +10,21 @@
    "valor": "11 mm",
    "status": "confirmada",
    "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
-   "leitura": "trecho de busca; documento original não aberto"
+   "leitura": "documento aberto e conferido"
   },
   {
    "medida": "comprimento com 7 furos",
    "valor": "98 mm",
-   "status": "a_confirmar",
-   "observacao": "uma placa metafisária de 7 furos tem 99 mm"
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
   },
   {
    "medida": "espaço entre furos",
    "valor": "13 mm",
-   "status": "a_confirmar",
-   "observacao": "confirmado só para DCP 3,5"
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
   },
   {
    "medida": "espessura",
@@ -34,7 +36,7 @@
    "valor": "voltado ao meio da placa",
    "status": "confirmada",
    "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
-   "leitura": "trecho de busca; documento original não aberto"
+   "leitura": "documento aberto e conferido"
   }
  ],
  "caixa_mm": [

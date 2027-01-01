@@ -8,4 +8,4 @@
 
 Crédito obrigatório em imagens e vídeos com osso: **Modelos anatômicos 3D: Z-Anatomy (CC BY-SA 4.0) · Live Anatomy Atlas (CC BY-SA 4.0) · BodyParts3D (DBCLS, CC BY 4.0) · Anatomy Studio (MIT) · Rig Biomechanics inspired by human-muscle-rig (CC BY 4.0).**
 
-Textos das licenças MIT em `docs/licencas/`. A licença dos modelos desta biblioteca ainda será definida pelo Dr. Charles.
+Textos das licenças MIT em `docs/licencas/`. Os modelos desta biblioteca estão sob CC BY 4.0 (`LICENSE`). Imagens que mostram osso seguem também a CC BY-SA 4.0 dos modelos anatômicos.

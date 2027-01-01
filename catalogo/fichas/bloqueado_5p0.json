@@ -1,0 +1,39 @@
+{
+ "id": "bloqueado_5p0",
+ "lote": 1,
+ "nome_pt": "Parafuso bloqueado 5,0 mm",
+ "familia_catalogo": "parafuso_bloqueado_5p0_mm",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_bloqueado_5p0x26",
+  "parafuso_bloqueado_5p0x42",
+  "parafuso_bloqueado_5p0x70"
+ ],
+ "medidas": [
+  {
+   "medida": "núcleo",
+   "valor": "4,4 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "encaixe",
+   "valor": "estrela T25",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "6,6 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "passo",
+   "valor": "1,0 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

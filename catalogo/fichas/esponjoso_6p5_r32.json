@@ -1,0 +1,55 @@
+{
+ "id": "esponjoso_6p5_r32",
+ "lote": 1,
+ "nome_pt": "Parafuso esponjoso 6,5 mm, rosca 32 mm",
+ "familia_catalogo": "parafuso_esponjoso_6p5_mm",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_esponjoso_6p5_r32x80"
+ ],
+ "medidas": [
+  {
+   "medida": "núcleo",
+   "valor": "3,0 mm",
+   "status": "confirmada",
+   "fonte": "https://www.wheelessonline.com/bones/cancellous-bone-screws-4-5-and-6-5/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "haste",
+   "valor": "4,5 mm",
+   "status": "confirmada",
+   "fonte": "https://www.wheelessonline.com/bones/cancellous-bone-screws-4-5-and-6-5/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "8,0 mm",
+   "status": "confirmada",
+   "fonte": "https://www.medicalexpo.com/prod/medimetal/product-69306-1061202.html",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "passo",
+   "valor": "2,75 mm",
+   "status": "confirmada",
+   "fonte": "https://www.medicalexpo.com/prod/medimetal/product-69306-1061202.html",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "sextavado",
+   "valor": "3,5 mm",
+   "status": "confirmada",
+   "fonte": "https://www.medicalexpo.com/prod/medimetal/product-69306-1061202.html",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "rosca",
+   "valor": "rosca 32 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  }
+ ]
+}

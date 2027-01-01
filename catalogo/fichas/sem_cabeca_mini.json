@@ -1,0 +1,46 @@
+{
+ "id": "sem_cabeca_mini",
+ "lote": 1,
+ "nome_pt": "Parafuso de compressão sem cabeça, mini",
+ "familia_catalogo": "parafuso_de_compressao_sem_cabeca",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_sem_cabeca_minix18",
+  "parafuso_sem_cabeca_minix24",
+  "parafuso_sem_cabeca_minix30"
+ ],
+ "medidas": [
+  {
+   "medida": "ponta e cauda",
+   "valor": "3,5 e 3,6 mm",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2018/05/Acumed-Brochure-EN-Acutrak-2-SPF00-12-A.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "fio guia",
+   "valor": "1,14 mm (0,045 pol)",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2018/05/Acumed-Brochure-EN-Acutrak-2-SPF00-12-A.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "rosca",
+   "valor": "passo continuamente variável",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2018/05/Acumed-Brochure-EN-Acutrak-2-SPF00-12-A.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "núcleo",
+   "valor": "2,2 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "sextavado",
+   "valor": "2,0 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

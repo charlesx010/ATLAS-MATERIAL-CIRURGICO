@@ -1,0 +1,51 @@
+{
+ "id": "maleolar_4p5",
+ "lote": 1,
+ "nome_pt": "Parafuso maleolar 4,5 mm",
+ "familia_catalogo": "parafuso_maleolar_4p5_mm",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_maleolar_4p5x35",
+  "parafuso_maleolar_4p5x50",
+  "parafuso_maleolar_4p5x65"
+ ],
+ "medidas": [
+  {
+   "medida": "núcleo",
+   "valor": "3,0 mm",
+   "status": "confirmada",
+   "fonte": "https://www.wheelessonline.com/bones/screws/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "desenho",
+   "valor": "haste lisa, rosca parcial de perfil cortical, ponta trefina",
+   "status": "confirmada",
+   "fonte": "https://www.wheelessonline.com/bones/malleolar-screw/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "8,0 mm",
+   "status": "confirmada",
+   "fonte": "https://www.tradeindia.com/products/malleolar-screws-c849661.html",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "haste",
+   "valor": "3,0 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "passo",
+   "valor": "1,75 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimento da rosca",
+   "valor": "metade do parafuso",
+   "status": "a_confirmar"
+  }
+ ]
+}

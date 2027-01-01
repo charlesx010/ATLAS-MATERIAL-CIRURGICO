@@ -1,0 +1,37 @@
+{
+ "id": "sem_cabeca_padrao",
+ "lote": 1,
+ "nome_pt": "Parafuso de compressão sem cabeça, padrão",
+ "familia_catalogo": "parafuso_de_compressao_sem_cabeca",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_sem_cabeca_padraox28"
+ ],
+ "medidas": [
+  {
+   "medida": "ponta e cauda",
+   "valor": "4,0 e 4,1 mm",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2018/05/Acumed-Brochure-EN-Acutrak-2-SPF00-12-A.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "fio guia",
+   "valor": "1,37 mm (0,054 pol)",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2018/05/Acumed-Brochure-EN-Acutrak-2-SPF00-12-A.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "núcleo",
+   "valor": "2,6 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "sextavado",
+   "valor": "2,0 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -8,9 +8,10 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 |---|---|
 | Base técnica (gerar, exportar, fotografar, encaixar, testar) | Pronta |
 | Catálogo | 322 famílias listadas, cada uma com fase |
-| Peças-piloto | 6 modeladas, **aguardando sua aprovação** |
+| Peças-piloto | Aprovadas; Hohmann refeito a seu pedido |
+| Lote 01 (parafusos e arruelas) | 16 famílias modeladas, **aguardando sua aprovação** |
 | Montagens no osso | Placa de úmero proximal com 12 parafusos, a 5,7 mm do topo do tubérculo maior; haste cefalomedular no fêmur, toda dentro do osso |
-| Próximo passo | Seu sim no piloto. Depois começa a Fase 2 |
+| Próximo passo | Seu sim no lote 01. Depois vem o lote 02: fios, cerclagem e demais peças da Fase 2 |
 
 Peças-piloto: parafuso cortical 3,5, parafuso bloqueado 3,5, placa reta bloqueada 3,5 de 7 furos, placa de úmero proximal (tipo PHILOS), haste cefalomedular curta (tipo PFNA) e afastador de Hohmann.
 
@@ -28,7 +29,7 @@ Peças-piloto: parafuso cortical 3,5, parafuso bloqueado 3,5, placa reta bloquea
 | Fase | Conteúdo | Famílias | Termina quando |
 |---|---|---:|---|
 | 0 | Base técnica, catálogo, agentes e skills | – | Concluída |
-| 1 | Piloto de 6 peças | 6* | Você aprova as imagens |
+| 1 | Piloto de 6 peças | 6* | Concluída |
 | 2 | Parafusos, fios e cerclagem | 31 | Todos os diâmetros entram nas placas e hastes certas |
 | 3 | Placas retas e do membro superior | 28 | Cada placa assenta no osso do atlas |
 | 4 | Placas da pelve e do membro inferior | 29 | Idem |
@@ -94,18 +95,17 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 7. Limites conhecidos
 
-- **Medidas:** nas 6 fichas, 17 têm fonte, 17 estão `a_confirmar` e 4 são decisões de desenho. As fontes foram lidas pelos trechos da busca, porque os sites estão bloqueados neste ambiente. Falta abrir os documentos originais.
+- **Medidas:** 79 têm fonte, 58 estão `a_confirmar` e 5 são decisões de desenho. Cada ficha diz se o documento foi aberto ou se a fonte veio de trecho de busca.
 - **Atlas completo:** os testes usaram os ossos públicos do atlas. O arquivo principal do Blender ainda não foi testado, por passar do limite do Drive.
 - **Um só esqueleto:** o encaixe vale para os ossos do atlas, não para qualquer paciente.
 - **Conferência de malha:** a placa reta ainda tem 20 triângulos sobrepostos microscópicos, sem efeito visível esperado. O verificador da skill do Blender pode acusar "z-fighting".
-- **Licença dos modelos:** ainda não definida. Sem licença, terceiros não têm permissão de uso, mesmo com o repositório público.
+- **Licença dos modelos:** CC BY 4.0. Imagens com osso seguem também a CC BY-SA 4.0 do atlas.
 - **Uso:** material didático. Não serve para fabricação nem planejamento cirúrgico.
 
 ## 8. Pendências que dependem de você
 
-1. Aprovar ou corrigir o piloto.
-2. Escolher a licença. Sugestão: CC BY 4.0, que permite uso com crédito, após conferir compatibilidade com o atlas.
-3. Liberar sites de fabricantes na rede do ambiente, para confirmar as medidas.
+1. Aprovar ou corrigir o lote 01.
+2. Decidir a altura da placa de úmero: 5,7 mm (atual, dentro da faixa AO) ou 8 mm (manuais Synthes).
 
 ## 9. Estrutura do repositório
 

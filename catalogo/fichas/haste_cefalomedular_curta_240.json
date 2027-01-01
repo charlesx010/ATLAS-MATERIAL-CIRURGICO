@@ -2,7 +2,7 @@
  "id": "haste_cefalomedular_curta_240",
  "nome_pt": "Haste cefalomedular curta 240 mm com lâmina helicoidal (tipo PFNA)",
  "familia_catalogo": "haste_cefalomedular_curta",
- "status": "piloto_em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "medidas": [
   {
@@ -10,35 +10,35 @@
    "valor": "17 mm",
    "status": "confirmada",
    "fonte": "https://link.springer.com/doi/10.1186/1749-799X-8-35",
-   "leitura": "trecho de busca; documento original não aberto"
+   "leitura": "trecho de busca"
   },
   {
    "medida": "ângulo mediolateral",
    "valor": "6 graus",
    "status": "confirmada",
    "fonte": "https://link.springer.com/doi/10.1186/1749-799X-8-35",
-   "leitura": "trecho de busca; documento original não aberto"
+   "leitura": "trecho de busca"
   },
   {
    "medida": "comprimento",
    "valor": "240 mm",
    "status": "confirmada",
    "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
-   "leitura": "trecho de busca; documento original não aberto"
+   "leitura": "documento aberto e conferido"
   },
   {
    "medida": "ângulo cervicodiafisário",
    "valor": "130 graus",
    "status": "confirmada",
    "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2004/proximal-femur-nail-antirotation-pfna",
-   "leitura": "trecho de busca; documento original não aberto"
+   "leitura": "trecho de busca"
   },
   {
    "medida": "parafuso distal",
    "valor": "5,0 mm",
    "status": "confirmada",
    "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2008/pfna-asian-size",
-   "leitura": "trecho de busca; documento original não aberto"
+   "leitura": "trecho de busca"
   },
   {
    "medida": "diâmetro da lâmina",

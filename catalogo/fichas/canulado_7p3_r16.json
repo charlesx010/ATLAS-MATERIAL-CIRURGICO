@@ -1,0 +1,51 @@
+{
+ "id": "canulado_7p3_r16",
+ "lote": 1,
+ "nome_pt": "Parafuso canulado 7,3 mm, rosca 16 mm",
+ "familia_catalogo": "parafuso_canulado_6p5_7p0_7p3_mm",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_canulado_7p3_r16x110",
+  "parafuso_canulado_7p3_r16x70",
+  "parafuso_canulado_7p3_r16x90"
+ ],
+ "medidas": [
+  {
+   "medida": "haste",
+   "valor": "4,8 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/Cannulated_Screws_3_0-4_0-4_5-6_5-7_3mm_Flyer.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "sextavado",
+   "valor": "4,0 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/Cannulated_Screws_3_0-4_0-4_5-6_5-7_3mm_Flyer.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "fio guia",
+   "valor": "2,8 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/Cannulated_Screws_3_0-4_0-4_5-6_5-7_3mm_Flyer.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "8,0 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "passo",
+   "valor": "2,75 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "núcleo da rosca",
+   "valor": "4,5 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

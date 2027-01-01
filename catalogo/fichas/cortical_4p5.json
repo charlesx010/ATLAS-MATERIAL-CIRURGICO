@@ -1,0 +1,41 @@
+{
+ "id": "cortical_4p5",
+ "lote": 1,
+ "nome_pt": "Parafuso cortical 4,5 mm",
+ "familia_catalogo": "parafuso_cortical_4p5_mm",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_cortical_4p5x24",
+  "parafuso_cortical_4p5x40",
+  "parafuso_cortical_4p5x64"
+ ],
+ "medidas": [
+  {
+   "medida": "núcleo",
+   "valor": "3,0 mm",
+   "status": "confirmada",
+   "fonte": "https://www.wheelessonline.com/bones/screws/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "8,0 mm",
+   "status": "confirmada",
+   "fonte": "https://aocare.in/product/cortex-screws-4-5mm/",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "sextavado",
+   "valor": "3,5 mm",
+   "status": "confirmada",
+   "fonte": "https://aocare.in/product/cortex-screws-4-5mm/",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "passo",
+   "valor": "1,75 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

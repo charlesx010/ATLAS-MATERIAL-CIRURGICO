@@ -1,0 +1,30 @@
+{
+ "id": "bloqueado_2p7",
+ "lote": 1,
+ "nome_pt": "Parafuso bloqueado 2,7 mm",
+ "familia_catalogo": "parafuso_bloqueado_2p4_2p7_mm",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_bloqueado_2p7x10",
+  "parafuso_bloqueado_2p7x20",
+  "parafuso_bloqueado_2p7x34"
+ ],
+ "medidas": [
+  {
+   "medida": "núcleo",
+   "valor": "2,1 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "3,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "passo",
+   "valor": "0,8 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

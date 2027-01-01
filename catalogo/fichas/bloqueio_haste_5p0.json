@@ -1,0 +1,35 @@
+{
+ "id": "bloqueio_haste_5p0",
+ "lote": 1,
+ "nome_pt": "Parafuso de bloqueio para haste 5,0 mm",
+ "familia_catalogo": "parafuso_de_bloqueio_para_haste",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_bloqueio_haste_5p0x30",
+  "parafuso_bloqueio_haste_5p0x36",
+  "parafuso_bloqueio_haste_5p0x50"
+ ],
+ "medidas": [
+  {
+   "medida": "núcleo",
+   "valor": "4,3 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "7,6 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "encaixe",
+   "valor": "estrela T25",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "passo",
+   "valor": "1,75 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

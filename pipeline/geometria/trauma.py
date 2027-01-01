@@ -39,14 +39,14 @@ def parafuso_cortical(q, d=3.5, nucleo=2.4, passo=1.25, comp=32, cabeca=6.0, sex
     return {"parafuso": (p, material)}
 
 
-def parafuso_bloqueado(q, d=3.5, nucleo=2.9, passo=0.8, comp=32, cabeca=5.0, h=2.9, material="titanio_verde"):
+def parafuso_bloqueado(q, d=3.5, nucleo=2.9, passo=0.8, comp=32, cabeca=5.0, h=2.9, material="titanio_verde", ponta=2.6, canais=3):
     """Bloqueado, cabeça cônica com rosca dupla e encaixe em estrela T15."""
     Rt, Rb = cabeca / 2, cabeca / 2 - h * math.tan(math.radians(10))
     cone = lambda z: Rb + (Rt - Rb) * np.clip((z + h) / h, -0.2, 1.1)
     cab = rosca(cone, lambda z: cone(z) - 0.26, 0.4, -h - 0.5, 0, BLOQUEADA, q["seg_rosca"], entradas=2)
     env = revolver([(0, 0), (Rt - 0.42, 0), (Rt - 0.02, -0.38), (Rt + 0.1, -0.5), (Rb + 0.14, -h + 0.25),
                     (Rb - 0.16, -h), (nucleo / 2, -h - 0.35), (0, -h - 0.35)], q["seg"])
-    p = (cab ^ env) + _corpo_rosqueado(d, nucleo, passo, comp, BLOQUEADA, q, z_topo=-h + 0.05, saida=0.8)
+    p = (cab ^ env) + _corpo_rosqueado(d, nucleo, passo, comp, BLOQUEADA, q, z_topo=-h + 0.05, saida=0.8, ponta=ponta, canais=canais)
     est = estrela6(3.35, 2.40, 96 if q["seg"] > 64 else 36)
     p -= cortador_encaixe(est, 0, 1.9)
     p -= revolver([(0, -0.22), (1.62, -0.22), (1.95, 0.1), (0, 0.1)], q["seg"])
@@ -276,38 +276,40 @@ def haste_cefalomedular(q, comp=240.0, d_prox=17.0, d_dist=10.0, ccd=130.0, ang_
 
 
 # ---------------------------------------------------------------- instrumental
-def afastador_hohmann(q, comp=240.0, larg=18.0, material="aco_escovado"):
-    """Afastador de Hohmann, ponta curta e estreita. Eixo longo X; cabo em +X; ponta curva para +Z."""
+def afastador_hohmann(q, comp=240.0, larg=18.0, cabo=13.0, esp=3.6, material="aco_escovado"):
+    """Hohmann das caixas de fragmentos: cabo reto e plano com furo, lâmina pouco curva, ponta curta e estreita.
+    Eixo longo X; cabo em +X; ponta para +Z."""
     from scipy.interpolate import PchipInterpolator
     from scipy.ndimage import gaussian_filter1d
-    h, fino = larg / 2, q["seg"] > 64
-    g = np.linspace(0, comp, 2401)                                          # perfis a cada 0,1 mm
+    h, c, fino, k = larg / 2, cabo / 2, q["seg"] > 64, comp / 240
+    g = np.linspace(0, comp, int(comp * 10) + 1)                            # perfis a cada 0,1 mm
     perfil = lambda p, s: gaussian_filter1d(PchipInterpolator(*np.array(p, float).T)(g), s * 10, mode="nearest")
-    w = perfil([(0, 1.3), (5, 2.0), (11, 3.3), (18, 6.3), (28, h), (52, h), (84, h * .96), (112, 7.1), (150, 6.6), (205, 8.2), (comp - 9, 9.0), (comp, 9.0)], 2)
-    w *= np.sqrt(np.clip(1 - ((1.3 - g) / 1.3).clip(0) ** 2, 1e-3, 1))       # ponta arredondada
-    w *= np.sqrt(np.clip(1 - ((g - comp + 9) / 9).clip(0) ** 2, 1e-3, 1))    # fim do cabo em semicírculo
-    e = perfil([(0, .45), (6, .75), (20, 1.0), (60, 1.35), (95, 1.9), (120, 2.3), (200, 2.3), (comp, 2.2)], 4)
-    e *= np.sqrt(np.clip(1 - ((1.3 - g) / 1.3).clip(0) ** 2, .12, 1))
-    ang = np.radians(perfil([(0, -66), (12, -50), (26, -24), (60, -14), (92, -30), (118, -6), (150, 0), (comp, 3)], 4))
+    w = perfil([(0, 1.2), (4 * k, 1.5 + .03 * h), (9 * k, 1.9 + .09 * h), (17 * k, .68 * h), (27 * k, h), (70 * k, h), (100 * k, .55 * h + .45 * c), (118 * k, c), (comp, c)], 1.6)
+    w *= np.sqrt(np.clip(1 - ((1.2 - g) / 1.2).clip(0) ** 2, 1e-3, 1))       # ponta arredondada
+    w *= np.sqrt(np.clip(1 - ((g - comp + c) / c).clip(0) ** 2, 1e-3, 1))    # fim do cabo em semicírculo
+    e = perfil([(0, .5), (8 * k, .8), (30 * k, .30 * esp), (70 * k, .38 * esp), (105 * k, .5 * esp), (comp, .5 * esp)], 4)
+    e *= np.sqrt(np.clip(1 - ((1.2 - g) / 1.2).clip(0) ** 2, .12, 1))
+    ang = np.radians(perfil([(0, -46), (10 * k, -36), (26 * k, -20), (60 * k, -11), (88 * k, -12), (112 * k, -2), (125 * k, 0), (comp, 0)], 5))
     px = np.r_[0, np.cumsum(np.cos(ang[:-1]) * np.diff(g))]
     pz = np.r_[0, np.cumsum(np.sin(ang[:-1]) * np.diff(g))]
     passo = 0.8 if fino else 4.0
     ponta = lambda r, n: r * (1 - np.cos(np.linspace(0, math.pi / 2, n)))
-    xs = np.r_[ponta(1.3, 7 if fino else 4), np.arange(1.3 + passo, comp - 9, passo), comp - ponta(9, 22 if fino else 8)[::-1]]
+    xs = np.r_[ponta(1.3, 7 if fino else 4), np.arange(1.3 + passo, comp - c, passo), comp - ponta(c, 22 if fino else 8)[::-1]]
     m = lamina_forjada(xs, np.interp(xs, g, w), np.interp(xs, g, e), 1.6, 24 if fino else 8, 8 if fino else 3)
 
     def forjar(V):
         x, y, z = V[:, 0], V[:, 1], V[:, 2]
-        z = z + .019 * y ** 2 * (1 - suave(x, 70, 110))                       # lâmina levemente côncava
+        z = z + .17 * y ** 2 / h * (1 - suave(x, 60 * k, 100 * k))                       # lâmina levemente côncava
         an = np.interp(x, g, ang)
         return np.c_[np.interp(x, g, px) - np.sin(an) * z, y, np.interp(x, g, pz) + np.cos(an) * z]
     me = m.to_mesh()
     m = de_malha(forjar(np.asarray(me.vert_properties[:, :3], float)), me.tri_verts)
     me = np.asarray(m.to_mesh().vert_properties[:, :3])
-    fim = me[me[:, 0] > me[:, 0].max() - 22]
-    c = np.array([me[:, 0].max() - 11, 0, fim[:, 2].mean()])
-    furo = revolver([(0, -9), (5.6, -9), (4.6, -2.2), (3.9, -1.2), (3.9, 1.2), (4.6, 2.2), (5.6, 9), (0, 9)], q["seg"])
-    return {"afastador": (m - furo.translate(c.tolist()), material)}
+    fim = me[me[:, 0] > me[:, 0].max() - 2 * c]
+    centro = np.array([me[:, 0].max() - 1.15 * c, 0, fim[:, 2].mean()])
+    rf, t = .42 * c, esp / 2
+    furo = revolver([(0, -9), (rf + .5, -9), (rf + .5, -t), (rf, -t + .5), (rf, t - .5), (rf + .5, t), (rf + .5, 9), (0, 9)], q["seg"])
+    return {"afastador": (m - furo.translate(centro.tolist()), material)}
 
 
 PECAS = {
@@ -317,6 +319,7 @@ PECAS = {
     "placa_umero_proximal_3f": placa_umero_proximal,
     "haste_cefalomedular_curta_240": haste_cefalomedular,
     "afastador_hohmann_18": afastador_hohmann,
+    "afastador_hohmann_8": lambda q: afastador_hohmann(q, 160.0, 8.0, 8.0, 2.8),
 }
 
 
@@ -325,6 +328,9 @@ def obter(pid):
     import functools, re
     if pid in PECAS:
         return PECAS[pid]
+    import parafusos
+    if parafusos.obter(pid):
+        return parafusos.obter(pid)
     m = re.fullmatch(r"parafuso_(cortical|bloqueado)_3p5x(\d+)", pid)
     if not m:
         raise KeyError(pid)

@@ -8,6 +8,10 @@ Biblioteca 3D genérica de implantes e instrumentais, compatível com o `open-or
 - Uso: vídeo (`hi`) e web (`web`). Impressão 3D está fora do escopo.
 - Repositório separado com ponte. Não alterar o open-ortho-atlas sem autorização para cada mudança.
 - Piloto aprovado primeiro; depois lotes de 10 a 20 peças, com folha de imagens por lote.
+- Piloto aprovado em 01/01/2027. Entrada da haste aceita como está.
+- Licença dos modelos: CC BY 4.0.
+- Parafusos: cortical e esponjoso em aço; bloqueados em titânio colorido. Três comprimentos por tipo.
+- Hohmann: cabo reto e plano, como nas caixas de fragmentos.
 - Referências: fontes públicas, inclusive sites de fabricantes e lojas.
 
 ## Regras

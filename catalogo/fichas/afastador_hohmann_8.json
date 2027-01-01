@@ -1,0 +1,35 @@
+{
+ "id": "afastador_hohmann_8",
+ "nome_pt": "Afastador de Hohmann 8 x 160 mm (pequenos fragmentos)",
+ "familia_catalogo": "afastador_de_hohmann",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "medidas": [
+  {
+   "medida": "largura",
+   "valor": "8 mm",
+   "status": "confirmada",
+   "fonte": "https://accessgudid.nlm.nih.gov/devices/10886982202512",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "160 mm ao longo da curva",
+   "status": "confirmada",
+   "fonte": "https://accessgudid.nlm.nih.gov/devices/10886982202512",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "ponta",
+   "valor": "curta e estreita",
+   "status": "confirmada",
+   "fonte": "https://accessgudid.nlm.nih.gov/devices/10886982202512",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "espessura",
+   "valor": "2,8 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "id": "parafuso_bloqueado_3p5x32",
  "nome_pt": "Parafuso bloqueado 3,5 x 32 mm",
  "familia_catalogo": "parafuso_bloqueado_3p5_mm",
- "status": "piloto_em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "medidas": [
   {
@@ -10,7 +10,7 @@
    "valor": "dupla entrada, avanço 0,8 mm",
    "status": "confirmada",
    "fonte": "https://core.ac.uk/download/161954838.pdf",
-   "leitura": "trecho de busca; documento original não aberto"
+   "leitura": "trecho de busca"
   },
   {
    "medida": "núcleo",
@@ -29,8 +29,10 @@
   },
   {
    "medida": "encaixe",
-   "valor": "estrela T15",
-   "status": "a_confirmar"
+   "valor": "estrela (StarDrive); tamanho T15 a confirmar",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
   },
   {
    "medida": "conicidade da cabeça",

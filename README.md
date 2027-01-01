@@ -2,13 +2,14 @@
 
 Biblioteca 3D de implantes e instrumentais ortopédicos, genérica e realista, feita para encaixar no [open-ortho-atlas](https://github.com/charlesx010/open-ortho-atlas).
 
-**Situação:** base técnica pronta e 6 peças-piloto aguardando aprovação. Catálogo com 322 famílias planejadas.
+**Situação:** piloto aprovado; lote 01 (parafusos e arruelas) aguardando aprovação. Catálogo com 322 famílias planejadas.
 
 ![Placa de úmero proximal montada no osso do atlas](previews/montagem_umero_proximal.png)
 
 - [Guia do projeto](GUIA_DO_PROJETO.md): fases, agentes, skills e critérios
 - [Catálogo mestre](catalogo/catalogo_mestre.csv)
 - [Créditos](docs/CREDITOS.md)
+- Licença dos modelos: [CC BY 4.0](LICENSE)
 
 ```python
 import atlas_loader as atlas, materiais_loader as mat

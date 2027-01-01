@@ -1,0 +1,46 @@
+{
+ "id": "canulado_4p5",
+ "lote": 1,
+ "nome_pt": "Parafuso canulado 4,5 mm",
+ "familia_catalogo": "parafuso_canulado_4p5_mm",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_canulado_4p5x30",
+  "parafuso_canulado_4p5x50",
+  "parafuso_canulado_4p5x70"
+ ],
+ "medidas": [
+  {
+   "medida": "haste",
+   "valor": "3,1 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/Cannulated_Screws_3_0-4_0-4_5-6_5-7_3mm_Flyer.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "sextavado",
+   "valor": "3,5 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/Cannulated_Screws_3_0-4_0-4_5-6_5-7_3mm_Flyer.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "fio guia",
+   "valor": "1,6 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/Cannulated_Screws_3_0-4_0-4_5-6_5-7_3mm_Flyer.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "6,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "passo",
+   "valor": "1,6 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

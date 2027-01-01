@@ -1,0 +1,30 @@
+{
+ "id": "esponjoso_4p0_rt",
+ "lote": 1,
+ "nome_pt": "Parafuso esponjoso 4,0 mm, rosca total",
+ "familia_catalogo": "parafuso_esponjoso_4p0_mm",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_esponjoso_4p0_rtx28"
+ ],
+ "medidas": [
+  {
+   "medida": "passo",
+   "valor": "1,75 mm",
+   "status": "confirmada",
+   "fonte": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5968047",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "núcleo",
+   "valor": "1,9 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "6,0 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

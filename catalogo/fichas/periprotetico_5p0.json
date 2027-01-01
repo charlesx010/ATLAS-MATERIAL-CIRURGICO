@@ -1,0 +1,26 @@
+{
+ "id": "periprotetico_5p0",
+ "lote": 1,
+ "nome_pt": "Parafuso bloqueado periprotético 5,0 mm",
+ "familia_catalogo": "parafuso_bloqueado_periprotetico",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_periprotetico_5p0x12",
+  "parafuso_periprotetico_5p0x18",
+  "parafuso_periprotetico_5p0x8"
+ ],
+ "medidas": [
+  {
+   "medida": "ponta",
+   "valor": "romba, sem canal de corte",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "núcleo",
+   "valor": "4,4 mm",
+   "status": "a_confirmar",
+   "observacao": "igual ao bloqueado 5,0"
+  }
+ ]
+}
