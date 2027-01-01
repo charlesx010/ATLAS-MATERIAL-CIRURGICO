@@ -1,0 +1,45 @@
+{
+ "id": "ulna_distal",
+ "lote": 4,
+ "nome_pt": "Placa de ulna distal com ganchos",
+ "familia_catalogo": "placa_de_ulna_distal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_ulna_distal_gancho"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura",
+   "valor": "1,3 mm",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2009/lcp-distal-ulna-plate-20",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "desenho",
+   "valor": "ganchos pontiagudos para o estiloide; bloqueados 2,0 na cabeça",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2009/lcp-distal-ulna-plate-20",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento e largura",
+   "valor": "46 x 5 mm",
+   "status": "a_confirmar",
+   "observacao": "valor visto só em resumo de busca; falta abrir o documento"
+  },
+  {
+   "medida": "furos",
+   "valor": "3 distais e 4 combinados na haste",
+   "status": "a_confirmar",
+   "observacao": "valor visto só em resumo de busca; falta abrir o documento"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

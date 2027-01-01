@@ -1,10 +1,19 @@
 """Render de uma montagem sobre o osso do atlas.
-Uso: python cena_montagem.py <glb_ossos_descompactado> umero|femur|patela|sindesmose|fibula|ponte <saida.png> [--res 1400] [--am 64]"""
+Uso: python cena_montagem.py <glb_ossos_descompactado> umero|femur|patela|sindesmose|fibula|ponte|volar|dorsal|ponte_punho|artrodese|ulna|encurtamento|guia <saida.png> [--res 1400] [--am 64]"""
 import os, sys
 import bpy
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import estudio, materiais_loader as mat
+
+
+MAO = ["radius", "ulna", "scaphoid", "lunate", "triquetrum", "pisiform", "trapezium", "trapezoid", "capitate", "hamate"] + [f"{n}_metacarpal" for n in ("first", "second", "third", "fourth", "fifth")]
+# cena: (ossos, montagem, direção da câmera, sobra em z nos dois sentidos)
+LOTE_04 = {
+    "volar": (MAO, "placa_volar_no_radio", (-.25, -1, .1), .012), "dorsal": (MAO, "placas_dorsais_no_radio", (-.38, 1, .12), .012), "dorsal_t": (MAO, "placa_dorsal_T_no_radio", (-.2, 1, .12), .014),
+    "ponte_punho": (MAO, "placa_ponte_no_punho", (-.12, 1, .1), .004), "artrodese": (MAO, "artrodese_do_punho", (-.12, 1, .1), .006), "ulna": (MAO, "placa_gancho_na_ulna", (1, -.35, -.05), .006),
+    "encurtamento": (MAO, "encurtamento_da_ulna", (.3, -1, .05), .012), "guia": (MAO, "guia_de_corte_na_ulna", (.55, -1, .05), .012),
+}
 
 
 def mat_osso(alfa=1.0):
@@ -31,7 +40,7 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     r = op("--res", 1200); estudio.preparar((int(r * .8), r), op("--am", 64)); bpy.context.scene.cycles.transparent_max_bounces = 16
     bpy.ops.import_scene.gltf(filepath=a[0])
-    q = a[1]; alvo = {"umero": ["humerus"], "femur": ["femur"], "patela": ["patella", "femur", "tibia"], "sindesmose": ["tibia", "fibula", "talus", "calcaneus"], "fibula": ["tibia", "fibula", "talus", "calcaneus"], "ponte": ["femur"]}[q]
+    q = a[1]; alvo = {"umero": ["humerus"], "femur": ["femur"], "patela": ["patella", "femur", "tibia"], "sindesmose": ["tibia", "fibula", "talus", "calcaneus"], "fibula": ["tibia", "fibula", "talus", "calcaneus"], "ponte": ["femur"], **{k: v[0] for k, v in LOTE_04.items()}}[q]
     ossos = []
     for o in list(bpy.data.objects):
         if o.type == "MESH":
@@ -41,10 +50,11 @@ def main():
         o.data.materials.clear(); o.data.materials.append(mat_osso(.16 if "--raiox" in a else 1.0)); o.data.shade_smooth()
         w = o.modifiers.new("w", "WELD"); w.merge_threshold = 1e-5
         s = o.modifiers.new("s", "SUBSURF"); s.render_levels = s.levels = 2; s.subdivision_type = "CATMULL_CLARK"
-    ims = mat.montar("osteossintese_umero_proximal") if q == "umero" else mat.montar({"fibula": "terco_de_tubo_na_fibula", "ponte": "placa_ponte_no_femur"}[q]) if q in ("fibula", "ponte") else mat.encaixar({"femur": "haste_cefalomedular_curta_240", "patela": "banda_tensao_patela", "sindesmose": "botao_sindesmose"}[q])
+    ims = mat.montar("osteossintese_umero_proximal") if q == "umero" else mat.montar({"fibula": "terco_de_tubo_na_fibula", "ponte": "placa_ponte_no_femur", **{k: v[1] for k, v in LOTE_04.items()}}[q]) if q in ("fibula", "ponte", *LOTE_04) else mat.encaixar({"femur": "haste_cefalomedular_curta_240", "patela": "banda_tensao_patela", "sindesmose": "botao_sindesmose"}[q])
     bpy.context.view_layer.update()
     P = [o.matrix_world @ Vector(c) for o in ims for c in o.bound_box]
     if q == "umero": P += [Vector((.024, -.02, .024)), Vector((-.03, .02, -.11))]; d = (-.80, -.85, .18)
+    elif q in LOTE_04: d, f = LOTE_04[q][2:]; P += [p + Vector((0, 0, s)) for p in P for s in (-f, f)]
     elif q == "fibula": d = (-1, -.55, .15); P += [p + Vector((0, 0, s)) for p in P for s in (-.012, .012)]
     elif q == "ponte": d = (-.75, -1, .12)
     elif q == "patela": d = (-.16, -1, .12)
@@ -56,7 +66,8 @@ def main():
     estudio.area(c + (V * 1.6 + lado * 1.8 + Vector((0, 0, 1.8))) * T, c, 1.6 * T, 75 * T * T, (1, .96, .9))
     estudio.area(c + (V * 1.0 - lado * 2.4 + Vector((0, 0, .5))) * T, c, 1.4 * T, 40 * T * T, (.8, .9, 1))
     estudio.area(c + (-V * 2.0 + lado * 1.2 + Vector((0, 0, 1.6))) * T, c, 1.0 * T, 45 * T * T, (.75, .9, 1))
-    if q in ("fibula", "ponte"): estudio.area(c + (V * 3.0 + Vector((0, 0, .9))) * T, c, 3.2 * T, 60 * T * T)     # placa polida de frente para a câmera
+    if q in ("fibula", "ponte", *LOTE_04): estudio.area(c + (V * 3.0 + Vector((0, 0, .9))) * T, c, 3.2 * T, 60 * T * T)     # placa polida de frente para a câmera
+    if q in LOTE_04 and d[1] > 0: estudio.area(c + (V * 3.0 - Vector((0, 0, 1.5))) * T, c, 3.2 * T, 55 * T * T)          # luz baixa para a face dorsal
     bpy.context.scene.render.filepath = a[2]; bpy.ops.render.render(write_still=True); print("RENDER", a[2])
 
 

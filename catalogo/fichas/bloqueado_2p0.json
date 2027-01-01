@@ -1,0 +1,31 @@
+{
+ "id": "bloqueado_2p0",
+ "lote": 4,
+ "nome_pt": "Parafuso bloqueado 2,0 mm",
+ "familia_catalogo": "parafuso_bloqueado_2p0_mm",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_bloqueado_2p0x10",
+  "parafuso_bloqueado_2p0x14",
+  "parafuso_bloqueado_2p0x16",
+  "parafuso_bloqueado_2p0x8"
+ ],
+ "medidas": [
+  {
+   "medida": "núcleo",
+   "valor": "1,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "2,75 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "passo",
+   "valor": "0,5 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

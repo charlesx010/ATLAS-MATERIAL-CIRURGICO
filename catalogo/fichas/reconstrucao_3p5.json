@@ -3,7 +3,7 @@
  "lote": 3,
  "nome_pt": "Placa de reconstrução 3,5 mm, reta e curva",
  "familia_catalogo": "placa_de_reconstrucao_3p5_mm",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_reconstrucao_3p5_8f",

@@ -3,7 +3,7 @@
  "lote": 3,
  "nome_pt": "Placas de minifragmentos 1,5 e 2,0 mm",
  "familia_catalogo": "placa_de_minifragmentos_1p5_2p0_mm",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_mini_1p5_T",

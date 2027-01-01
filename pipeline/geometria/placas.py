@@ -88,7 +88,7 @@ def reta(q, furos, larg, esp, passo, comp, tipo, k=1.0, alivio=False, zigue=0.0,
     return {"placa": (m, material)}
 
 
-def terco_tubo(q, furos, comp, passo=12.0, larg=9.0, esp=1.0, R=5.5, bloqueada=False, material="aco"):
+def terco_tubo(q, furos, comp, molde=None, passo=12.0, larg=9.0, esp=1.0, R=5.5, bloqueada=False, material="aco"):
     """Terço de tubo: casca de 1 mm com colar em volta dos furos."""
     fino = _f(q); ang = math.asin(larg / 2 / R); w = R * ang; L = comp
     c = contorno_suave([(-L / 2 + w * .92, w), (L / 2 - w * .92, w)], .4 if fino else 1.8)
@@ -107,8 +107,11 @@ def terco_tubo(q, furos, comp, passo=12.0, larg=9.0, esp=1.0, R=5.5, bloqueada=F
             col.append(Manifold.batch_hull([revolver([(0, -.35), (2.45, -.35), (2.8, -.12), (0, -.12)], n).translate([x + d, 0, 0]) for d in e]))
             cort.append(Manifold.batch_hull([Manifold.sphere(3.05, n).translate([x + d, 0, 2.55 - .12 * (d * s > 0)]) for d in e] + [Manifold.cylinder(1, 3.0, 3.0, n).translate([x + d, 0, 3]) for d in e]))
             cort.append(Manifold.batch_hull([Manifold.cylinder(6, 1.85, 1.85, n).translate([x + d, 0, -3]) for d in e])); pos.append((x, 0, esp + 1.05, "cortical"))
-    terco_tubo.furos = pos
-    return {"placa": (m + Manifold.batch_boolean(col, m3.OpType.Add) - Manifold.batch_boolean(cort, m3.OpType.Add), material)}
+    m = m + Manifold.batch_boolean(col, m3.OpType.Add) - Manifold.batch_boolean(cort, m3.OpType.Add); terco_tubo.furos = pos
+    if molde:                                                           # versão moldada ao osso para montagem
+        import anatomicas as an
+        c = an.molde(molde); m = an.moldar(m, c, .9 if fino else 2.4); terco_tubo.furos = an.moldar_furos([([x, y, z], [0, 0, 1], t) for x, y, z, t in pos], c)
+    return {"placa": (m, material)}
 
 
 # ---------------------------------------------------------------- minifragmentos
@@ -143,6 +146,7 @@ _s4, _l4 = _lin(4)
 K = 1.32                                                                # sistema 3,5 -> 4,5 (cabeça roscada de 5,0 para 6,6)
 PLACAS = {
     "placa_terco_tubo_3p5_6f": _P(terco_tubo, furos=6, comp=73), "placa_terco_tubo_3p5_8f": _P(terco_tubo, furos=8, comp=97),
+    "placa_terco_tubo_3p5_6f_fibula": _P(terco_tubo, furos=6, comp=73, molde="placa_terco_tubo_3p5_6f_fibula"),
     "placa_terco_tubo_bloqueada_3p5_7f": _P(terco_tubo, furos=7, comp=81, bloqueada=True, material="titanio"),
     "placa_dcp_3p5_6f": _P(reta, furos=6, larg=10, esp=3.0, passo=12, comp=73, tipo="dcp", vao_central=4, curso=.9),
     "placa_dcp_3p5_8f": _P(reta, furos=8, larg=10, esp=3.0, passo=12, comp=97, tipo="dcp", vao_central=4, curso=.9),

@@ -1,0 +1,131 @@
+"""Molda placas anatômicas ao osso do atlas e monta os parafusos. Rodar depois de encaixar_placas.py.
+Uso: python encaixar_anatomicas.py <pasta com radius, ulna, fibula, lunate, scaphoid, capitate, third_metacarpal .npz>
+Ordem: mede a superfície -> grava catalogo/moldes.json -> gera a placa web já moldada -> confere folga -> escolhe parafusos."""
+import json, math, os, sys
+import numpy as np, trimesh
+from scipy.optimize import linprog
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import anatomicas as an, placas
+from nucleo import QUALIDADE
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+
+def osso(pasta, *ns):
+    m = []
+    for n in ns:
+        d = np.load(os.path.join(pasta, n + ".npz")); k = trimesh.Trimesh(d["v"], d["t"]); k.merge_vertices(); m.append(k)
+    return trimesh.util.concatenate(m) if len(m) > 1 else m[0]
+
+
+def quadro(eixo, fora):
+    ex = np.array(eixo, float); ex /= np.linalg.norm(ex); ez = np.array(fora, float); ez -= ex * (ez @ ex); ez /= np.linalg.norm(ez)
+    return np.c_[ex, np.cross(ez, ex), ez]
+
+
+def raios(m, R, o, xy, h=45):
+    A = o + xy[:, :1] * R[:, 0] + xy[:, 1:] * R[:, 1] + h * R[:, 2]
+    L, i, _ = m.ray.intersects_location(A, np.tile(-R[:, 2], (len(A), 1)), multiple_hits=False)
+    z = np.full(len(A), np.nan); z[i] = h - (A[i] - L) @ R[:, 2]; return z
+
+
+def pegada(mn):
+    """Pontos da face óssea da placa plana: (x, y) -> altura da face inferior."""
+    me = mn.to_mesh(); v = np.asarray(me.vert_properties[:, :3], float); t = me.tri_verts; n = np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]])
+    c = v[t].mean(1); ok = (n[:, 2] < -.75 * np.linalg.norm(n, axis=1)); return c[ok] if ok.sum() > 50 else v
+
+
+def moldar(m, pid, R, o, graus, gerar_plana, folga=.15, suave=1.0):
+    """Ajusta o polinômio por cima do osso: toca sem penetrar e fica o mais perto possível (programação linear)."""
+    p = pegada(gerar_plana()); p = p[np.random.default_rng(0).choice(len(p), min(len(p), 900), replace=False)]
+    z = raios(m, R, o, p[:, :2]); ok = np.isfinite(z); z = z - p[:, 2]
+    # bordas que passam do osso não puxam a placa: só contam pontos até 4 mm abaixo da mediana local
+    x0 = (p[:, 0].min() + p[:, 0].max()) / 2; ex = np.ptp(p[:, 0]) / 2; ey = max(np.ptp(p[:, 1]) / 2, 1); gx, gy = graus
+    u, v = (p[:, 0] - x0) / ex, p[:, 1] / ey; B = np.stack([u ** i * v ** j for i in range(gx + 1) for j in range(gy + 1)], 1)
+    A, h = B[ok], z[ok]; c = A.mean(0); esc = np.array([1e-3 * suave * (i + j) ** 2 for i in range(gx + 1) for j in range(gy + 1)]); k = len(c)
+    r = linprog(np.r_[c + esc, -c + esc], A_ub=np.hstack([-A, A]), b_ub=-(h + folga), bounds=[(0, None)] * (2 * k))
+    a = (r.x[:k] - r.x[k:]).reshape(gx + 1, gy + 1); d = json.load(open(an.MOLDES)) if os.path.exists(an.MOLDES) else {}
+    d[pid] = dict(x0=round(float(x0), 3), ex=round(float(ex), 3), ey=round(float(ey), 3), a=np.round(a, 4).tolist()); json.dump(d, open(an.MOLDES, "w"), indent=1)
+
+
+def apoiar(m, R, o, b, folga=.15, voltas=4, rolar=.15):
+    """Encosta uma peça rígida: altura, inclinação e rolamento que deixam a menor folga média sem entrar no osso."""
+    for _ in range(voltas):
+        z = raios(m, R, o, b[:, :2], 60); ok = np.isfinite(z); q, z = b[ok], z[ok]; A = np.c_[np.ones(len(q)), q[:, 0], q[:, 1]]
+        h, a, r = linprog(A.mean(0), A_ub=-A, b_ub=-(z - q[:, 2] + folga), bounds=[(None, None), (-.12, .12), (-rolar, rolar)]).x
+        o = o + R[:, 2] * h; ex = R[:, 0] + a * R[:, 2]; ex /= np.linalg.norm(ex); ez = R[:, 2] - a * R[:, 0] - r * R[:, 1]; ez -= ex * (ez @ ex); ez /= np.linalg.norm(ez); R = np.c_[ex, np.cross(ez, ex), ez]
+    return R, o
+
+
+def conferir(m, v, R, t):
+    w = v @ R.T + t; s = trimesh.proximity.signed_distance(m, w[:: max(1, len(w) // 2500)]); return float(-s.max())
+
+
+def M4(R, t):
+    M = np.eye(4); M[:3, :3], M[:3, 3] = R, t; return M.round(4).tolist()
+
+
+def parafuso(m, R, t, furo, tipo, comps, modo):
+    """modo: bi (bicortical, +1 mm) ou sub (para 2 mm antes da cortical oposta)."""
+    p, e, _ = furo; o = t + R @ p; d = R @ e; d /= np.linalg.norm(d); L = m.ray.intersects_location([o + d * .01], [-d])[0]
+    if not len(L): return None
+    s = np.sort((o - L) @ d); s = s[s > 0]; saida = s[-1] if modo == "bi" else s[min(1, len(s) - 1)]; ent = s[0]
+    c = [k for k in comps if (k >= saida + .3 if modo == "bi" else k <= saida - 1.5)]; k = (min(c) if modo == "bi" else max(c)) if c else None
+    if k is None: return None
+    if isinstance(modo, int): k = modo                                         # para antes dos parafusos da outra placa
+    corpo = [o - d * (ent + (min(k, saida) - ent) * f) for f in (.35, .5, .65)]; margem = float(trimesh.proximity.signed_distance(m, corpo).min())
+    a = np.cross([0, 1, 0] if abs(d[1]) < .9 else [1, 0, 0], d); a /= np.linalg.norm(a)
+    return dict(peca=f"parafuso_{tipo}x{k}", local={"bi": "bicortical", "sub": "subcondral", "uni": "unicortical"}.get(modo, "subcondral"), margem_lateral_mm=round(margem, 1), sobra_ponta_mm=round(float(k - saida), 1), matriz_mm=M4(np.c_[a, np.cross(d, a), d], o))
+
+
+def main():
+    pasta = sys.argv[1]; E = os.path.join(RAIZ, "catalogo/encaixes.json"); e = json.load(open(E)); mont = e["_montagens"]; W = QUALIDADE["web"]
+    rad, uln, fib = (osso(pasta, n) for n in ("radius", "ulna", "fibula")); zr, zu = rad.bounds[0][2], uln.bounds[0][2]; pares = range(6, 71, 2)
+    def centro(m, z): v = m.section([0, 0, 1], [0, 0, z]).vertices; return (v.min(0) + v.max(0)) / 2
+    def eixo(m, a, b): z0 = m.bounds[0][2]; d = centro(m, z0 + b) - centro(m, z0 + a); return d / np.linalg.norm(d)
+    def fazer(pid, m, nome_osso, regiao, R, o, graus, funcs, plano, suave=1.0):
+        d = json.load(open(an.MOLDES)) if os.path.exists(an.MOLDES) else {}; d.pop(pid, None); json.dump(d, open(an.MOLDES, "w"), indent=1)
+        g = plano or an.PECAS.get(pid); gerar = lambda: g(W)["placa"][0]
+        moldar(m, pid, R, o, graus, gerar, suave=suave); mn = gerar(); v = np.asarray(mn.to_mesh().vert_properties[:, :3], float); mi = conferir(m, v, R, o)
+        if mi < .05: o = o + R[:, 2] * (.1 - mi); mi = .1
+        b = pegada(mn); q = b @ R.T + o; fo = -trimesh.proximity.signed_distance(m, q[:: max(1, len(q) // 400)])
+        e[pid] = [dict(osso=nome_osso, regiao=regiao, matriz_mm=M4(R, o), folga_media_mm=round(float(fo.mean()), 2), folga_max_mm=round(float(fo.max()), 2), folga_min_mm=round(mi, 2))]
+        fs = (g.func.furos); it = [x for x in (parafuso(m, R, o, fs[i], t, pares, md) for i, t, md in funcs)]
+        print(pid, e[pid][0]["folga_media_mm"], e[pid][0]["folga_max_mm"], round(mi, 2), [(x["peca"].split("_")[-1], x["sobra_ponta_mm"], x["margem_lateral_mm"]) if x else None for x in it], flush=True)
+        return [dict(peca=pid, matriz_mm=M4(R, o))] + [x for x in it if x]
+    # terço de tubo moldado na fíbula: mesma posição aprovada
+    M = np.array(e["placa_terco_tubo_3p5_6f"][0]["matriz_mm"]); pid = "placa_terco_tubo_3p5_6f_fibula"
+    it = fazer(pid, fib, "bone.fibula.R", "02_membro_inferior", M[:3, :3], M[:3, 3], (4, 0), [(0, "cortical_3p5", "uni"), (1, "cortical_3p5", "uni")] + [(i, "cortical_3p5", "bi") for i in (3, 4, 5)], placas.PLACAS[pid]); mont["terco_de_tubo_na_fibula"] = it
+    er = eixo(rad, 35, 100); c0 = centro(rad, zr + 40); pos = lambda dz: c0 + er * ((zr + dz - c0[2]) / er[2])
+    R = quadro(er, [0, -1, 0]); V = [(i, "bloqueado_2p4", "sub") for i in range(5)] + [(i, "bloqueado_2p7", "bi") for i in (6, 7)]
+    mont["placa_volar_no_radio"] = fazer("placa_volar_radio_5x3", rad, "bone.radius.R", "01_membro_superior", R, pos(11.5) + R[:, 1] * -.8, (3, 2), V, None)
+    for pid, n, h in (("placa_volar_radio_4x3", 4, 2), ("placa_volar_radio_longa_4x8", 4, 7)): fazer(pid, rad, "bone.radius.R", "01_membro_superior", R, pos(11.5) + R[:, 1] * -.8, (4 if h > 3 else 3, 2), [(i, "bloqueado_2p4", "sub") for i in range(n)], None)
+    R = quadro(er, [.12, 1, 0]); a = fazer("placa_dorsal_radio_L_3x4", rad, "bone.radius.R", "01_membro_superior", R, pos(8.5) + R[:, 1] * 2.6, (3, 2), [(0, "bloqueado_2p4", "sub"), (1, "bloqueado_2p4", "sub")] + [(i, "bloqueado_2p7", "bi") for i in (4, 6)], None)
+    R = quadro(er, [-1, .35, 0]); b = fazer("placa_dorsal_radio_reta_6f", rad, "bone.radius.R", "01_membro_superior", R, pos(7.5), (3, 1), [(0, "bloqueado_2p4", "sub"), (1, "bloqueado_2p4", 10)] + [(i, "bloqueado_2p7", "bi") for i in (3, 5)], None)
+    mont["placas_dorsais_no_radio"] = a + b
+    R = quadro(er, [0, 1, 0]); mont["placa_dorsal_T_no_radio"] = fazer("placa_dorsal_radio_T_3x3", rad, "bone.radius.R", "01_membro_superior", R, pos(10) + R[:, 1] * 4.5, (3, 2), [(i, "bloqueado_2p4", "sub") for i in range(3)], None)
+    eu = eixo(uln, 25, 100); p = centro(uln, zu + 2.5); R = quadro(centro(uln, zu + 45) - p, [1, 0, 0]); o = p - R[:, 0] * 1.2      # os ganchos abraçam o estiloide
+    mont["placa_gancho_na_ulna"] = fazer("placa_ulna_distal_gancho", uln, "bone.ulna.R", "01_membro_superior", R, o, (3, 0), [(0, "bloqueado_2p0", "sub"), (1, "bloqueado_2p0", "sub"), (2, "bloqueado_2p0", "sub"), (4, "bloqueado_2p0", "bi"), (6, "bloqueado_2p0", "bi")], None)
+    # peças rígidas: apoiam no osso sem moldagem
+    def rigida(pid, m, nome_osso, R, o, funcs, rolar=.15):
+        g = an.PECAS[pid]; mn = g(W); mn = next(iter(mn.values()))[0]; b = pegada(mn); R, o = apoiar(m, R, o, b[np.random.default_rng(0).permutation(len(b))[:900]], rolar=rolar); v = np.asarray(mn.to_mesh().vert_properties[:, :3], float); mi = conferir(m, v, R, o)
+        if mi < .05: o = o + R[:, 2] * (.1 - mi); mi = conferir(m, v, R, o)
+        z = raios(m, R, o, b[:, :2], 60); z = (b[:, 2] - z)[np.isfinite(z)]
+        e[pid] = [dict(osso=nome_osso, regiao="01_membro_superior", matriz_mm=M4(R, o), folga_media_mm=round(float(z.mean()), 2), folga_max_mm=round(float(z.max()), 2), folga_min_mm=round(mi, 2))]
+        fs = getattr(g, "func", g).furos; fs = [f if len(f) == 3 else (np.array(f[:3]), np.array([0, 0, 1.0]), "") for f in fs]; it = [parafuso(m, R, o, fs[i], t, pares, md) for i, t, md in funcs]
+        print(pid, e[pid][0]["folga_media_mm"], e[pid][0]["folga_max_mm"], round(mi, 2), [(x["peca"].split("_")[-1], x["sobra_ponta_mm"], x["margem_lateral_mm"]) if x else None for x in it], flush=True)
+        return [dict(peca=pid, matriz_mm=M4(R, o))] + [x for x in it if x]
+    mao = osso(pasta, "radius", "lunate", "scaphoid", "capitate", "trapezoid", "hamate", "triquetrum", "second_metacarpal", "third_metacarpal", "fourth_metacarpal"); mc = {n: osso(pasta, n + "_metacarpal") for n in ("second", "third")}
+    def punho(pid, xm, alvo, funcs, chave, dedo):
+        """xm: posição no eixo da placa que fica sobre o meio do metacarpo; alvo: altura do centro do rádio usada na direção."""
+        cm = centro(mc[dedo], mc[dedo].bounds[0][2] + 33); ex = centro(rad, zr + alvo) - cm; R = quadro(ex, [0, 1, 0]); mont[chave] = rigida(pid, mao, "bone.radius.R", R, cm - R[:, 0] * xm, funcs, .02)
+    punho("placa_ponte_punho_171", -53, 75, [(i, "cortical_2p7", "bi") for i in (0, 2, 3)] + [(i, "cortical_3p5", "bi") for i in (7, 9, 10)], "placa_ponte_no_punho", "third")
+    A9 = [(i, "cortical_3p5", "bi") for i in (0, 1, 2, 3)] + [(i, "bloqueado_2p7", "bi") for i in (4, 5, 6, 7)] + [(8, "bloqueado_2p7", "sub")]
+    # o punho do atlas está neutro: só a placa reta encosta. As curvas pedem cerca de 10 graus de extensão da mão na cena.
+    punho("placa_artrodese_punho_reta", -40.5, 35, A9, "artrodese_do_punho", "third")
+    R = quadro(eu, [0, -1, 0]); c0 = centro(uln, zu + 62)
+    mont["encurtamento_da_ulna"] = rigida("placa_encurtamento_ulna_6f", uln, "bone.ulna.R", R, c0, [(i, "bloqueado_2p7", "bi") for i in (0, 1, 4, 5)])
+    mont["guia_de_corte_na_ulna"] = rigida("guia_corte_ulna", uln, "bone.ulna.R", R, c0, [])
+    json.dump(e, open(E, "w"), indent=1, ensure_ascii=False)
+
+
+main()

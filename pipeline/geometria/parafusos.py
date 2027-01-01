@@ -119,6 +119,8 @@ TIPOS = {
     "esponjoso_6p5_r32": _C(d=6.5, nucleo=3.0, passo=2.75, cabeca=8.0, chave=3.5, alt=4.0, haste=4.5, rosca_comp=32, material="aco", **ESP),
     "esponjoso_6p5_rt": _C(d=6.5, nucleo=3.0, passo=2.75, cabeca=8.0, chave=3.5, alt=4.0, material="aco", **ESP),
     "maleolar_4p5": _C(d=4.5, nucleo=3.0, passo=1.75, cabeca=8.0, chave=3.5, alt=4.0, haste=3.0, rosca_comp=lambda L: round(.5 * L), canais=3, ponta=5.0, romba=.06, prof=.30, material="aco"),
+    "bloqueado_2p0": _P(bloqueado, d=2.0, nucleo=1.5, passo=.5, cabeca=2.75, material="titanio_ouro"),
+    "bloqueado_2p4": _P(bloqueado, d=2.4, nucleo=1.8, passo=.6, cabeca=3.5, material="titanio_ouro"),
     "bloqueado_2p7": _P(bloqueado, d=2.7, nucleo=2.1, passo=.8, cabeca=3.5, material="titanio_azul"),
     "bloqueado_5p0": _P(bloqueado, d=5.0, nucleo=4.4, passo=1.0, cabeca=6.6, material="titanio_verde"),
     "periprotetico_5p0": _P(bloqueado, d=5.0, nucleo=4.4, passo=1.0, cabeca=6.6, material="titanio_verde", ponta=.9, canais=0),

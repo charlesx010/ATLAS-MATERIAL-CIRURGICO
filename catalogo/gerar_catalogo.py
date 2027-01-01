@@ -12,6 +12,7 @@ Parafuso cortical 4,5 mm|4.5 mm cortical screw|fêmur, tíbia, úmero|14-140 mm|
 Parafuso esponjoso 4,0 mm|4.0 mm cancellous screw|metáfises pequenas|10-60 mm, rosca parcial e total|aço, titânio|A
 Parafuso esponjoso 6,5 mm|6.5 mm cancellous screw|metáfises grandes, pelve|30-120 mm, rosca 16, 32 e total|aço, titânio|A
 Parafuso maleolar 4,5 mm|4.5 mm malleolar screw|tornozelo|25-70 mm|aço|A
+Parafuso bloqueado 2,0 mm|2.0 mm locking screw|ulna distal, mão|6-30 mm|aço, titânio|A
 Parafuso bloqueado 2,4/2,7 mm|2.4/2.7 mm locking screw|punho, pé|8-60 mm|aço, titânio|A
 Parafuso bloqueado 3,5 mm|3.5 mm locking screw|geral|10-95 mm|aço, titânio|A
 Parafuso bloqueado 5,0 mm|5.0 mm locking screw|fêmur, tíbia|14-120 mm|aço, titânio|A

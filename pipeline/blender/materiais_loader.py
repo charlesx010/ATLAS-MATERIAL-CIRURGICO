@@ -13,7 +13,7 @@ _AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _AQUI)
 from materiais_pbr import aplicar_microdetalhe
 RAIZ = os.path.abspath(os.path.join(_AQUI, "..", ".."))
-LATERALIZADAS = {"placa_umero_proximal_3f"}   # têm desenho direito/esquerdo: a malha é espelhada
+LATERALIZADAS = {"placa_umero_proximal_3f", "placa_volar_radio_5x3", "placa_volar_radio_4x3", "placa_volar_radio_longa_4x8", "placa_dorsal_radio_L_3x4", "placa_dorsal_radio_reta_6f", "placa_dorsal_radio_T_3x3"}   # têm desenho direito/esquerdo: a malha é espelhada
 COLECAO = "Implants_Instruments"          # a mesma coleção usada por atlas.import_implant
 
 

@@ -1,0 +1,59 @@
+{
+ "id": "ponte_punho",
+ "lote": 4,
+ "nome_pt": "Placa-ponte de punho 171 e 188 mm",
+ "familia_catalogo": "placa_ponte_de_punho",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_ponte_punho_171",
+  "placa_ponte_punho_188"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimentos",
+   "valor": "171 e 188 mm",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2023/09/Acumed-Surgical-Technique-EN-Acu-Loc-2-Wrist-Spanning-Plate-HNW10-05-J.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "posição",
+   "valor": "100 mm no rádio; 71 ou 88 mm além da borda",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2023/09/Acumed-Surgical-Technique-EN-Acu-Loc-2-Wrist-Spanning-Plate-HNW10-05-J.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "dobra",
+   "valor": "6 graus, dorsal",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2023/09/Acumed-Surgical-Technique-EN-Acu-Loc-2-Wrist-Spanning-Plate-HNW10-05-J.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "2,7 mm no metacarpo e 3,5 mm no rádio",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2023/09/Acumed-Surgical-Technique-EN-Acu-Loc-2-Wrist-Spanning-Plate-HNW10-05-J.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos extras",
+   "valor": "grupo de três no rádio distal",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2023/09/Acumed-Surgical-Technique-EN-Acu-Loc-2-Wrist-Spanning-Plate-HNW10-05-J.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura",
+   "valor": "3,2 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura",
+   "valor": "7,6 a 10,8 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

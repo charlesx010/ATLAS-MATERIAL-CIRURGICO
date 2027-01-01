@@ -39,6 +39,16 @@ for lado in "RL":
     assert {o["atlas_id"] for o in ims if o.type == "MESH"} and placa["layer"] == "implants"
     print(f"PASS montagem lado {lado}: 13 peças, placa a {min(ds)*1000:.2f}-{max(ds)*1000:.2f} mm do osso")
 
+# lado esquerdo: placas assimétricas são espelhadas e as normais continuam para fora
+for lado in "RL":
+    atlas.load_region("01_membro_superior", side=lado, layers=["L1"], catalog_root=raiz)
+    for m in ("placa_volar_no_radio", "placas_dorsais_no_radio", "placa_gancho_na_ulna", "artrodese_do_punho"):
+        ims = [o for o in mat.montar(m, side=lado) if o.type == "MESH"]; os_ = next(o for o in bpy.data.objects if o.name == ("bone.ulna." if "ulna" in m else "bone.radius.") + lado); im = os_.matrix_world.inverted()
+        me = ims[0].data; cn = me.corner_normals; ruim = sum(cn[l].vector.dot(f.normal) < 0 for f in me.polygons for l in f.loop_indices)
+        ds = [(im @ (ims[0].matrix_world @ v.co) - os_.closest_point_on_mesh(im @ (ims[0].matrix_world @ v.co))[1]).length for v in list(me.vertices)[::97]]
+        assert ruim < .001 * len(cn), (m, lado, ruim, len(cn)); assert min(ds) < .002, (m, lado, min(ds))
+        print(f"PASS {m} lado {lado}: placa encosta a {min(ds)*1000:.2f} mm")
+
 # função original do atlas apontando para a nossa biblioteca
 for pid in mat.listar():
     obs = atlas.load_implant(pid, cache_dir=R + "/modelos/hi")

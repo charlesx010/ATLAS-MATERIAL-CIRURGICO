@@ -3,7 +3,7 @@
  "lote": 3,
  "nome_pt": "Placa reta bloqueada 4,5 mm larga",
  "familia_catalogo": "placa_reta_bloqueada_4p5_mm_larga",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_bloqueada_4p5_larga_10f",

@@ -3,7 +3,7 @@
  "lote": 3,
  "nome_pt": "Placa de compressão dinâmica (DCP) 3,5 mm",
  "familia_catalogo": "placa_dcp_3p5_mm",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_dcp_3p5_6f",

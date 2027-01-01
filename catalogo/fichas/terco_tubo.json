@@ -3,10 +3,11 @@
  "lote": 3,
  "nome_pt": "Placa um terço de tubo 3,5 mm",
  "familia_catalogo": "placa_um_terco_de_tubo",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_terco_tubo_3p5_6f",
+  "placa_terco_tubo_3p5_6f_fibula",
   "placa_terco_tubo_3p5_8f",
   "placa_terco_tubo_bloqueada_3p5_7f"
  ],

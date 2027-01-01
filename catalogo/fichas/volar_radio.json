@@ -1,0 +1,50 @@
+{
+ "id": "volar_radio",
+ "lote": 4,
+ "nome_pt": "Placa volar de rádio distal: 5 e 4 furos na cabeça, curta e longa",
+ "familia_catalogo": "placa_volar_de_radio_distal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_volar_radio_4x3",
+  "placa_volar_radio_5x3",
+  "placa_volar_radio_longa_4x8"
+ ],
+ "medidas": [
+  {
+   "medida": "furos",
+   "valor": "cabeça com 4 ou 5; haste com 3, 5, 8, 10 ou 12",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Distal_Radius_System_2_4_Flyer.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "2,4 e 2,7 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Distal_Radius_System_2_4_Flyer.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura da cabeça",
+   "valor": "25 mm com 5 furos; 20 mm com 4",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "49 mm curta; 92 mm longa",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura",
+   "valor": "2,0 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

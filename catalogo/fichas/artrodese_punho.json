@@ -1,0 +1,50 @@
+{
+ "id": "artrodese_punho",
+ "lote": 4,
+ "nome_pt": "Placa de artrodese de punho: padrão, curta e reta",
+ "familia_catalogo": "placa_de_artrodese_de_punho",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_artrodese_punho_curta",
+  "placa_artrodese_punho_padrao",
+  "placa_artrodese_punho_reta"
+ ],
+ "medidas": [
+  {
+   "medida": "modelos",
+   "valor": "curva padrão, curva curta e reta",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/ApprovedSolutionsFolder/2009/lcp-wrist-fusion-plate",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "2,7 mm no metacarpo e 3,5 mm no rádio",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/ApprovedSolutionsFolder/2009/lcp-wrist-fusion-plate",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos",
+   "valor": "117,5 mm padrão e reta; 94 mm curta",
+   "status": "a_confirmar",
+   "observacao": "valor visto só em resumo de busca; falta abrir o documento"
+  },
+  {
+   "medida": "espessura",
+   "valor": "3,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "dobra",
+   "valor": "10 graus de extensão, vale de 3 a 4 mm no carpo",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura",
+   "valor": "7,4 a 10,6 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

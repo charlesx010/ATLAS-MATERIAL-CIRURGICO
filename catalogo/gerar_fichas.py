@@ -2,7 +2,7 @@
 import json, os
 R = os.path.dirname(os.path.abspath(__file__))
 # documentos abertos e lidos nesta fase (os demais links vieram de trecho de busca)
-ABERTAS = ("rch.org.au", "faculty.washington.edu", "wheelessonline.com", "unicat.msf.org", "acumed.net")
+ABERTAS = ("rch.org.au", "faculty.washington.edu", "wheelessonline.com", "unicat.msf.org", "acumed.net", "lcp-distal-ulna-plate-20", "2009/lcp-wrist-fusion-plate")
 S = {"C": "confirmada", "A": "a_confirmar", "D": "decisao_de_desenho"}
 LCP = "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf"
 F = {
@@ -109,9 +109,24 @@ L3 = {
  "onda_4p5": ("Placa em onda 4,5 mm, 12 furos", "placa_onda_e_placa_ponte", "placa_onda", [c("comprimento antes de dobrar", "224 mm", LCG), a("altura da onda", "8 mm"), k("placa-ponte", "montagem com a placa larga de 14 furos no fêmur", "parafusos só nas pontas")]),
  "mini": ("Placas de minifragmentos 1,5 e 2,0 mm", "placa_de_minifragmentos_1p5_2p0_mm", "placa_mini", [c("espessura da 2,0", "1,2 mm", MIN), a("espessura da 1,5", "0,8 mm"), a("espaço entre furos", "5,0 e 6,5 mm"), a("largura", "4,3 e 5,5 mm"), a("pino da condilar", "1,9 x 13 mm")]),
 }
-L23 = {**{i: (2, "aprovado", *v) for i, v in L2.items()}, **{i: (3, "em_aprovacao", *v) for i, v in L3.items()}}
+# ---- lote 04: rádio distal e punho
+RAD, SPN = "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Distal_Radius_System_2_4_Flyer.pdf", "https://www.acumed.net/wp-content/uploads/2023/09/Acumed-Surgical-Technique-EN-Acu-Loc-2-Wrist-Spanning-Plate-HNW10-05-J.pdf"
+AOU, AOF, USO = "https://www.aofoundation.org/approved/approvedsolutionsfolder/2009/lcp-distal-ulna-plate-20", "https://www.aofoundation.org/approved/ApprovedSolutionsFolder/2009/lcp-wrist-fusion-plate", "https://doi.org/10.1055/s-0034-1375965"
+BUS = "valor visto só em resumo de busca; falta abrir o documento"
+mold = k("contorno", "moldado ao osso do atlas", "ajuste por cálculo, sem penetrar")
+L4 = {
+ "volar_radio": ("Placa volar de rádio distal: 5 e 4 furos na cabeça, curta e longa", "placa_volar_de_radio_distal", "placa_volar_radio", [c("furos", "cabeça com 4 ou 5; haste com 3, 5, 8, 10 ou 12", RAD), c("parafusos", "2,4 e 2,7 mm", RAD), a("largura da cabeça", "25 mm com 5 furos; 20 mm com 4"), a("comprimento", "49 mm curta; 92 mm longa"), a("espessura", "2,0 mm"), mold]),
+ "dorsal_radio": ("Placas dorsais de rádio distal: L, T e reta (coluna radial)", "placa_dorsal_de_radio_distal", "placa_dorsal_radio", [c("furos", "L com 3 na cabeça e 4 na haste; T com 3 e 3; reta com 6", RAD), c("uso", "duas placas pequenas, técnica dorsal dupla", RAD), a("espessura", "1,5 mm"), a("largura", "5,8 mm"), a("espaço entre furos da haste", "8 mm"), mold]),
+ "ponte_punho": ("Placa-ponte de punho 171 e 188 mm", "placa_ponte_de_punho", "placa_ponte_punho", [c("comprimentos", "171 e 188 mm", SPN), c("posição", "100 mm no rádio; 71 ou 88 mm além da borda", SPN), c("dobra", "6 graus, dorsal", SPN), c("parafusos", "2,7 mm no metacarpo e 3,5 mm no rádio", SPN), c("furos extras", "grupo de três no rádio distal", SPN), a("espessura", "3,2 mm"), a("largura", "7,6 a 10,8 mm")]),
+ "ulna_distal": ("Placa de ulna distal com ganchos", "placa_de_ulna_distal", "placa_ulna_distal", [c("espessura", "1,3 mm", AOU), c("desenho", "ganchos pontiagudos para o estiloide; bloqueados 2,0 na cabeça", AOU), a("comprimento e largura", "46 x 5 mm", BUS), a("furos", "3 distais e 4 combinados na haste", BUS), mold]),
+ "encurtamento_ulna": ("Placa de encurtamento da ulna e guia de corte", "placa_de_encurtamento_da_ulna", "placa_encurtamento", [c("sistema", "placa bloqueada própria, guias de broca pareados e serra de lâmina dupla", USO), a("comprimento e largura", "62 x 9 mm, 6 furos", BUS), a("espessura", "3,0 mm"), a("parafusos", "2,7 mm"), k("encurtamento do guia", "4 mm, corte a 45 graus", "exemplo; muda por parâmetro"), k("guia", "bloco próprio, com os furos da placa afastados 4 mm", "desenho genérico")]),
+ "artrodese_punho": ("Placa de artrodese de punho: padrão, curta e reta", "placa_de_artrodese_de_punho", "placa_artrodese_punho", [c("modelos", "curva padrão, curva curta e reta", AOF), c("parafusos", "2,7 mm no metacarpo e 3,5 mm no rádio", AOF), a("comprimentos", "117,5 mm padrão e reta; 94 mm curta", BUS), a("espessura", "3,5 mm"), a("dobra", "10 graus de extensão, vale de 3 a 4 mm no carpo"), a("largura", "7,4 a 10,6 mm")]),
+ "bloqueado_2p0": ("Parafuso bloqueado 2,0 mm", "parafuso_bloqueado_2p0_mm", "parafuso_bloqueado_2p0", [a("núcleo", "1,5 mm"), a("cabeça", "2,75 mm"), a("passo", "0,5 mm")]),
+ "bloqueado_2p4": ("Parafuso bloqueado 2,4 mm", "parafuso_bloqueado_2p4_2p7_mm", "parafuso_bloqueado_2p4", [c("comprimentos", "6 a 30 mm", RAD), a("núcleo", "1,8 mm"), a("cabeça", "3,5 mm"), a("passo", "0,6 mm"), k("cor", "dourado", "para diferenciar do 2,7, azul")]),
+}
+L23 = {**{i: (2, "aprovado", *v) for i, v in L2.items()}, **{i: (3, "aprovado", *v) for i, v in L3.items()}, **{i: (4, "em_aprovacao", *v) for i, v in L4.items()}}
 for i, (lote, st, n, fam, pre, ms) in L23.items():
-    d = dict(id=i, lote=lote, nome_pt=n, familia_catalogo=fam, status=st, aviso="Modelo didático genérico. Não usar para fabricação, planejamento ou implante.", pecas=sorted(p for p in pecas if p.startswith(pre)),
+    d = dict(id=i, lote=lote, nome_pt=n, familia_catalogo=fam, status=st, aviso="Modelo didático genérico. Não usar para fabricação, planejamento ou implante.", pecas=sorted(p for p in pecas if p.startswith(pre) or (i == "encurtamento_ulna" and p == "guia_corte_ulna")),
              medidas=[dict(medida=m, valor=v, status=S[s], **({"fonte": f, "leitura": "documento aberto e conferido" if any(x in f for x in ABERTAS) else "trecho de busca"} if s == "C" else {"observacao": f} if f else {})) for m, v, s, f in ms])
     json.dump(d, open(f"{R}/fichas/{i}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 ms = [m for v in L23.values() for m in v[5]] + [m for v in F.values() for m in v[3]] + [m for v in L1.values() for m in v[2]]; print(len(ms), {k: sum(m[2] == k for m in ms) for k in S})
