@@ -100,11 +100,28 @@ def main():
         Rm, t = pose(p); w = (centro - np.array([0, 0, 2.5])) - t; e = Rm @ el; return np.linalg.norm(w - e * (w @ e))
     b = min((minimize(erro, [a, z], method="Nelder-Mead") for a in (-.3, 0, .3) for z in (-170, -150)), key=lambda r: r.fun)
     Rm, t = pose(b.x); T = np.eye(4); T[:3, :3] = Rm; T[:3, 3] = t
+    # refino com 6 graus de liberdade: corpo da haste todo dentro do osso, lâmina no alvo
+    from scipy.interpolate import RegularGridInterpolator
+    from scipy.spatial.transform import Rotation
+    dens = lambda p: trimesh.proximity.signed_distance(f, p)
+    ax = [np.arange(-75, 35, 3.), np.arange(-30, 42, 3.), np.arange(-260, 30, 5.)]
+    grade = np.stack(np.meshgrid(*ax, indexing="ij"), -1)
+    sd = RegularGridInterpolator(ax, dens(grade.reshape(-1, 3)).reshape(grade.shape[:3]), bounds_error=False, fill_value=-10)
+    am = d[np.random.default_rng(0).choice(len(d), 500, replace=False)]
+    Rm0, t0, alvo = Rm, t, centro - np.array([0, 0, 2.5])
+    def pose6(p): return Rotation.from_rotvec(p[:3] / 50).as_matrix() @ Rm0, t0 + p[3:]
+    def custo(p):
+        Rm, t = pose6(p); P = am @ Rm.T + t; x = sd(P[P[:, 2] < -22]); e = Rm @ el; w = alvo - t
+        return 60 * (np.maximum(0, 5 - x) ** 2).mean() + np.sum((w - e * (w @ e)) ** 2) + .5 * (w @ e - 44) ** 2 + .05 * ((Rm @ [0, 0, 36] + t)[2] - 5) ** 2
+    b = min((minimize(custo, p0, method="Powell", options=dict(maxiter=40)) for p0 in ([0, 0, 0, 0, 5, 0], [5, 0, 5, 0, 8, 0], [-5, 0, -5, 0, 8, 0])), key=lambda r: r.fun)
+    Rm, t = pose6(b.x); T = np.eye(4); T[:3, :3] = Rm; T[:3, 3] = t
+    P = d @ Rm.T + t; parede = float(dens(P[P[:, 2] < -22]).min())
+    e = Rm @ el; w = alvo - t; erro_lam = float(np.linalg.norm(w - e * (w @ e)))
     prof = (centro - t) @ (Rm @ el)
     rcab = np.sqrt(s[3] + centro @ centro)
-    print(f"haste: centro da cabeça {centro.round(1)} raio {rcab:.1f}; lâmina passa a {b.fun:.2f} mm do alvo; giro {np.degrees(b.x[0]):.1f} graus; ponta ideal a {prof + rcab - 10:.0f} mm da origem; lateral do osso:")
+    print(f"haste: centro da cabeça {centro.round(1)} raio {rcab:.1f}; lâmina passa a {erro_lam:.2f} mm do alvo; haste a {parede:.1f} mm ou mais da superfície do osso; ponta ideal a {prof + rcab - 10:.0f} mm da origem; lateral do osso:")
     o_lat = t - Rm @ el * 80; dl_ = 80 - raio(f, o_lat, Rm @ el)[0]; print("  saída lateral a", round(float(dl_), 1), "mm da origem ao longo da lâmina; topo da haste em z =", (Rm @ [0, 0, 36] + t).round(1), "topo do trocanter z =", V[V[:, 0] < -35][:, 2].max().round(1))
-    enc["haste_cefalomedular_curta_240"] = [dict(osso="bone.femur.R", regiao="02_membro_inferior", matriz_mm=T.round(4).tolist(), distancia_lamina_alvo_mm=round(float(b.fun), 2))]
+    enc["haste_cefalomedular_curta_240"] = [dict(osso="bone.femur.R", regiao="02_membro_inferior", matriz_mm=T.round(4).tolist(), distancia_lamina_alvo_mm=round(erro_lam, 2), folga_haste_superficie_mm=round(parede, 1))]
     json.dump(enc, open(os.path.join(RAIZ, "catalogo/encaixes.json"), "w"), indent=1, ensure_ascii=False)
 
 

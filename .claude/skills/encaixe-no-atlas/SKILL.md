@@ -13,5 +13,5 @@ Eixos do atlas (lado R): -X lateral, -Y anterior, +Z proximal, metros. Origem: c
 4. Comprimento do parafuso usa a PRIMEIRA saída do osso. Usar a última esconde perfuração da cortical em sulcos.
 5. Grave a matriz 4x4 em mm em `catalogo/encaixes.json` (lado R). O lado L é calculado pela ponte.
 
-Aceite: penetração zero; folga média até 1,5 mm em placa anatômica; ponta a pelo menos 4 mm da superfície articular; diáfise bicortical com até 3 mm de sobra; eixos de parafusos 3,5 separados por 3,6 mm ou mais; altura da placa conforme a referência clínica da região, medida no osso.
+Aceite: penetração zero; haste a 3 mm ou mais da superfície do osso em todo o trajeto; folga média até 1,5 mm em placa anatômica; ponta a pelo menos 4 mm da superfície articular; diáfise bicortical com até 3 mm de sobra; eixos de parafusos 3,5 separados por 3,6 mm ou mais; altura da placa conforme a referência clínica da região, medida no osso.
 Os ossos do atlas são de um único indivíduo e têm malha simples: encaixe serve para vídeo e ensino, não para planejamento.

@@ -270,7 +270,7 @@ def haste_cefalomedular(q, comp=240.0, d_prox=17.0, d_dist=10.0, ccd=130.0, ang_
     lam = orientar(lam, -e_lam * 32.0, e_lam)
 
     par = parafuso_cortical(q, 5.0, 4.3, 1.75, 34, 8.0, 3.5, 3.4)["parafuso"][0]
-    par = orientar(par, o - lat_n * 17.5, -lat_n)
+    par = orientar(par, o - lat_n * 12.8, -lat_n)
     haste_cefalomedular.info = dict(e_lam=e_lam.tolist(), e_dist=d_eixo.tolist())
     return {"haste": (corpo, material), "lamina": (lam, material_lam), "parafuso_distal": (par, material)}
 

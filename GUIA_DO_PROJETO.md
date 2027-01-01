@@ -9,7 +9,7 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 | Base técnica (gerar, exportar, fotografar, encaixar, testar) | Pronta |
 | Catálogo | 322 famílias listadas, cada uma com fase |
 | Peças-piloto | 6 modeladas, **aguardando sua aprovação** |
-| Montagens no osso | Placa de úmero proximal com 12 parafusos, a 5,7 mm do topo do tubérculo maior; haste cefalomedular no fêmur |
+| Montagens no osso | Placa de úmero proximal com 12 parafusos, a 5,7 mm do topo do tubérculo maior; haste cefalomedular no fêmur, toda dentro do osso |
 | Próximo passo | Seu sim no piloto. Depois começa a Fase 2 |
 
 Peças-piloto: parafuso cortical 3,5, parafuso bloqueado 3,5, placa reta bloqueada 3,5 de 7 furos, placa de úmero proximal (tipo PHILOS), haste cefalomedular curta (tipo PFNA) e afastador de Hohmann.

@@ -31,6 +31,7 @@ enc = json.load(open(R + "/catalogo/encaixes.json", encoding="utf-8"))
 pl = enc["placa_umero_proximal_3f"][0]
 ok(pl["folga_min_mm"] >= 0, "placa penetra no osso"); ok(pl["folga_media_mm"] <= 1.5, "placa longe do osso")
 ok(enc["haste_cefalomedular_curta_240"][0]["distancia_lamina_alvo_mm"] < 1, "lâmina fora do centro da cabeça")
+ok(enc["haste_cefalomedular_curta_240"][0]["folga_haste_superficie_mm"] >= 3, "haste perfura ou encosta na cortical do fêmur")
 for i in enc["_montagens"]["osteossintese_umero_proximal"][1:]:
     ok(i["peca"] in ids["hi"], f"montagem usa peça inexistente {i['peca']}")
     ok(i["folga_ponta_mm"] >= 4 if i["local"] == "cabeca" else -3 <= i["folga_ponta_mm"] <= 0, f"ponta fora do alvo: {i['peca']} {i['folga_ponta_mm']}")
