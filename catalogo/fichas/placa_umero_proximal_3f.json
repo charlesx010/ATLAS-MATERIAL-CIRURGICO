@@ -1,0 +1,56 @@
+{
+ "id": "placa_umero_proximal_3f",
+ "nome_pt": "Placa bloqueada de úmero proximal, 3 furos (tipo PHILOS)",
+ "familia_catalogo": "placa_bloqueada_de_umero_proximal",
+ "status": "piloto_em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "medidas": [
+  {
+   "medida": "comprimento",
+   "valor": "90 mm (3 furos); 114 mm (5 furos)",
+   "status": "confirmada",
+   "fonte": "https://faculty.washington.edu/alexbert/Shoulder/Surgery/SynthesHumerusLCP.pdf",
+   "leitura": "trecho de busca; documento original não aberto"
+  },
+  {
+   "medida": "furos proximais",
+   "valor": "9 bloqueados, seções A-E",
+   "status": "confirmada",
+   "fonte": "https://faculty.washington.edu/alexbert/Shoulder/Surgery/SynthesPhilos.pdf",
+   "leitura": "trecho de busca; documento original não aberto"
+  },
+  {
+   "medida": "furos de sutura",
+   "valor": "10",
+   "status": "confirmada",
+   "fonte": "https://faculty.washington.edu/alexbert/Shoulder/Surgery/SynthesPhilos.pdf",
+   "leitura": "trecho de busca; documento original não aberto"
+  },
+  {
+   "medida": "espessura",
+   "valor": "3,2 mm na diáfise",
+   "status": "a_confirmar",
+   "observacao": "3,2 mm é de placa concorrente (Stryker Pangea)"
+  },
+  {
+   "medida": "largura",
+   "valor": "20 mm na cabeça, 12 mm na diáfise",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "ângulos dos parafusos proximais",
+   "valor": "ajustados ao úmero do atlas",
+   "status": "decisao_de_desenho"
+  },
+  {
+   "medida": "contorno",
+   "valor": "ajustado ao úmero do atlas",
+   "status": "decisao_de_desenho"
+  }
+ ],
+ "caixa_mm": [
+  90.2,
+  20.0,
+  8.7
+ ]
+}

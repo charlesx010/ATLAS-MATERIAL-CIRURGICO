@@ -1,0 +1,29 @@
+# Atlas de Material Cirúrgico Ortopédico
+
+Biblioteca 3D genérica de implantes e instrumentais, compatível com o `open-ortho-atlas`. Plano completo: `GUIA_DO_PROJETO.md`.
+
+## Decisões do Dr. Charles (não mudar sem perguntar)
+- Escopo: trauma, artroplastia, coluna, esporte, instrumental e sala. Trauma completo primeiro.
+- Desenho genérico realista, sem logotipo. Marca só como "tipo X". Repositório público.
+- Uso: vídeo (`hi`) e web (`web`). Impressão 3D está fora do escopo.
+- Repositório separado com ponte. Não alterar o open-ortho-atlas sem autorização para cada mudança.
+- Piloto aprovado primeiro; depois lotes de 10 a 20 peças, com folha de imagens por lote.
+- Referências: fontes públicas, inclusive sites de fabricantes e lojas.
+
+## Regras
+- Nunca escrever medida de memória como confirmada. Sem link, é `a_confirmar`.
+- Não copiar arquivo 3D, foto ou desenho de fabricante ou loja.
+- Peça só vira `aprovado` no catálogo com o sim do Dr. Charles.
+- Rodar os dois testes antes de cada commit. Abrir as imagens geradas.
+- Nenhum dado de paciente entra no repositório.
+
+## Comandos
+Dois ambientes Python 3.11: geometria (`requirements-geometria.txt`) e Blender 4.2 (`requirements-blender.txt`).
+```bash
+python pipeline/geometria/gerar.py hi|web [id ...]      # malhas em build/
+python pipeline/blender/exportar_glb.py hi|web [id ...] # GLB em modelos/
+python pipeline/blender/estudio.py <id>                 # foto em previews/
+python testes/testar_geometria.py
+python testes/testar_ponte_atlas.py <open-ortho-atlas> <ossos.glb>
+python catalogo/gerar_catalogo.py; python catalogo/gerar_fichas.py
+```

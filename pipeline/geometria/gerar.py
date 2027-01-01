@@ -1,0 +1,31 @@
+"""Gera as malhas (mm) em build/<qualidade>/<id>/<parte>.npz.  Uso: gerar.py [hi|web] [id ...]"""
+import json, os, sys, time
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nucleo import QUALIDADE
+from trauma import PECAS, obter
+
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+def main():
+    qual = sys.argv[1] if len(sys.argv) > 1 else "hi"
+    for pid in (sys.argv[2:] or PECAS):
+        t = time.time()
+        f = obter(pid)
+        out = os.path.join(RAIZ, "build", qual, pid)
+        os.makedirs(out, exist_ok=True)
+        for nome, (m, mat) in f(QUALIDADE[qual]).items():
+            maior = max(m.decompose(), key=lambda p: p.volume())
+            if maior.volume() < 0.999 * m.volume():
+                raise ValueError(f"{pid}/{nome}: pedaços soltos ({len(m.decompose())})")
+            maior = maior.simplify(0.002)                       # remove lascas dos cortes booleanos (2 micrômetros)
+            me = maior.to_mesh()
+            np.savez_compressed(os.path.join(out, nome + ".npz"), v=me.vert_properties[:, :3], t=me.tri_verts, material=mat)
+            b = maior.bounding_box()
+            print(f"{qual} {pid}/{nome}: {len(me.tri_verts)} tri, {[round(b[i+3]-b[i],1) for i in range(3)]} mm, vol {maior.volume():.0f} mm3, {time.time()-t:.1f}s", flush=True)
+        for k in ("eixos", "info"):
+            if hasattr(f, k):
+                json.dump(getattr(f, k), open(os.path.join(out, k + ".json"), "w"))
+
+if __name__ == "__main__":
+    main()

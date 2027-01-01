@@ -1,0 +1,58 @@
+"""Render de uma montagem sobre o osso do atlas.
+Uso: python cena_montagem.py <glb_ossos_descompactado> umero|femur <saida.png> [--res 1400] [--am 64]"""
+import os, sys
+import bpy
+from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import estudio, materiais_loader as mat
+
+
+def mat_osso(alfa=1.0):
+    m = bpy.data.materials.new("osso"); m.use_nodes = True; nt = m.node_tree; n = nt.nodes; b = n["Principled BSDF"]
+    ns, rp, bp = n.new("ShaderNodeTexNoise"), n.new("ShaderNodeValToRGB"), n.new("ShaderNodeBump")
+    ns.inputs["Scale"].default_value = 90; ns.inputs["Detail"].default_value = 8
+    rp.color_ramp.elements[0].color = (.50, .36, .21, 1); rp.color_ramp.elements[1].color = (.80, .71, .54, 1)
+    rp.color_ramp.elements[0].position, rp.color_ramp.elements[1].position = .30, .62
+    nt.links.new(ns.outputs["Fac"], rp.inputs[0]); nt.links.new(rp.outputs[0], b.inputs["Base Color"])
+    nt.links.new(ns.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"])
+    bp.inputs["Strength"].default_value = .25; bp.inputs["Distance"].default_value = .0006
+    b.inputs["Roughness"].default_value = .5; b.inputs["Subsurface Weight"].default_value = .08; b.inputs["Subsurface Scale"].default_value = .004
+    if alfa < 1:
+        tr, mx, fr = n.new("ShaderNodeBsdfTransparent"), n.new("ShaderNodeMixShader"), n.new("ShaderNodeLayerWeight")
+        ma = n.new("ShaderNodeMapRange"); ma.inputs["To Min"].default_value, ma.inputs["To Max"].default_value = alfa, .85
+        fr.inputs["Blend"].default_value = .35; nt.links.new(fr.outputs["Facing"], ma.inputs["Value"])
+        nt.links.new(ma.outputs[0], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(b.outputs[0], mx.inputs[2])
+        nt.links.new(mx.outputs[0], n["Material Output"].inputs[0])
+    return m
+
+
+def main():
+    a = sys.argv[1:]; op = lambda k, d: type(d)(a[a.index(k) + 1]) if k in a else d
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    r = op("--res", 1200); estudio.preparar((int(r * .8), r), op("--am", 64)); bpy.context.scene.cycles.transparent_max_bounces = 16
+    bpy.ops.import_scene.gltf(filepath=a[0])
+    q = a[1]; alvo = {"umero": ["humerus"], "femur": ["femur"]}[q]
+    ossos = []
+    for o in list(bpy.data.objects):
+        if o.type == "MESH":
+            if o.name in [f"bone.{x}.R" for x in alvo]: ossos.append(o)
+            else: bpy.data.objects.remove(o)
+    for o in ossos:
+        o.data.materials.clear(); o.data.materials.append(mat_osso(.16 if "--raiox" in a else 1.0)); o.data.shade_smooth()
+        w = o.modifiers.new("w", "WELD"); w.merge_threshold = 1e-5
+        s = o.modifiers.new("s", "SUBSURF"); s.render_levels = s.levels = 2; s.subdivision_type = "CATMULL_CLARK"
+    ims = mat.montar("osteossintese_umero_proximal") if q == "umero" else mat.encaixar("haste_cefalomedular_curta_240")
+    bpy.context.view_layer.update()
+    P = [o.matrix_world @ Vector(c) for o in ims for c in o.bound_box]
+    if q == "umero": P += [Vector((.024, -.02, .024)), Vector((-.03, .02, -.11))]; d = (-.80, -.85, .18)
+    else: P += [Vector((.025, 0, .028)), Vector((-.06, 0, 0))]; d = (-.22, -1, .08)
+    c = sum(P, Vector()) / len(P); T = max((p - c).length for p in P)
+    estudio.enquadrar(P, d, 1.14)
+    V = Vector(d).normalized(); lado = V.cross(Vector((0, 0, 1))).normalized()
+    estudio.area(c + (V * 1.6 + lado * 1.8 + Vector((0, 0, 1.8))) * T, c, 1.6 * T, 75 * T * T, (1, .96, .9))
+    estudio.area(c + (V * 1.0 - lado * 2.4 + Vector((0, 0, .5))) * T, c, 1.4 * T, 40 * T * T, (.8, .9, 1))
+    estudio.area(c + (-V * 2.0 + lado * 1.2 + Vector((0, 0, 1.6))) * T, c, 1.0 * T, 45 * T * T, (.75, .9, 1))
+    bpy.context.scene.render.filepath = a[2]; bpy.ops.render.render(write_still=True); print("RENDER", a[2])
+
+
+main()

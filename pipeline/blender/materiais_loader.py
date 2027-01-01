@@ -1,0 +1,70 @@
+"""Ponte entre o ATLAS-MATERIAL-CIRURGICO e o open-ortho-atlas (Blender 4.2 LTS).
+
+Não altera o atlas. Uso dentro do Blender:
+    import atlas_loader as atlas, materiais_loader as mat
+    atlas.load_region("01_membro_superior", layers=["L1"])
+    mat.montar("osteossintese_umero_proximal")            # placa + parafusos já posicionados
+    mat.carregar("afastador_hohmann_18", location=(0, -.1, 0))
+"""
+import json, os, sys
+import bpy
+from mathutils import Matrix, Vector
+_AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, _AQUI)
+from materiais_pbr import aplicar_microdetalhe
+RAIZ = os.path.abspath(os.path.join(_AQUI, "..", ".."))
+LATERALIZADAS = {"placa_umero_proximal_3f"}   # têm desenho direito/esquerdo: a malha é espelhada
+COLECAO = "Implants_Instruments"          # a mesma coleção usada por atlas.import_implant
+
+
+def listar():
+    return sorted(f[:-4] for f in os.listdir(f"{RAIZ}/modelos/hi") if f.endswith(".glb"))
+
+
+def _encaixes():
+    return json.load(open(f"{RAIZ}/catalogo/encaixes.json", encoding="utf-8"))
+
+
+def _matriz(mm):
+    M = Matrix(mm); M.translation = M.translation * 0.001
+    return M
+
+
+def carregar(pid, matriz=None, location=(0, 0, 0), rotation_deg=(0, 0, 0), side="R", parent_to=None, lod="hi", nome=None):
+    """Carrega uma peça em metros, preservando partes, materiais e `atlas_id`. Devolve a lista de objetos."""
+    from math import radians
+    from mathutils import Euler
+    glb = f"{RAIZ}/modelos/{lod}/{pid}.glb"
+    if not os.path.exists(glb):
+        raise FileNotFoundError(f"Peça desconhecida: {pid}. Disponíveis: {listar()}")
+    col = bpy.data.collections.get(COLECAO)
+    if col is None:
+        col = bpy.data.collections.new(COLECAO); bpy.context.scene.collection.children.link(col)
+    antes = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=glb)
+    novos = [o for o in bpy.data.objects if o not in antes]
+    M = matriz or (Matrix.Translation(Vector(location)) @ Euler([radians(a) for a in rotation_deg]).to_matrix().to_4x4())
+    if side.upper() == "L":               # espelha a posição; parafusos mantêm a rosca à direita
+        Sy = Matrix.Scale(-1, 4, (0, 1, 0)); M = Matrix.Scale(-1, 4, (1, 0, 0)) @ M @ Sy
+        if pid in LATERALIZADAS:
+            for o in novos:
+                o.data.transform(Sy); o.data.flip_normals()
+    pai = bpy.data.objects.get(parent_to) if parent_to else None
+    for o in novos:
+        for c in list(o.users_collection): c.objects.unlink(o)
+        col.objects.link(o); o.matrix_world = M @ o.matrix_world
+        if nome: o.name = nome; o["atlas_id"] = f"implant.{nome}"
+        if pai: w = o.matrix_world.copy(); o.parent = pai; o.matrix_world = w
+        for m in (o.data.materials if o.type == "MESH" else []): aplicar_microdetalhe(m)
+    bpy.context.view_layer.update()
+    return novos
+
+
+def encaixar(pid, side="R", **k):
+    """Carrega a peça já na posição anatômica medida no atlas."""
+    return carregar(pid, matriz=_matriz(_encaixes()[pid][0]["matriz_mm"]), side=side, **k)
+
+
+def montar(montagem, side="R", **k):
+    return [o for n, i in enumerate(_encaixes()["_montagens"][montagem])
+            for o in carregar(i["peca"], matriz=_matriz(i["matriz_mm"]), side=side, nome=i["peca"] if n == 0 else f"{i['peca']}.{n:02d}", **k)]

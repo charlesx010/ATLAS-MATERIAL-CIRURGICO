@@ -1,0 +1,46 @@
+{
+ "id": "parafuso_bloqueado_3p5x32",
+ "nome_pt": "Parafuso bloqueado 3,5 x 32 mm",
+ "familia_catalogo": "parafuso_bloqueado_3p5_mm",
+ "status": "piloto_em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "medidas": [
+  {
+   "medida": "rosca da cabeça",
+   "valor": "dupla entrada, avanço 0,8 mm",
+   "status": "confirmada",
+   "fonte": "https://core.ac.uk/download/161954838.pdf",
+   "leitura": "trecho de busca; documento original não aberto"
+  },
+  {
+   "medida": "núcleo",
+   "valor": "2,9 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "diâmetro da cabeça",
+   "valor": "5,0 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "passo da haste",
+   "valor": "0,8 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "encaixe",
+   "valor": "estrela T15",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "conicidade da cabeça",
+   "valor": "10 graus por lado",
+   "status": "a_confirmar"
+  }
+ ],
+ "caixa_mm": [
+  4.9,
+  4.9,
+  32
+ ]
+}

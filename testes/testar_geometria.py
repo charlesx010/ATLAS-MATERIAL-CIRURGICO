@@ -1,0 +1,52 @@
+"""Malha, medidas, orçamento web e encaixes. Uso: python testes/testar_geometria.py"""
+import csv, glob, json, os, sys
+import numpy as np, trimesh
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+falhas, n = [], 0
+def ok(c, msg):
+    global n; n += 1
+    if not c: falhas.append(msg)
+fichas = {f["id"]: f for f in (json.load(open(p, encoding="utf-8")) for p in glob.glob(R + "/catalogo/fichas/*.json"))}
+ids = {q: {os.path.basename(p)[:-4] for p in glob.glob(f"{R}/modelos/{q}/*.glb")} for q in ("hi", "web")}
+ok(ids["hi"] == ids["web"], f"hi e web diferentes: {ids['hi'] ^ ids['web']}")
+for q in ids:
+    for pid in ids[q]:
+        sc = trimesh.load(f"{R}/modelos/{q}/{pid}.glb"); tri = 0; B = []
+        for g in sc.geometry.values():
+            m = trimesh.Trimesh(g.vertices * 1000, g.faces, process=False)
+            m.merge_vertices(merge_tex=True, merge_norm=True, digits_vertex=4); tri += len(m.faces)
+            ok(len(m.faces) > 0 and m.is_winding_consistent, f"{q}/{pid}: orientação das faces")
+            ok(m.volume > 0, f"{q}/{pid}: volume não positivo (normais invertidas)")
+            B.append(m.bounds)
+        if q == "web": ok(tri < 30000, f"{pid}: {tri} triângulos no web (limite 30 mil)")
+        t = np.sort(np.max([b[1] for b in B], 0) - np.min([b[0] for b in B], 0))[::-1]
+        f = fichas.get(pid)
+        if f and "caixa_mm" in f:
+            ok(np.allclose(t, np.sort(f["caixa_mm"])[::-1], atol=.6), f"{q}/{pid}: caixa {t.round(1)} difere da ficha {f['caixa_mm']}")
+# malhas-fonte (antes do GLB dividir vértices) precisam ser estanques
+for p in glob.glob(R + "/build/*/*/*.npz"):
+    d = np.load(p); e = np.sort(np.vstack([d["t"][:, [0, 1]], d["t"][:, [1, 2]], d["t"][:, [2, 0]]]), 1)
+    ok((np.unique(e, axis=0, return_counts=True)[1] == 2).all(), f"{p}: malha aberta")
+enc = json.load(open(R + "/catalogo/encaixes.json", encoding="utf-8"))
+pl = enc["placa_umero_proximal_3f"][0]
+ok(pl["folga_min_mm"] >= 0, "placa penetra no osso"); ok(pl["folga_media_mm"] <= 1.5, "placa longe do osso")
+ok(enc["haste_cefalomedular_curta_240"][0]["distancia_lamina_alvo_mm"] < 1, "lâmina fora do centro da cabeça")
+for i in enc["_montagens"]["osteossintese_umero_proximal"][1:]:
+    ok(i["peca"] in ids["hi"], f"montagem usa peça inexistente {i['peca']}")
+    ok(i["folga_ponta_mm"] >= 4 if i["local"] == "cabeca" else -3 <= i["folga_ponta_mm"] <= 0, f"ponta fora do alvo: {i['peca']} {i['folga_ponta_mm']}")
+ok(5 <= pl["distancia_tuberculo_maior_mm"] <= 8, f"placa a {pl['distancia_tuberculo_maior_mm']} mm do tubérculo maior (alvo 5-8)")
+eixos = []
+for i in enc["_montagens"]["osteossintese_umero_proximal"][1:]:
+    M = np.array(i["matriz_mm"]); eixos.append(M[:3, 3] - np.linspace(0, int(i["peca"].split("x")[-1]), 300)[:, None] * M[:3, 2])
+for a in range(len(eixos)):
+    for b in range(a):
+        d = np.linalg.norm(eixos[a][:, None] - eixos[b][None], axis=2).min()
+        ok(d >= 3.6, f"parafusos {b} e {a} da montagem colidem ({d:.1f} mm entre eixos)")
+cat = list(csv.DictReader(open(R + "/catalogo/catalogo_mestre.csv", encoding="utf-8"), delimiter=";"))
+ok(len({c["id"] for c in cat}) == len(cat), "ids repetidos no catálogo")
+ok(all(None not in c and None not in c.values() for c in cat), "linha malformada no catálogo")
+for f in fichas.values():
+    ok(all(m["status"] in ("confirmada", "a_confirmar", "decisao_de_desenho") for m in f["medidas"]), f"{f['id']}: status de medida")
+    ok(all(m.get("fonte") for m in f["medidas"] if m["status"] == "confirmada"), f"{f['id']}: medida confirmada sem fonte")
+    ok(f["familia_catalogo"] in {c["id"] for c in cat}, f"{f['id']}: família fora do catálogo")
+print(f"{n - len(falhas)}/{n} verificações passaram"); [print("FALHA", x) for x in falhas]; sys.exit(bool(falhas))

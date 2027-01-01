@@ -1,0 +1,323 @@
+id;nome_pt;nome_en;area;familia;regiao;variantes;materiais;complexidade;fase;status
+parafuso_cortical_1p5_mm;Parafuso cortical 1,5 mm;1.5 mm cortical screw;trauma;parafusos;mão e pé;6-24 mm;aço, titânio;A;2;planejado
+parafuso_cortical_2p0_mm;Parafuso cortical 2,0 mm;2.0 mm cortical screw;trauma;parafusos;mão e pé;6-38 mm;aço, titânio;A;2;planejado
+parafuso_cortical_2p4_mm;Parafuso cortical 2,4 mm;2.4 mm cortical screw;trauma;parafusos;punho, mão;6-40 mm;aço, titânio;A;2;planejado
+parafuso_cortical_2p7_mm;Parafuso cortical 2,7 mm;2.7 mm cortical screw;trauma;parafusos;punho, pé, tornozelo;10-60 mm;aço, titânio;A;2;planejado
+parafuso_cortical_3p5_mm;Parafuso cortical 3,5 mm;3.5 mm cortical screw;trauma;parafusos;geral;10-110 mm;aço, titânio;A;2;piloto_em_aprovacao
+parafuso_cortical_4p5_mm;Parafuso cortical 4,5 mm;4.5 mm cortical screw;trauma;parafusos;fêmur, tíbia, úmero;14-140 mm;aço, titânio;A;2;planejado
+parafuso_esponjoso_4p0_mm;Parafuso esponjoso 4,0 mm;4.0 mm cancellous screw;trauma;parafusos;metáfises pequenas;10-60 mm, rosca parcial e total;aço, titânio;A;2;planejado
+parafuso_esponjoso_6p5_mm;Parafuso esponjoso 6,5 mm;6.5 mm cancellous screw;trauma;parafusos;metáfises grandes, pelve;30-120 mm, rosca 16, 32 e total;aço, titânio;A;2;planejado
+parafuso_maleolar_4p5_mm;Parafuso maleolar 4,5 mm;4.5 mm malleolar screw;trauma;parafusos;tornozelo;25-70 mm;aço;A;2;planejado
+parafuso_bloqueado_2p4_2p7_mm;Parafuso bloqueado 2,4/2,7 mm;2.4/2.7 mm locking screw;trauma;parafusos;punho, pé;8-60 mm;aço, titânio;A;2;planejado
+parafuso_bloqueado_3p5_mm;Parafuso bloqueado 3,5 mm;3.5 mm locking screw;trauma;parafusos;geral;10-95 mm;aço, titânio;A;2;piloto_em_aprovacao
+parafuso_bloqueado_5p0_mm;Parafuso bloqueado 5,0 mm;5.0 mm locking screw;trauma;parafusos;fêmur, tíbia;14-120 mm;aço, titânio;A;2;planejado
+parafuso_bloqueado_de_angulo_variavel;Parafuso bloqueado de ângulo variável;variable-angle locking screw;trauma;parafusos;periarticular;2,4 / 2,7 / 3,5 / 5,0 mm;aço, titânio;B;2;planejado
+parafuso_bloqueado_periprotetico;Parafuso bloqueado periprotético;periprosthetic locking screw;trauma;parafusos;fêmur;8-18 mm, ponta romba;aço, titânio;A;2;planejado
+parafuso_canulado_3p0_3p5_4p0_mm;Parafuso canulado 3,0/3,5/4,0 mm;small cannulated screw;trauma;parafusos;escafoide, maléolo, pé;10-70 mm;aço, titânio;A;2;planejado
+parafuso_canulado_4p5_mm;Parafuso canulado 4,5 mm;4.5 mm cannulated screw;trauma;parafusos;tornozelo, tálus;20-80 mm;aço, titânio;A;2;planejado
+parafuso_canulado_6p5_7p0_7p3_mm;Parafuso canulado 6,5/7,0/7,3 mm;large cannulated screw;trauma;parafusos;colo do fêmur, sacroilíaca;40-150 mm, rosca 16, 32 e total;aço, titânio;A;2;planejado
+parafuso_de_compressao_sem_cabeca;Parafuso de compressão sem cabeça;headless compression screw;trauma;parafusos;escafoide, falanges, cabeça do rádio;2,0-7,5 mm;titânio;B;2;planejado
+parafuso_de_bloqueio_para_haste;Parafuso de bloqueio para haste;interlocking bolt;trauma;parafusos;fêmur, tíbia, úmero;4,0 / 5,0 / 6,0 mm;titânio;A;2;planejado
+arruela_lisa_e_espiculada;Arruela lisa e espiculada;plain and spiked washer;trauma;parafusos;geral;7 / 13 / 16 mm;aço, titânio;A;2;planejado
+parafuso_pino_pediatrico_de_epifisiolise;Parafuso-pino pediátrico de epifisiólise;SCFE screw;trauma;parafusos;quadril pediátrico;rosca 16 e 32 mm;aço, titânio;A;2;planejado
+fio_de_kirschner;Fio de Kirschner;Kirschner wire;trauma;fios_e_cerclagem;geral;"0,8-3,0 mm; 150 e 310 mm; liso e rosqueado";aço;A;2;planejado
+fio_guia_rosqueado;Fio guia rosqueado;threaded guide wire;trauma;fios_e_cerclagem;geral;1,1-3,2 mm;aço;A;2;planejado
+fio_com_oliva;Fio com oliva;olive wire;trauma;fios_e_cerclagem;fixador circular;1,5 e 1,8 mm;aço;A;2;planejado
+pino_de_steinmann;Pino de Steinmann;Steinmann pin;trauma;fios_e_cerclagem;tração, fêmur;3,0-5,0 mm;aço;A;2;planejado
+fio_de_cerclagem;Fio de cerclagem;cerclage wire;trauma;fios_e_cerclagem;patela, olécrano, fêmur;0,8-1,5 mm;aço;B;2;planejado
+cabo_de_cerclagem_com_trava;Cabo de cerclagem com trava;cerclage cable with crimp;trauma;fios_e_cerclagem;fêmur periprotético;1,0 e 1,7 mm;cromo-cobalto, aço;B;2;planejado
+banda_de_tensao_montada;Banda de tensão montada;tension band construct;trauma;fios_e_cerclagem;patela, olécrano;K + cerclagem em oito;aço;B;2;planejado
+botao_de_sindesmose_com_fio;Botão de sindesmose com fio;suture button for syndesmosis;trauma;fios_e_cerclagem;tornozelo;1 e 2 botões;titânio, polietileno;B;2;planejado
+haste_elastica_ten;Haste elástica (TEN);elastic stable intramedullary nail;trauma;fios_e_cerclagem;pediatria;1,5-4,0 mm;titânio;A;2;planejado
+grampo_de_osteossintese;Grampo de osteossíntese;bone staple;trauma;fios_e_cerclagem;pé, joelho pediátrico;8-25 mm, inclui nitinol;aço, nitinol;A;2;planejado
+placa_de_minifragmentos_1p5_2p0_mm;Placa de minifragmentos 1,5/2,0 mm;mini-fragment plate;trauma;placas_retas;mão, pé;reta, T, L, Y, condilar;aço, titânio;B;3;planejado
+placa_um_terco_de_tubo;Placa um terço de tubo;one-third tubular plate;trauma;placas_retas;fíbula, ulna;3-12 furos, convencional e bloqueada;aço, titânio;A;3;planejado
+placa_dcp_3p5_mm;Placa DCP 3,5 mm;3.5 mm dynamic compression plate;trauma;placas_retas;antebraço;4-12 furos;aço;A;3;planejado
+placa_de_baixo_contato_3p5_mm;Placa de baixo contato 3,5 mm;3.5 mm limited-contact plate;trauma;placas_retas;antebraço, clavícula;4-14 furos;aço, titânio;B;3;planejado
+placa_reta_bloqueada_3p5_mm;Placa reta bloqueada 3,5 mm;3.5 mm locking compression plate;trauma;placas_retas;antebraço, úmero;4-16 furos;aço, titânio;B;3;piloto_em_aprovacao
+placa_reta_bloqueada_4p5_mm_estreita;Placa reta bloqueada 4,5 mm estreita;narrow 4.5 mm locking plate;trauma;placas_retas;tíbia, úmero;4-16 furos;aço, titânio;B;3;planejado
+placa_reta_bloqueada_4p5_mm_larga;Placa reta bloqueada 4,5 mm larga;broad 4.5 mm locking plate;trauma;placas_retas;fêmur;6-18 furos;aço, titânio;B;3;planejado
+placa_de_reconstrucao_3p5_mm;Placa de reconstrução 3,5 mm;3.5 mm reconstruction plate;trauma;placas_retas;pelve, clavícula;4-20 furos, reta e curva;aço, titânio;B;3;planejado
+placa_onda_e_placa_ponte;Placa-onda e placa-ponte;wave and bridge plate;trauma;placas_retas;fêmur;configurações de montagem;aço;B;3;planejado
+placa_superior_de_clavicula;Placa superior de clavícula;superior clavicle plate;trauma;placas_membro_superior;clavícula;6-8 furos, D/E;aço, titânio;B;3;planejado
+placa_anterossuperior_de_clavicula_com_extensao_lateral;Placa anterossuperior de clavícula com extensão lateral;lateral clavicle plate;trauma;placas_membro_superior;clavícula;3-8 furos, D/E;aço, titânio;B;3;planejado
+placa_gancho_de_clavicula;Placa gancho de clavícula;clavicle hook plate;trauma;placas_membro_superior;acromioclavicular;ganchos 12-18 mm, D/E;aço, titânio;B;3;planejado
+placa_de_escapula_e_glenoide;Placa de escápula e glenoide;scapula plate;trauma;placas_membro_superior;escápula;borda lateral, espinha;aço, titânio;B;3;planejado
+placa_bloqueada_de_umero_proximal;Placa bloqueada de úmero proximal;proximal humerus locking plate;trauma;placas_membro_superior;úmero proximal;3 e 5 furos, longa;aço, titânio;C;3;piloto_em_aprovacao
+placa_de_tuberculo_maior;Placa de tubérculo maior;greater tuberosity plate;trauma;placas_membro_superior;úmero proximal;curta;titânio;B;3;planejado
+placa_extra_articular_de_umero_distal;Placa extra-articular de úmero distal;extra-articular distal humerus plate;trauma;placas_membro_superior;úmero distal;4-10 furos, D/E;aço, titânio;B;3;planejado
+placa_medial_de_umero_distal;Placa medial de úmero distal;medial distal humerus plate;trauma;placas_membro_superior;úmero distal;3-9 furos;aço, titânio;B;3;planejado
+placa_posterolateral_de_umero_distal;Placa posterolateral de úmero distal;posterolateral distal humerus plate;trauma;placas_membro_superior;úmero distal;3-9 furos, com apoio lateral;aço, titânio;B;3;planejado
+placa_de_olecrano;Placa de olécrano;olecranon plate;trauma;placas_membro_superior;ulna proximal;2-12 furos, D/E;aço, titânio;B;3;planejado
+placa_de_coronoide;Placa de coronoide;coronoid plate;trauma;placas_membro_superior;ulna proximal;D/E;titânio;B;3;planejado
+placa_de_cabeca_e_colo_do_radio;Placa de cabeça e colo do rádio;radial head and neck plate;trauma;placas_membro_superior;rádio proximal;T, L, borda;aço, titânio;B;3;planejado
+placa_volar_de_radio_distal;Placa volar de rádio distal;volar distal radius plate;trauma;placas_membro_superior;rádio distal;estreita, larga, longa, D/E;titânio, aço;C;3;planejado
+placa_dorsal_de_radio_distal;Placa dorsal de rádio distal;dorsal distal radius plate;trauma;placas_membro_superior;rádio distal;L, T, coluna radial;titânio, aço;B;3;planejado
+placa_ponte_de_punho;Placa ponte de punho;wrist spanning plate;trauma;placas_membro_superior;punho;180 mm;aço, titânio;B;3;planejado
+placa_de_ulna_distal;Placa de ulna distal;distal ulna hook plate;trauma;placas_membro_superior;ulna distal;gancho;titânio, aço;B;3;planejado
+placa_de_encurtamento_da_ulna;Placa de encurtamento da ulna;ulnar shortening plate;trauma;placas_membro_superior;ulna;com guia de corte;aço, titânio;B;3;planejado
+placa_de_artrodese_de_punho;Placa de artrodese de punho;wrist fusion plate;trauma;placas_membro_superior;punho;curva curta, padrão, reta;aço, titânio;B;3;planejado
+placas_de_metacarpo_e_falange;Placas de metacarpo e falange;metacarpal and phalangeal plates;trauma;placas_membro_superior;mão;reta, T, Y, lateral;titânio, aço;B;3;planejado
+placa_de_sinfise_pubica;Placa de sínfise púbica;symphyseal plate;trauma;placas_pelve_membro_inferior;pelve;4-6 furos;aço;B;4;planejado
+placa_pre_curvada_de_pelve_e_acetabulo;Placa pré-curvada de pelve e acetábulo;pelvic brim plate;trauma;placas_pelve_membro_inferior;acetábulo;infrapectínea, suprapectínea;aço;C;4;planejado
+placa_mola_de_parede_posterior;Placa mola de parede posterior;spring plate;trauma;placas_pelve_membro_inferior;acetábulo;2-3 furos;aço;A;4;planejado
+parafuso_deslizante_do_quadril_dhs;Parafuso deslizante do quadril (DHS);sliding hip screw;trauma;placas_pelve_membro_inferior;fêmur proximal;130-150 graus, 2-12 furos;aço;B;4;planejado
+placa_estabilizadora_trocanterica;Placa estabilizadora trocantérica;trochanter stabilising plate;trauma;placas_pelve_membro_inferior;fêmur proximal;acoplável ao DHS;aço;B;4;planejado
+parafuso_condilar_dinamico_dcs;Parafuso condilar dinâmico (DCS);dynamic condylar screw;trauma;placas_pelve_membro_inferior;fêmur proximal e distal;95 graus, 5-22 furos;aço;B;4;planejado
+placa_lamina_angulada;Placa-lâmina angulada;angled blade plate;trauma;placas_pelve_membro_inferior;fêmur;95, 110, 130 graus;aço;B;4;planejado
+sistema_de_colo_femoral_com_placa_curta;Sistema de colo femoral com placa curta;femoral neck system;trauma;placas_pelve_membro_inferior;colo do fêmur;1 e 2 furos;titânio;B;4;planejado
+placa_bloqueada_de_femur_proximal;Placa bloqueada de fêmur proximal;proximal femur locking plate;trauma;placas_pelve_membro_inferior;fêmur proximal;4-16 furos, com gancho;aço, titânio;B;4;planejado
+placa_bloqueada_lateral_de_femur_distal;Placa bloqueada lateral de fêmur distal;lateral distal femur locking plate;trauma;placas_pelve_membro_inferior;fêmur distal;5-15 furos, D/E;aço, titânio;C;4;planejado
+placa_medial_de_femur_distal;Placa medial de fêmur distal;medial distal femur plate;trauma;placas_pelve_membro_inferior;fêmur distal;D/E;aço, titânio;B;4;planejado
+placa_de_osteotomia_femoral_distal;Placa de osteotomia femoral distal;distal femoral osteotomy plate;trauma;placas_pelve_membro_inferior;fêmur distal;medial e lateral;aço, titânio;B;4;planejado
+placa_de_patela;Placa de patela;patella plate;trauma;placas_pelve_membro_inferior;patela;estrela, periférica;titânio;B;4;planejado
+placa_lateral_de_plato_tibial_3p5_mm;Placa lateral de platô tibial 3,5 mm;3.5 mm lateral proximal tibia plate;trauma;placas_pelve_membro_inferior;tíbia proximal;4-16 furos, D/E;aço, titânio;C;4;planejado
+placa_lateral_de_tibia_proximal_4p5_5p0_mm;Placa lateral de tíbia proximal 4,5/5,0 mm;large fragment proximal tibia plate;trauma;placas_pelve_membro_inferior;tíbia proximal;5-13 furos, D/E;aço, titânio;C;4;planejado
+placa_posteromedial_e_medial_de_plato;Placa posteromedial e medial de platô;medial and posteromedial tibia plate;trauma;placas_pelve_membro_inferior;tíbia proximal;T, L;aço, titânio;B;4;planejado
+placa_posterior_de_plato;Placa posterior de platô;posterior tibial plateau plate;trauma;placas_pelve_membro_inferior;tíbia proximal;T, L invertido;aço, titânio;B;4;planejado
+placa_de_osteotomia_tibial_de_abertura;Placa de osteotomia tibial de abertura;opening wedge HTO plate;trauma;placas_pelve_membro_inferior;tíbia proximal;padrão e pequena;titânio;B;4;planejado
+placa_anterolateral_de_tibia_distal;Placa anterolateral de tíbia distal;anterolateral distal tibia plate;trauma;placas_pelve_membro_inferior;tíbia distal;5-21 furos, D/E;aço, titânio;B;4;planejado
+placa_medial_de_tibia_distal;Placa medial de tíbia distal;medial distal tibia plate;trauma;placas_pelve_membro_inferior;tíbia distal;4-14 furos, D/E;aço, titânio;B;4;planejado
+placa_posterior_de_tibia_distal;Placa posterior de tíbia distal;posterior distal tibia plate;trauma;placas_pelve_membro_inferior;maléolo posterior;T, L;aço, titânio;B;4;planejado
+placa_anatomica_de_fibula_distal;Placa anatômica de fíbula distal;distal fibula locking plate;trauma;placas_pelve_membro_inferior;maléolo lateral;3-15 furos, D/E;aço, titânio;B;4;planejado
+placa_gancho_de_maleolo;Placa gancho de maléolo;malleolar hook plate;trauma;placas_pelve_membro_inferior;tornozelo;medial, lateral;aço, titânio;B;4;planejado
+placa_de_calcaneo;Placa de calcâneo;calcaneal plate;trauma;placas_pelve_membro_inferior;calcâneo;perimetral, seio do tarso;aço, titânio;B;4;planejado
+placa_de_talus_e_navicular;Placa de tálus e navicular;talar and navicular plate;trauma;placas_pelve_membro_inferior;tarso;mini;titânio, aço;B;4;planejado
+placa_de_lisfranc_e_coluna_medial;Placa de Lisfranc e coluna medial;Lisfranc and medial column plate;trauma;placas_pelve_membro_inferior;médio pé;2-6 furos;titânio, aço;B;4;planejado
+placa_de_halux_valgo_e_artrodese_mtf;Placa de hálux valgo e artrodese MTF;MTP fusion and bunion plate;trauma;placas_pelve_membro_inferior;antepé;0-10 graus, D/E;titânio, aço;B;4;planejado
+placa_de_crescimento_guiado_oito;Placa de crescimento guiado (oito);guided growth plate;trauma;placas_pelve_membro_inferior;joelho pediátrico;12 e 16 mm;titânio;A;4;planejado
+placa_de_osteotomia_pediatrica_de_quadril;Placa de osteotomia pediátrica de quadril;paediatric hip plate;trauma;placas_pelve_membro_inferior;quadril pediátrico;100-150 graus;aço;B;4;planejado
+haste_cefalomedular_curta;Haste cefalomedular curta;short cephalomedullary nail;trauma;hastes;fêmur proximal;"170-240 mm; lâmina, 1 ou 2 parafusos";titânio;C;5;piloto_em_aprovacao
+haste_cefalomedular_longa;Haste cefalomedular longa;long cephalomedullary nail;trauma;hastes;fêmur;300-480 mm, D/E;titânio;C;5;planejado
+haste_femoral_anterograda;Haste femoral anterógrada;antegrade femoral nail;trauma;hastes;fêmur;piriforme e trocantérica, 9-15 mm;titânio, aço;C;5;planejado
+haste_femoral_retrograda;Haste femoral retrógrada;retrograde femoral nail;trauma;hastes;fêmur distal;160-440 mm;titânio;C;5;planejado
+haste_tibial;Haste tibial;tibial nail;trauma;hastes;tíbia;8-13 mm, 240-420 mm, inclui suprapatelar;titânio, aço;C;5;planejado
+haste_umeral;Haste umeral;humeral nail;trauma;hastes;úmero;curta proximal e longa;titânio;C;5;planejado
+haste_de_antebraco;Haste de antebraço;forearm nail;trauma;hastes;rádio, ulna;3-5 mm;titânio, aço;B;5;planejado
+haste_de_fibula;Haste de fíbula;fibular nail;trauma;hastes;fíbula;3,0-3,6 mm;titânio;B;5;planejado
+haste_retrograda_de_tornozelo;Haste retrógrada de tornozelo;hindfoot fusion nail;trauma;hastes;tornozelo e retropé;150-300 mm;titânio;C;5;planejado
+haste_de_artrodese_do_joelho;Haste de artrodese do joelho;knee arthrodesis nail;trauma;hastes;joelho;longa e modular;titânio;B;5;planejado
+haste_telescopica_pediatrica;Haste telescópica pediátrica;telescopic nail;trauma;hastes;osteogênese imperfeita;3,2-6,4 mm;aço;B;5;planejado
+tampao_de_haste;Tampão de haste;nail end cap;trauma;hastes;geral;0-20 mm;titânio;A;5;planejado
+pino_de_schanz;Pino de Schanz;Schanz pin;trauma;fixadores_externos;geral;2,5-6,0 mm, com e sem HA;aço, titânio;A;6;planejado
+barra_de_fixador;Barra de fixador;external fixator rod;trauma;fixadores_externos;geral;"4, 8 e 11 mm; 60-500 mm";fibra de carbono, aço;A;6;planejado
+conector_pino_barra;Conector pino-barra;pin-to-rod clamp;trauma;fixadores_externos;geral;pequeno, médio, grande;aço, alumínio;B;6;planejado
+conector_barra_barra;Conector barra-barra;rod-to-rod clamp;trauma;fixadores_externos;geral;pequeno, médio, grande;aço, alumínio;B;6;planejado
+conector_multipino;Conector multipino;multi-pin clamp;trauma;fixadores_externos;geral;4 e 6 posições;aço, alumínio;B;6;planejado
+montagem_de_joelho_em_ponte;Montagem de joelho em ponte;knee-spanning frame;trauma;fixadores_externos;joelho;anterior;montagem;B;6;planejado
+montagem_de_tornozelo_em_delta;Montagem de tornozelo em delta;ankle delta frame;trauma;fixadores_externos;tornozelo;com pino de calcâneo;montagem;B;6;planejado
+montagem_de_tibia_uniplanar;Montagem de tíbia uniplanar;uniplanar tibia frame;trauma;fixadores_externos;tíbia;4 pinos, 2 barras;montagem;B;6;planejado
+montagem_pelvica_supra_acetabular;Montagem pélvica supra-acetabular;supra-acetabular pelvic frame;trauma;fixadores_externos;pelve;crista e supra-acetabular;montagem;B;6;planejado
+grampo_pelvico_em_c;Grampo pélvico em C;pelvic C-clamp;trauma;fixadores_externos;pelve;urgência;aço;B;6;planejado
+fixador_de_punho;Fixador de punho;wrist external fixator;trauma;fixadores_externos;punho;articulado e em ponte;alumínio, carbono;B;6;planejado
+fixador_articulado_de_cotovelo;Fixador articulado de cotovelo;hinged elbow fixator;trauma;fixadores_externos;cotovelo;D/E;alumínio, carbono;C;6;planejado
+fixador_circular_tipo_ilizarov;Fixador circular tipo Ilizarov;Ilizarov circular fixator;trauma;fixadores_externos;tíbia, fêmur, pé;anéis 80-240 mm;aço, carbono;C;6;planejado
+hexapode;Hexápode;hexapod circular fixator;trauma;fixadores_externos;tíbia, fêmur;6 hastes telescópicas;alumínio, carbono;C;6;planejado
+fixador_monolateral_de_alongamento;Fixador monolateral de alongamento;monolateral lengthening fixator;trauma;fixadores_externos;fêmur, tíbia;trilho;alumínio;C;6;planejado
+minifixador_de_mao;Minifixador de mão;mini external fixator;trauma;fixadores_externos;mão;falange, metacarpo;aço, titânio;B;6;planejado
+cabo_de_bisturi_e_laminas;Cabo de bisturi e lâminas;scalpel handle and blades;instrumental;corte_e_dissecao;geral;"cabos 3, 4, 7; lâminas 10, 11, 15, 20";aço;A;6;planejado
+tesoura_de_mayo;Tesoura de Mayo;Mayo scissors;instrumental;corte_e_dissecao;geral;reta e curva;aço;B;6;planejado
+tesoura_de_metzenbaum;Tesoura de Metzenbaum;Metzenbaum scissors;instrumental;corte_e_dissecao;geral;14-23 cm;aço;B;6;planejado
+tesoura_de_tenotomia;Tesoura de tenotomia;tenotomy scissors;instrumental;corte_e_dissecao;mão;11 cm;aço;B;6;planejado
+pinca_anatomica_e_dente_de_rato;Pinça anatômica e dente de rato;dissecting forceps;instrumental;corte_e_dissecao;geral;12-25 cm;aço;A;6;planejado
+pinca_de_adson;Pinça de Adson;Adson forceps;instrumental;corte_e_dissecao;geral;com e sem dente;aço;A;6;planejado
+pinca_hemostatica_kellyp_crile_e_mosquito;Pinça hemostática Kelly, Crile e mosquito;haemostatic forceps;instrumental;corte_e_dissecao;geral;reta e curva;aço;B;6;planejado
+pinca_de_kocher;Pinça de Kocher;Kocher forceps;instrumental;corte_e_dissecao;geral;reta e curva;aço;B;6;planejado
+porta_agulha;Porta-agulha;needle holder;instrumental;corte_e_dissecao;geral;Mayo-Hegar, Mathieu;aço;B;6;planejado
+fio_de_sutura_com_agulha;Fio de sutura com agulha;suture and needle;instrumental;corte_e_dissecao;geral;agulhas 1/2, 3/8, reta;aço, polímero;B;6;planejado
+pinca_backhaus;Pinça Backhaus;towel clamp;instrumental;corte_e_dissecao;geral;9 e 13 cm;aço;A;6;planejado
+bisturi_eletrico_e_placa;Bisturi elétrico e placa;electrosurgical pencil;instrumental;corte_e_dissecao;geral;caneta, bipolar;polímero, aço;B;6;planejado
+afastador_de_hohmann;Afastador de Hohmann;Hohmann retractor;instrumental;afastadores;geral;"6-70 mm; ponta curta, longa, romba";aço;A;6;piloto_em_aprovacao
+afastador_de_bennett;Afastador de Bennett;Bennett retractor;instrumental;afastadores;fêmur;45-70 mm;aço;A;6;planejado
+afastador_de_farabeuf;Afastador de Farabeuf;Farabeuf retractor;instrumental;afastadores;geral;par 12-18 cm;aço;A;6;planejado
+afastador_de_langenbeck;Afastador de Langenbeck;Langenbeck retractor;instrumental;afastadores;geral;diversas lâminas;aço;A;6;planejado
+afastador_de_volkmann;Afastador de Volkmann;rake retractor;instrumental;afastadores;geral;2-6 garras;aço;A;6;planejado
+afastador_de_senn_miller;Afastador de Senn-Miller;Senn retractor;instrumental;afastadores;mão;16 cm;aço;A;6;planejado
+afastador_de_gelpi;Afastador de Gelpi;Gelpi retractor;instrumental;afastadores;geral;10-20 cm;aço;B;6;planejado
+afastador_de_weitlaner;Afastador de Weitlaner;Weitlaner retractor;instrumental;afastadores;geral;10-24 cm;aço;B;6;planejado
+afastador_de_beckmann;Afastador de Beckmann;Beckmann-Adson retractor;instrumental;afastadores;coluna;articulado;aço;B;6;planejado
+afastador_de_charnley;Afastador de Charnley;Charnley retractor;instrumental;afastadores;quadril;arco e correntes;aço;B;6;planejado
+afastador_de_fukuda;Afastador de Fukuda;Fukuda retractor;instrumental;afastadores;ombro;anel;aço;B;6;planejado
+afastador_deltoide_de_browne;Afastador deltoide de Browne;deltoid retractor;instrumental;afastadores;ombro;curvo;aço;A;6;planejado
+afastadores_acetabulares_kit;Afastadores acetabulares (kit);acetabular retractors;instrumental;afastadores;quadril;cobra, duplo angulado, com fibra óptica;aço;B;6;planejado
+afastador_de_pcl_e_patela;Afastador de PCL e patela;PCL and patellar retractor;instrumental;afastadores;joelho;garfo e curvo;aço;A;6;planejado
+pinca_de_reducao_com_pontas_weber;Pinça de redução com pontas (Weber);pointed reduction forceps;instrumental;osso_e_reducao;geral;13-25 cm;aço;B;6;planejado
+pinca_de_verbrugge;Pinça de Verbrugge;Verbrugge bone-holding forceps;instrumental;osso_e_reducao;diáfises;17-28 cm;aço;B;6;planejado
+pinca_de_lane;Pinça de Lane;Lane bone-holding forceps;instrumental;osso_e_reducao;diáfises;22-45 cm;aço;B;6;planejado
+pinca_de_lowman;Pinça de Lowman;Lowman bone clamp;instrumental;osso_e_reducao;diáfises;12-20 cm;aço;B;6;planejado
+pinca_de_reducao_serrilhada_com_cremalheira;Pinça de redução serrilhada com cremalheira;serrated reduction forceps;instrumental;osso_e_reducao;diáfises pequenas;14-20 cm;aço;B;6;planejado
+pinca_colinear;Pinça colinear;collinear reduction clamp;instrumental;osso_e_reducao;pelve, fêmur;com ponteiras;aço;C;6;planejado
+pinca_de_jungbluth_e_farabeuf_pelvica;Pinça de Jungbluth e Farabeuf pélvica;pelvic reduction clamp;instrumental;osso_e_reducao;pelve;3,5 e 4,5 mm;aço;C;6;planejado
+pinca_periarticular_grande;Pinça periarticular grande;large periarticular clamp;instrumental;osso_e_reducao;platô, fêmur distal;com esferas;aço;B;6;planejado
+gancho_de_osso;Gancho de osso;bone hook;instrumental;osso_e_reducao;geral;pequeno e grande;aço;A;6;planejado
+empurrador_com_esfera;Empurrador com esfera;ball spike pusher;instrumental;osso_e_reducao;pelve, geral;30 cm;aço;A;6;planejado
+joystick_com_cabo_em_t;Joystick com cabo em T;Schanz T-handle;instrumental;osso_e_reducao;geral;4-6 mm;aço;A;6;planejado
+osteotomo_e_formao;Osteótomo e formão;osteotome and chisel;instrumental;osso_e_reducao;geral;4-40 mm, reto e curvo;aço;A;6;planejado
+cureta;Cureta;curette;instrumental;osso_e_reducao;geral;000 a 6;aço;A;6;planejado
+rugina_e_elevador_de_periosteo;Rugina e elevador de periósteo;periosteal elevator;instrumental;osso_e_reducao;geral;Cobb, Key, Langenbeck, Freer;aço;A;6;planejado
+goiva_pinca_saca_bocado;Goiva (pinça saca-bocado);rongeur;instrumental;osso_e_reducao;geral;Luer, Stille, dupla ação;aço;C;6;planejado
+cortador_de_osso_liston;Cortador de osso Liston;bone cutter;instrumental;osso_e_reducao;geral;14-27 cm;aço;B;6;planejado
+martelo_ortopedico;Martelo ortopédico;mallet;instrumental;osso_e_reducao;geral;200-900 g;aço, polímero;A;6;planejado
+raspa_ossea;Raspa óssea;bone rasp;instrumental;osso_e_reducao;geral;plana, Putti;aço;A;6;planejado
+impactor;Impactor;bone tamp;instrumental;osso_e_reducao;geral;reto, curvo;aço;A;6;planejado
+distrator_femoral_grande;Distrator femoral grande;large femoral distractor;instrumental;osso_e_reducao;fêmur, tíbia;com pinos;aço;C;6;planejado
+distrator_laminar;Distrator laminar;lamina spreader;instrumental;osso_e_reducao;geral;com e sem dentes;aço;B;6;planejado
+broca_helicoidal;Broca helicoidal;twist drill bit;instrumental;perfuracao_e_fixacao;geral;"1,1-4,5 mm; calibrada e longa";aço;A;6;planejado
+broca_canulada;Broca canulada;cannulated drill bit;instrumental;perfuracao_e_fixacao;geral;2,7-5,0 mm;aço;A;6;planejado
+guia_duplo_de_broca;Guia duplo de broca;double drill guide;instrumental;perfuracao_e_fixacao;geral;"1,5/2,0; 2,7/3,5; 3,2/4,5";aço;A;6;planejado
+guia_universal_com_mola;Guia universal com mola;universal drill guide;instrumental;perfuracao_e_fixacao;geral;3,5 e 4,5 mm;aço;B;6;planejado
+guia_de_broca_bloqueada;Guia de broca bloqueada;threaded drill guide;instrumental;perfuracao_e_fixacao;geral;"1,8; 2,8; 4,3 mm";aço;A;6;planejado
+medidor_de_profundidade;Medidor de profundidade;depth gauge;instrumental;perfuracao_e_fixacao;geral;pequeno e grande;aço;B;6;planejado
+macho;Macho;tap;instrumental;perfuracao_e_fixacao;geral;1,5-6,5 mm;aço;A;6;planejado
+chave_hexagonal;Chave hexagonal;hexagonal screwdriver;instrumental;perfuracao_e_fixacao;geral;"1,5; 2,5; 3,5 mm";aço, polímero;A;6;planejado
+chave_estrelada;Chave estrelada;star driver;instrumental;perfuracao_e_fixacao;geral;T4-T40;aço, polímero;A;6;planejado
+limitador_de_torque;Limitador de torque;torque limiter;instrumental;perfuracao_e_fixacao;geral;"0,8; 1,5; 4,0 Nm";aço, polímero;B;6;planejado
+escareador;Escareador;countersink;instrumental;perfuracao_e_fixacao;geral;"3,5; 4,5; 6,5 mm";aço;A;6;planejado
+extrator_de_parafuso;Extrator de parafuso;screw removal set;instrumental;perfuracao_e_fixacao;geral;cônico, trefina;aço;B;6;planejado
+entortador_de_placas;Entortador de placas;plate bender;instrumental;perfuracao_e_fixacao;geral;barras, prensa, alicate;aço;B;6;planejado
+alicate_de_cortar_fio;Alicate de cortar fio;wire cutter;instrumental;perfuracao_e_fixacao;geral;pequeno, grande;aço;B;6;planejado
+torcedor_de_fio;Torcedor de fio;wire twister;instrumental;perfuracao_e_fixacao;geral;alicate e manual;aço;B;6;planejado
+tensionador_de_cabo;Tensionador de cabo;cable tensioner;instrumental;perfuracao_e_fixacao;fêmur;com trava;aço;C;6;planejado
+tensionador_articulado_de_placa;Tensionador articulado de placa;articulated tension device;instrumental;perfuracao_e_fixacao;diáfises;4,5 mm;aço;C;6;planejado
+iniciador_curvo;Iniciador curvo;curved awl;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;canulado;aço;A;6;planejado
+fio_guia_com_oliva_para_haste;Fio guia com oliva para haste;ball-tip reaming rod;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;2,5-3,0 mm x 950 mm;aço;A;6;planejado
+fresa_flexivel;Fresa flexível;flexible reamer;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;8-18 mm;aço, nitinol;C;6;planejado
+fresa_proximal_trocanterica;Fresa proximal trocantérica;trochanteric reamer;instrumental;kits_de_haste_e_quadril;fêmur;15-17 mm;aço;B;6;planejado
+guia_de_insercao_cefalomedular;Guia de inserção cefalomedular;cephalomedullary aiming arm;instrumental;kits_de_haste_e_quadril;fêmur proximal;125, 130, 135 graus;alumínio, carbono, peek;C;6;planejado
+guia_de_insercao_tibial_e_femoral;Guia de inserção tibial e femoral;nail insertion handle;instrumental;kits_de_haste_e_quadril;tíbia, fêmur;com braço proximal;alumínio, carbono;C;6;planejado
+camisas_e_trocarte;Camisas e trocarte;protection sleeves and trocar;instrumental;kits_de_haste_e_quadril;geral;conjunto triplo;aço;B;6;planejado
+guia_angulado_de_dhs;Guia angulado de DHS;DHS angle guide;instrumental;kits_de_haste_e_quadril;fêmur proximal;130-150 graus;aço;B;6;planejado
+fresa_tripla_de_dhs;Fresa tripla de DHS;DHS triple reamer;instrumental;kits_de_haste_e_quadril;fêmur proximal;regulável;aço;B;6;planejado
+impactor_de_lamina_helicoidal;Impactor de lâmina helicoidal;helical blade impactor;instrumental;kits_de_haste_e_quadril;fêmur proximal;com trava;aço;B;6;planejado
+martelo_deslizante;Martelo deslizante;slide hammer;instrumental;kits_de_haste_e_quadril;geral;extração de haste;aço;B;6;planejado
+haste_femoral_nao_cimentada;Haste femoral não cimentada;cementless femoral stem;artroplastia;quadril;quadril;cônica, metafisária, colo padrão e lateralizado;titânio poroso;C;7;planejado
+haste_femoral_cimentada;Haste femoral cimentada;cemented femoral stem;artroplastia;quadril;quadril;polida cônica, com colar;aço, cromo-cobalto;B;7;planejado
+haste_femoral_de_revisao;Haste femoral de revisão;revision femoral stem;artroplastia;quadril;quadril;modular estriada, longa;titânio;C;7;planejado
+cabeca_femoral;Cabeça femoral;femoral head;artroplastia;quadril;quadril;"22-40 mm; colo -4 a +12";cromo-cobalto, cerâmica;A;7;planejado
+componente_acetabular_nao_cimentado;Componente acetabular não cimentado;cementless acetabular cup;artroplastia;quadril;quadril;42-70 mm, hemisférico multifuros;titânio poroso;C;7;planejado
+inserto_acetabular;Inserto acetabular;acetabular liner;artroplastia;quadril;quadril;polietileno, cerâmica, com rebordo;polietileno, cerâmica;B;7;planejado
+acetabulo_cimentado;Acetábulo cimentado;cemented cup;artroplastia;quadril;quadril;40-60 mm;polietileno;B;7;planejado
+cabeca_bipolar;Cabeça bipolar;bipolar head;artroplastia;quadril;quadril;38-58 mm;cromo-cobalto, polietileno;B;7;planejado
+protese_unipolar;Prótese unipolar;unipolar hemiarthroplasty;artroplastia;quadril;quadril;Thompson, Moore;aço, cromo-cobalto;B;7;planejado
+dupla_mobilidade;Dupla mobilidade;dual mobility cup;artroplastia;quadril;quadril;44-64 mm;cromo-cobalto, polietileno;B;7;planejado
+anel_de_reforco_e_gaiola;Anel de reforço e gaiola;reinforcement ring and cage;artroplastia;quadril;quadril;Müller, Burch-Schneider;titânio;C;7;planejado
+cunha_acetabular_porosa;Cunha acetabular porosa;porous acetabular augment;artroplastia;quadril;quadril;10-20 mm;titânio poroso;B;7;planejado
+parafuso_acetabular;Parafuso acetabular;acetabular screw;artroplastia;quadril;quadril;6,5 mm, 15-60 mm;titânio;A;7;planejado
+restritor_de_cimento;Restritor de cimento;cement restrictor;artroplastia;quadril;quadril;8-20 mm;polietileno;A;7;planejado
+componente_femoral_de_atj;Componente femoral de ATJ;TKA femoral component;artroplastia;joelho;joelho;"CR, PS; tamanhos 1-10, D/E";cromo-cobalto;C;7;planejado
+bandeja_tibial;Bandeja tibial;tibial baseplate;artroplastia;joelho;joelho;fixa, rotatória;titânio, cromo-cobalto;B;7;planejado
+inserto_tibial;Inserto tibial;tibial insert;artroplastia;joelho;joelho;CR, PS, ultracongruente, 9-20 mm;polietileno;C;7;planejado
+botao_patelar;Botão patelar;patellar button;artroplastia;joelho;joelho;26-41 mm;polietileno;A;7;planejado
+protese_unicompartimental;Prótese unicompartimental;unicompartmental knee;artroplastia;joelho;joelho;medial, lateral;cromo-cobalto, polietileno;C;7;planejado
+protese_patelofemoral;Prótese patelofemoral;patellofemoral arthroplasty;artroplastia;joelho;joelho;D/E;cromo-cobalto, polietileno;C;7;planejado
+joelho_de_revisao_constrito;Joelho de revisão constrito;constrained revision knee;artroplastia;joelho;joelho;CCK, hastes, cunhas;cromo-cobalto, titânio;C;7;planejado
+joelho_em_dobradica;Joelho em dobradiça;hinged knee;artroplastia;joelho;joelho;rotatório;cromo-cobalto;C;7;planejado
+cones_e_mangas_metafisarias;Cones e mangas metafisárias;metaphyseal cones and sleeves;artroplastia;joelho;joelho;femoral, tibial;titânio poroso;B;7;planejado
+guias_de_corte_de_atj_kit;Guias de corte de ATJ (kit);TKA cutting guides;artroplastia;joelho;joelho;femoral 4 em 1, tibial, intramedular;aço;C;7;planejado
+protese_anatomica_de_ombro;Prótese anatômica de ombro;anatomic shoulder arthroplasty;artroplastia;ombro_cotovelo_outros;ombro;haste, cabeça, glenoide;titânio, cromo-cobalto, polietileno;C;7;planejado
+protese_reversa_de_ombro;Prótese reversa de ombro;reverse shoulder arthroplasty;artroplastia;ombro_cotovelo_outros;ombro;glenosfera 36-42, metaglene, bandeja, inserto;titânio, cromo-cobalto, polietileno;C;7;planejado
+hemiartroplastia_de_ombro_para_fratura;Hemiartroplastia de ombro para fratura;fracture shoulder hemiarthroplasty;artroplastia;ombro_cotovelo_outros;ombro;com aletas;titânio, cromo-cobalto;C;7;planejado
+protese_total_de_cotovelo;Prótese total de cotovelo;total elbow arthroplasty;artroplastia;ombro_cotovelo_outros;cotovelo;articulada;titânio, cromo-cobalto, polietileno;C;7;planejado
+protese_de_cabeca_do_radio;Prótese de cabeça do rádio;radial head prosthesis;artroplastia;ombro_cotovelo_outros;cotovelo;monopolar, bipolar;cromo-cobalto, titânio;B;7;planejado
+protese_de_tornozelo;Prótese de tornozelo;total ankle arthroplasty;artroplastia;ombro_cotovelo_outros;tornozelo;3 componentes;cromo-cobalto, polietileno;C;7;planejado
+protese_de_silicone_mcf;Prótese de silicone MCF;silicone MCP implant;artroplastia;ombro_cotovelo_outros;mão;00-9;silicone;B;7;planejado
+endoprotese_tumoral_modular;Endoprótese tumoral modular;modular tumour endoprosthesis;artroplastia;ombro_cotovelo_outros;fêmur, tíbia, úmero;segmentos;titânio, cromo-cobalto;C;7;planejado
+espacador_de_cimento_com_antibiotico;Espaçador de cimento com antibiótico;antibiotic cement spacer;artroplastia;ombro_cotovelo_outros;quadril, joelho, ombro;estático, articulado;cimento;B;7;planejado
+esferas_de_cimento;Esferas de cimento;cement beads;artroplastia;ombro_cotovelo_outros;geral;7 mm em fio;cimento, aço;A;7;planejado
+fresa_acetabular;Fresa acetabular;acetabular reamer;artroplastia;instrumental_de_artroplastia;quadril;36-70 mm;aço;C;7;planejado
+raspa_femoral;Raspa femoral;femoral broach;artroplastia;instrumental_de_artroplastia;quadril;tamanhos 0-12;aço;C;7;planejado
+impactor_de_acetabulo;Impactor de acetábulo;cup impactor;artroplastia;instrumental_de_artroplastia;quadril;reto, curvo;aço, polímero;B;7;planejado
+extrator_de_cabeca_femoral;Extrator de cabeça femoral;corkscrew head extractor;artroplastia;instrumental_de_artroplastia;quadril;com cabo em T;aço;B;7;planejado
+misturador_e_pistola_de_cimento;Misturador e pistola de cimento;cement mixer and gun;artroplastia;instrumental_de_artroplastia;geral;a vácuo;polímero, aço;C;7;planejado
+provas_de_componentes;Provas de componentes;trial components;artroplastia;instrumental_de_artroplastia;geral;coloridas por tamanho;polímero;B;7;planejado
+parafuso_pedicular_poliaxial;Parafuso pedicular poliaxial;polyaxial pedicle screw;coluna;implantes_de_coluna;toracolombar;4,5-8,5 mm x 25-60 mm;titânio;C;8;planejado
+parafuso_pedicular_monoaxial;Parafuso pedicular monoaxial;monoaxial pedicle screw;coluna;implantes_de_coluna;toracolombar;4,5-7,5 mm;titânio;B;8;planejado
+parafuso_de_reducao_abas_longas;Parafuso de redução (abas longas);reduction screw;coluna;implantes_de_coluna;lombar;5,5-7,5 mm;titânio;C;8;planejado
+parafuso_pedicular_fenestrado;Parafuso pedicular fenestrado;fenestrated screw;coluna;implantes_de_coluna;osteoporose;com cimento;titânio;C;8;planejado
+tampa_de_bloqueio;Tampa de bloqueio;set screw;coluna;implantes_de_coluna;toracolombar;T25-T27;titânio;A;8;planejado
+barra_longitudinal;Barra longitudinal;spinal rod;coluna;implantes_de_coluna;toracolombar;"5,5 e 6,0 mm; reta, curva";titânio, cromo-cobalto;A;8;planejado
+conector_transversal;Conector transversal;cross-link;coluna;implantes_de_coluna;toracolombar;28-80 mm;titânio;B;8;planejado
+gancho_laminar_e_pedicular;Gancho laminar e pedicular;laminar and pedicle hook;coluna;implantes_de_coluna;torácica;diversos;titânio;B;8;planejado
+gaiola_plif_e_tlif;Gaiola PLIF e TLIF;PLIF and TLIF cage;coluna;implantes_de_coluna;lombar;8-14 mm, reta e banana;peek, titânio poroso;B;8;planejado
+gaiola_alif;Gaiola ALIF;ALIF cage;coluna;implantes_de_coluna;L5-S1;com parafusos integrados;peek, titânio;B;8;planejado
+gaiola_lateral_llif;Gaiola lateral LLIF;lateral cage;coluna;implantes_de_coluna;lombar;18-26 mm;peek, titânio poroso;B;8;planejado
+gaiola_cervical;Gaiola cervical;cervical cage;coluna;implantes_de_coluna;cervical;5-9 mm, com e sem placa;peek, titânio;B;8;planejado
+placa_cervical_anterior;Placa cervical anterior;anterior cervical plate;coluna;implantes_de_coluna;cervical;1-4 níveis;titânio;B;8;planejado
+parafuso_de_massa_lateral;Parafuso de massa lateral;lateral mass screw;coluna;implantes_de_coluna;cervical;3,5-4,0 mm;titânio;B;8;planejado
+parafuso_de_odontoide;Parafuso de odontoide;odontoid screw;coluna;implantes_de_coluna;C2;3,5-4,5 mm;titânio;A;8;planejado
+placa_e_parafuso_occipital;Placa e parafuso occipital;occipital plate;coluna;implantes_de_coluna;occipitocervical;T e Y;titânio;B;8;planejado
+protese_de_disco_cervical;Prótese de disco cervical;cervical disc arthroplasty;coluna;implantes_de_coluna;cervical;5-7 mm;cromo-cobalto, polietileno;C;8;planejado
+cesta_de_corpectomia_mesh_e_expansivel;Cesta de corpectomia (mesh e expansível);corpectomy cage;coluna;implantes_de_coluna;toracolombar, cervical;12-26 mm;titânio;C;8;planejado
+espacador_interespinhoso;Espaçador interespinhoso;interspinous device;coluna;implantes_de_coluna;lombar;8-16 mm;titânio, peek;B;8;planejado
+balao_de_cifoplastia_e_canula;Balão de cifoplastia e cânula;kyphoplasty balloon and cannula;coluna;implantes_de_coluna;toracolombar;10-20 mm;aço, polímero;B;8;planejado
+pinca_de_kerrison;Pinça de Kerrison;Kerrison rongeur;coluna;instrumental_de_coluna;coluna;1-5 mm, 40 e 90 graus;aço;C;8;planejado
+pinca_de_disco_pituitaria;Pinça de disco (pituitária);pituitary rongeur;coluna;instrumental_de_coluna;disco;2-6 mm, reta e angulada;aço;C;8;planejado
+sonda_de_pediculo;Sonda de pedículo;pedicle probe;coluna;instrumental_de_coluna;toracolombar;reta e curva;aço;A;8;planejado
+palpador_de_pediculo;Palpador de pedículo;ball-tip feeler;coluna;instrumental_de_coluna;toracolombar;flexível;aço;A;8;planejado
+afastador_de_raiz;Afastador de raiz;nerve root retractor;coluna;instrumental_de_coluna;lombar;6-10 mm;aço;A;8;planejado
+dissector_de_penfield;Dissector de Penfield;Penfield dissector;coluna;instrumental_de_coluna;coluna;1-5;aço;A;8;planejado
+halter_de_mayfield;Halter de Mayfield;Mayfield head clamp;coluna;instrumental_de_coluna;cervical;3 pinos;alumínio, aço;C;8;planejado
+afastador_tubular;Afastador tubular;tubular retractor;coluna;instrumental_de_coluna;lombar;14-26 mm;alumínio;B;8;planejado
+afastador_de_caspar_cervical;Afastador de Caspar cervical;Caspar cervical retractor;coluna;instrumental_de_coluna;cervical;lâminas 35-75 mm;titânio, aço;C;8;planejado
+dobrador_de_barra;Dobrador de barra;rod bender;coluna;instrumental_de_coluna;toracolombar;francês, in situ;aço;C;8;planejado
+chave_de_parafuso_poliaxial_e_contratorque;Chave de parafuso poliaxial e contratorque;polyaxial driver and counter-torque;coluna;instrumental_de_coluna;toracolombar;conjunto;aço, polímero;B;8;planejado
+halo_craniano;Halo craniano;halo ring and vest;coluna;instrumental_de_coluna;cervical;4-8 pinos;carbono, titânio;C;8;planejado
+parafuso_de_interferencia;Parafuso de interferência;interference screw;esporte;implantes_de_esporte;joelho, ombro;6-12 mm x 20-35 mm;titânio, peek, biocompósito;B;9;planejado
+botao_cortical_de_suspensao;Botão cortical de suspensão;cortical suspensory button;esporte;implantes_de_esporte;LCA;alça 15-60 mm, fixa e ajustável;titânio, polímero;B;9;planejado
+parafuso_transverso;Parafuso transverso;cross-pin;esporte;implantes_de_esporte;LCA femoral;4-6 mm;titânio, polímero;A;9;planejado
+poste_e_arruela;Poste e arruela;post and washer;esporte;implantes_de_esporte;tíbia;4,5 e 6,5 mm;titânio, aço;A;9;planejado
+ancora_rosqueada;Âncora rosqueada;threaded suture anchor;esporte;implantes_de_esporte;ombro, tornozelo;2,0-6,5 mm;titânio, peek, biocompósito;B;9;planejado
+ancora_sem_no;Âncora sem nó;knotless anchor;esporte;implantes_de_esporte;manguito rotador;3,5-5,5 mm;peek, biocompósito;B;9;planejado
+ancora_so_de_sutura;Âncora só de sutura;all-suture anchor;esporte;implantes_de_esporte;lábio;1,4-2,9 mm;polímero;B;9;planejado
+dispositivo_de_sutura_meniscal;Dispositivo de sutura meniscal;all-inside meniscal device;esporte;implantes_de_esporte;menisco;reto, curvo;peek, polímero;C;9;planejado
+parafuso_de_latarjet;Parafuso de Latarjet;Latarjet screw;esporte;implantes_de_esporte;ombro;3,5-4,5 mm com arruela;titânio, aço;A;9;planejado
+botao_acromioclavicular;Botão acromioclavicular;AC joint button system;esporte;implantes_de_esporte;ombro;simples, duplo;titânio, polímero;B;9;planejado
+parafuso_de_tenodese;Parafuso de tenodese;tenodesis screw;esporte;implantes_de_esporte;bíceps;5,5-8 mm;peek, biocompósito;B;9;planejado
+enxerto_de_lca_preparado;Enxerto de LCA preparado;prepared ACL graft;esporte;implantes_de_esporte;joelho;flexores, patelar, quadríceps;tecido;B;9;planejado
+optica_de_artroscopia;Óptica de artroscopia;arthroscope;esporte;instrumental_de_artroscopia;geral;"4,0 e 2,7 mm; 30 e 70 graus";aço, vidro;B;9;planejado
+camera_e_cabo_de_luz;Câmera e cabo de luz;camera head and light cable;esporte;instrumental_de_artroscopia;geral;4K;alumínio, polímero;B;9;planejado
+camisa_e_trocarte_rombo;Camisa e trocarte rombo;sheath and obturator;esporte;instrumental_de_artroscopia;geral;4,5-5,8 mm;aço;B;9;planejado
+lamina_de_shaver;Lâmina de shaver;shaver blade;esporte;instrumental_de_artroscopia;geral;3,5-5,5 mm, lâmina e fresa;aço, polímero;B;9;planejado
+peca_de_mao_do_shaver;Peça de mão do shaver;shaver handpiece;esporte;instrumental_de_artroscopia;geral;motorizada;alumínio;B;9;planejado
+ponteira_de_radiofrequencia;Ponteira de radiofrequência;radiofrequency wand;esporte;instrumental_de_artroscopia;geral;30-90 graus;polímero, aço;B;9;planejado
+palpador_probe;Palpador (probe);arthroscopic probe;esporte;instrumental_de_artroscopia;geral;gancho 4 mm;aço;A;9;planejado
+pinca_basket;Pinça basket;basket punch;esporte;instrumental_de_artroscopia;menisco;reta, 15 graus, 90 graus;aço;C;9;planejado
+pinca_de_apreensao;Pinça de apreensão;arthroscopic grasper;esporte;instrumental_de_artroscopia;geral;3,4 mm;aço;C;9;planejado
+guia_tibial_de_lca;Guia tibial de LCA;tibial ACL guide;esporte;instrumental_de_artroscopia;joelho;45-65 graus;aço;C;9;planejado
+guia_femoral_de_lca;Guia femoral de LCA;femoral offset guide;esporte;instrumental_de_artroscopia;joelho;5-8 mm;aço;B;9;planejado
+broca_coroa_e_fresa_de_tunel;Broca coroa e fresa de túnel;tunnel reamer;esporte;instrumental_de_artroscopia;joelho;6-12 mm;aço;B;9;planejado
+extrator_de_tendao_stripper;Extrator de tendão (stripper);tendon stripper;esporte;instrumental_de_artroscopia;flexores;aberto, fechado;aço;B;9;planejado
+mesa_de_preparo_de_enxerto;Mesa de preparo de enxerto;graft preparation board;esporte;instrumental_de_artroscopia;joelho;com tensor;alumínio;B;9;planejado
+canula_de_artroscopia;Cânula de artroscopia;arthroscopic cannula;esporte;instrumental_de_artroscopia;ombro;5,5-8,5 mm;polímero;A;9;planejado
+passador_de_sutura;Passador de sutura;suture passer;esporte;instrumental_de_artroscopia;ombro;anterógrado, retrógrado;aço;C;9;planejado
+empurrador_de_no;Empurrador de nó;knot pusher;esporte;instrumental_de_artroscopia;ombro;20 cm;aço;A;9;planejado
+bomba_e_equipo;Bomba e equipo;arthroscopy pump;esporte;instrumental_de_artroscopia;geral;torre;polímero;B;9;planejado
+perfurador_ortopedico;Perfurador ortopédico;orthopaedic drill;sala;motores_e_equipamentos;geral;pistola a bateria, mandril e engate rápido;alumínio, aço;C;10;planejado
+serra_sagital_e_laminas;Serra sagital e lâminas;sagittal saw and blades;sala;motores_e_equipamentos;geral;lâminas 13-25 mm;alumínio, aço;C;10;planejado
+serra_reciproca;Serra recíproca;reciprocating saw;sala;motores_e_equipamentos;geral;lâmina 70 mm;alumínio, aço;C;10;planejado
+serra_de_gigli;Serra de Gigli;Gigli saw;sala;motores_e_equipamentos;geral;com cabos;aço;B;10;planejado
+motor_de_alta_rotacao_e_brocas;Motor de alta rotação e brocas;high-speed burr;sala;motores_e_equipamentos;coluna;3-6 mm, diamantada;alumínio, aço;C;10;planejado
+passador_de_fio_a_motor;Passador de fio a motor;wire driver;sala;motores_e_equipamentos;geral;0,7-4,0 mm;alumínio;B;10;planejado
+aspirador_e_ponteira;Aspirador e ponteira;suction tip;sala;motores_e_equipamentos;geral;Frazier, Yankauer, Poole;aço, polímero;A;10;planejado
+lavagem_pulsatil;Lavagem pulsátil;pulse lavage;sala;motores_e_equipamentos;geral;descartável;polímero;B;10;planejado
+garrote_pneumatico;Garrote pneumático;pneumatic tourniquet;sala;motores_e_equipamentos;membros;manguito e console;tecido, polímero;B;10;planejado
+intensificador_de_imagem_arco_em_c;Intensificador de imagem (arco em C);C-arm;sala;motores_e_equipamentos;geral;grande e mini;polímero, aço;C;10;planejado
+mesa_cirurgica_radiotransparente;Mesa cirúrgica radiotransparente;radiolucent operating table;sala;motores_e_equipamentos;geral;plana, cadeira de praia;carbono, aço;C;10;planejado
+mesa_de_tracao_ortopedica;Mesa de tração ortopédica;fracture traction table;sala;motores_e_equipamentos;quadril, fêmur;bota e poste;carbono, aço;C;10;planejado
+posicionadores;Posicionadores;positioning aids;sala;motores_e_equipamentos;geral;coxins, suporte de perna, triângulo;polímero;B;10;planejado
+foco_cirurgico;Foco cirúrgico;surgical light;sala;motores_e_equipamentos;sala;LED duplo;alumínio, vidro;B;10;planejado
+mesa_de_mayo_e_mesa_auxiliar;Mesa de Mayo e mesa auxiliar;Mayo stand;sala;motores_e_equipamentos;sala;regulável;aço;A;10;planejado
+torre_de_video;Torre de vídeo;video tower;sala;motores_e_equipamentos;sala;monitor e fontes;polímero;B;10;planejado
+campos_e_paramentos;Campos e paramentos;surgical drapes and gowns;sala;motores_e_equipamentos;sala;campo fenestrado, avental, luva;tecido;C;10;planejado
+caixa_de_pequenos_fragmentos;Caixa de pequenos fragmentos;small fragment set;sala;caixas_e_consumiveis;geral;bandeja completa;aço, polímero;C;10;planejado
+caixa_de_grandes_fragmentos;Caixa de grandes fragmentos;large fragment set;sala;caixas_e_consumiveis;geral;bandeja completa;aço, polímero;C;10;planejado
+caixa_de_minifragmentos;Caixa de minifragmentos;mini fragment set;sala;caixas_e_consumiveis;geral;bandeja completa;aço, polímero;C;10;planejado
+caixa_de_instrumental_basico;Caixa de instrumental básico;basic orthopaedic tray;sala;caixas_e_consumiveis;geral;bandeja completa;aço;C;10;planejado
+cuba_rim_e_cupula;Cuba rim e cúpula;kidney dish and bowl;sala;caixas_e_consumiveis;sala;250-1000 ml;aço;A;10;planejado
+compressa_e_gaze;Compressa e gaze;sponges and gauze;sala;caixas_e_consumiveis;sala;10x10, 45x50;tecido;B;10;planejado
+dreno_de_succao;Dreno de sucção;suction drain;sala;caixas_e_consumiveis;geral;3,2-6,4 mm;polímero;B;10;planejado
+cimento_osseo;Cimento ósseo;bone cement;sala;caixas_e_consumiveis;geral;dose 40 g, fases de cura;cimento;B;10;planejado
+enxerto_e_substituto_osseo;Enxerto e substituto ósseo;bone graft substitute;sala;caixas_e_consumiveis;geral;grânulo, bloco, cunha;cerâmica;B;10;planejado
+gesso_e_tala;Gesso e tala;cast and splint;sala;caixas_e_consumiveis;membros;gessado, sintético;gesso, polímero;B;10;planejado
+orteses_e_imobilizadores;Órteses e imobilizadores;orthoses;sala;caixas_e_consumiveis;membros;colar, tipoia, robofoot, joelheira;polímero, tecido;B;10;planejado
+tracao_esqueletica;Tração esquelética;skeletal traction;sala;caixas_e_consumiveis;fêmur;estribo, peso, férula de Braun;aço;B;10;planejado
