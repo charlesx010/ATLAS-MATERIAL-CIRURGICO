@@ -29,6 +29,7 @@ for p in glob.glob(R + "/build/*/*/*.npz"):
     ok((np.unique(e, axis=0, return_counts=True)[1] == 2).all(), f"{p}: malha aberta")
 enc = json.load(open(R + "/catalogo/encaixes.json", encoding="utf-8"))
 pl = enc["placa_umero_proximal_3f"][0]
+for pid in ("placa_lamina_95_9f", "placa_lamina_130_4f"): ok(min(enc[pid][0]["bordas_da_lamina_ao_colo_mm"]) >= 2, f"{pid}: borda da lâmina a {min(enc[pid][0]['bordas_da_lamina_ao_colo_mm'])} mm da cortical do colo")
 ok(pl["folga_min_mm"] >= 0, "placa penetra no osso"); ok(pl["folga_media_mm"] <= 1.5, "placa longe do osso")
 ok(enc["haste_cefalomedular_curta_240"][0]["distancia_lamina_alvo_mm"] < 1, "lâmina fora do centro da cabeça")
 ok(enc["haste_cefalomedular_curta_240"][0]["folga_haste_superficie_mm"] >= 3, "haste perfura ou encosta na cortical do fêmur")
@@ -52,7 +53,7 @@ L4 = {"placa_volar_no_radio": (1.2, 3), "placas_dorsais_no_radio": (1.2, 1.9), "
       "placas_no_umero_distal": (1.9, 2.2), "placa_posterolateral_com_apoio": (2.7, 2.3), "placa_extra_articular_no_umero": (2.1, 2.9), "placa_no_olecrano": (1.9, 2.3), "placa_no_coronoide": (2, 2.5), "placa_no_colo_do_radio": (1.1, 2.9), "placa_na_borda_da_cabeca_do_radio": (1.2, 2.8),
       "placa_reta_no_metacarpo_3": (.8, 2.4), "placa_de_colo_no_metacarpo_5": (.9, 1.5), "placa_de_rotacao_no_metacarpo_4": (1, 1.8), "placa_em_grade_no_metacarpo_2": (.9, 2), "placa_na_base_do_metacarpo_1": (.9, 2.5),
       "placa_reta_na_falange": (.4, 1.9), "placa_em_T_na_falange": (.4, 2.1), "placa_em_T_pequena_na_falange_media": (.4, 1.3), "placa_em_Y_na_falange": (.4, 1.8), "placa_em_Z_na_falange": (.5, 1.3), "placa_condilar_na_falange": (.4, .9), "placa_gancho_na_falange": (.4, 1.5)}
-L4.update({"dhs_no_femur": (2.3, 8), "dhs_com_lamina_helicoidal": (2.3, 8), "dhs_com_placa_trocanterica": (2.7, 8), "dcs_no_femur": (4.3, 8), "placa_lamina_95_no_femur": (4, 7), "placa_lamina_130_no_femur": (1.3, 8),
+L4.update({"dhs_no_femur": (2.3, 8), "dhs_com_lamina_helicoidal": (2.3, 8), "dhs_com_placa_trocanterica": (2.9, 8), "dcs_no_femur": (4.3, 8), "placa_lamina_95_no_femur": (4.3, 7), "placa_lamina_130_no_femur": (1.3, 8),
            "sistema_de_colo_no_femur": (1.5, 10), "placa_proximal_no_femur": (3.2, 6), "placa_gancho_no_femur": (3.4, 6)})       # placas retas sobre a saliência do trocânter: folga maior que nas moldadas
 DIAM = lambda p: float(re.search(r"_(\d+(?:p\d+)?)(?:_r\w*?)?x\d+$", p)[1].replace("p", "."))
 PONTA = {"placa_medial_na_escapula": 3.3}                              # a borda do atlas é mais fina que o menor parafuso (8 mm)

@@ -6,7 +6,7 @@
  "status": "em_aprovacao",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
-  "parafuso_compressao_dhs_3p9x36",
+  "parafuso_compressao_dhs_4p0x36",
   "parafuso_deslizante_dhs_12p7x100",
   "parafuso_deslizante_dhs_12p7x115",
   "parafuso_deslizante_dhs_12p7x85"
@@ -42,8 +42,17 @@
   },
   {
    "medida": "parafuso de compressão",
-   "valor": "36 mm de comprimento, rosca 3,9 mm",
-   "status": "a_confirmar"
+   "valor": "36 mm, rosca de 4 mm, cabeça de 10 mm",
+   "status": "confirmada",
+   "fonte": "https://www.indianorthopaedic.com/S604/d-h-s-compression-screw-blocking-screw.htm",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos à venda",
+   "valor": "50 a 145 mm, de 5 em 5",
+   "status": "confirmada",
+   "fonte": "https://www.indianorthopaedic.com/S603/d-h-s-lag-screw.htm",
+   "leitura": "documento aberto e conferido"
   },
   {
    "medida": "canulação",

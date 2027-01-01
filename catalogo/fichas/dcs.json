@@ -10,23 +10,22 @@
  ],
  "medidas": [
   {
-   "medida": "barril",
-   "valor": "25 mm",
-   "status": "a_confirmar"
-  },
-  {
-   "medida": "largura e espessura",
-   "valor": "16,5 e 5,6 mm",
-   "status": "a_confirmar"
+   "medida": "barril, largura, espessura e passo",
+   "valor": "25 mm, 16 mm, 5,4 mm e 16 mm",
+   "status": "confirmada",
+   "fonte": "https://www.indianorthopaedic.com/611/d-c-s-barrel-plates-with-dynamic-compression-holes-and-slot-for-tension-device.htm",
+   "leitura": "documento aberto e conferido"
   },
   {
    "medida": "furos",
-   "valor": "2 redondos para esponjoso 6,5 e 6 ovais",
-   "status": "a_confirmar"
+   "valor": "2 redondos para esponjoso 6,5 junto ao barril; ovais para cortical 4,5",
+   "status": "confirmada",
+   "fonte": "https://www.indianorthopaedic.com/611/d-c-s-barrel-plates-with-dynamic-compression-holes-and-slot-for-tension-device.htm",
+   "leitura": "documento aberto e conferido"
   },
   {
    "medida": "posição no fêmur proximal",
-   "valor": "eixo 9 mm abaixo do centro da cabeça",
+   "valor": "eixo cerca de 9 mm abaixo do centro da cabeça",
    "status": "decisao_de_desenho",
    "observacao": "deixa a rosca na metade inferior da cabeça e longe da cortical"
   }

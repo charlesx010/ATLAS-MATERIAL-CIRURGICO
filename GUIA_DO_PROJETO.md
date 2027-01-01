@@ -102,7 +102,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 7. Limites conhecidos
 
-- **Medidas:** 183 têm fonte, 183 estão `a_confirmar` e 39 são decisões de desenho. Cada ficha diz se o documento foi aberto ou se a fonte veio de trecho de busca.
+- **Medidas:** 192 têm fonte, 174 estão `a_confirmar` e 39 são decisões de desenho. Cada ficha diz se o documento foi aberto ou se a fonte veio de trecho de busca.
 - **Atlas completo:** os testes usaram os ossos públicos do atlas. O arquivo principal do Blender ainda não foi testado, por passar do limite do Drive.
 - **Um só esqueleto:** o encaixe vale para os ossos do atlas, não para qualquer paciente.
 - **Conferência de malha:** a placa reta ainda tem 20 triângulos sobrepostos microscópicos, sem efeito visível esperado. O verificador da skill do Blender pode acusar "z-fighting".

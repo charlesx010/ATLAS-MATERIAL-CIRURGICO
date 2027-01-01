@@ -36,7 +36,7 @@ def _furos(q, esp, lista):
     return Manifold.batch_boolean(cort, m3.OpType.Add), pos
 
 
-def placa_barril(q, pid, ang, barril, x1, furos, larg=19.0, esp=6.2, r_ext=6.3, r_int=4.1, chanfro=.55, x0=None, material="aco", so_placa=False, r_boca=None):
+def placa_barril(q, pid, ang, barril, x1, furos, larg=19.0, esp=5.8, r_ext=6.3, r_int=4.1, chanfro=.55, x0=None, material="aco", so_placa=False, r_boca=None):
     """Placa com barril: DHS, DCS e base do sistema de colo. so_placa: sem o barril, para medir o assentamento."""
     fino = q["seg"] > 64; qq = placas._q(q, max(5, len(furos))); r = larg / 2 - .01; u = direcao(ang); s = math.sin(math.radians(ang)); n = q["seg"]
     x0 = -(r_ext / s + 1.2) if x0 is None else x0
@@ -58,7 +58,7 @@ def placa_barril(q, pid, ang, barril, x1, furos, larg=19.0, esp=6.2, r_ext=6.3, 
     return {"placa": (m - orientar(oco, [0, 0, 0], u), material)}
 
 
-def placa_lamina(q, pid, ang, lamina, x1, furos, larg=16.0, esp=5.6, h=6.4, material="aco", so_placa=False):
+def placa_lamina(q, pid, ang, lamina, x1, furos, larg=16.0, esp=5.6, h=6.5, material="aco", so_placa=False):
     """Placa-lâmina: peça única, lâmina em U de 16 mm de largura. Origem no meio da espessura da lâmina, na face óssea."""
     fino = q["seg"] > 64; qq = placas._q(q, max(5, len(furos))); u = direcao(ang)[[0, 2]]; w = np.array([u[1], -u[0]]); w *= np.sign(w[0]); a = 1.0; J = m3.JoinType.Round; n = 48 if fino else 16
     sh = CrossSection([np.array([[-h * .45, a], [x1 - a, a], [x1 - a, esp - a], [-h * .45, esp - a]])[::1]])
@@ -90,13 +90,13 @@ def deslizante(q, comp, d=12.7, haste=8.0, rosca_comp=22, material="aco"):
     p -= revolver([(haste / 2 - .5, .1), (haste / 2 + 1, .1), (haste / 2 + 1, -.5), (haste / 2, -.5)], q["seg"])
     for s in (-1, 1): p -= Manifold.cube([20, 2, comp - rosca_comp - 5], True).translate([0, s * (haste / 2 - .6 + 1), -(comp - rosca_comp - 5) / 2 - .01])
     p -= Manifold.cylinder(comp + 4, 1.3, 1.3, q["seg"] // 2).translate([0, 0, -comp - 2])
-    p -= rosca(2.0, 1.65, .8, -29, .5, trauma.CORTICAL, q["seg_rosca"]) ^ Manifold.cylinder(28.5, 5, 5, 24).translate([0, 0, -28])
+    p -= rosca(2.06, 1.68, .8, -29, .5, trauma.CORTICAL, q["seg_rosca"]) ^ Manifold.cylinder(28.5, 5, 5, 24).translate([0, 0, -28])
     return {"parafuso": (p - Manifold.cube([2.4, 20, 5], True), material)}
 
 
 def compressao(q, comp=36, material="aco"):
     """Parafuso de compressão: entra na cauda do parafuso deslizante e puxa a cabeça do fêmur contra a placa."""
-    return parafusos.convencional(q, comp, 3.9, 3.2, .8, 9.6, 4.0, 4.4, material, canais=0, romba=.8, ponta=1.0, perfil=trauma.CORTICAL)
+    return parafusos.convencional(q, comp, 4.0, 3.25, .8, 10.0, 4.0, 4.4, material, canais=0, romba=.8, ponta=1.0, perfil=trauma.CORTICAL)
 
 
 def lamina_helicoidal(q, comp, haste=8.0, d=12.4, alas=34.0, material="aco"):
@@ -107,7 +107,7 @@ def lamina_helicoidal(q, comp, haste=8.0, d=12.4, alas=34.0, material="aco"):
     al ^= revolver([(0, comp - alas - 1), (haste / 2, comp - alas - 1), (haste / 2, comp - alas), (R + .1, comp - alas + 5), (R + .1, comp - 4.5), (R - 1.2, comp - 1.5), (c, comp), (0, comp)], q["seg"])
     h = revolver([(0, 0), (haste / 2 - .5, 0), (haste / 2, .5), (haste / 2, comp - alas), (c, comp - alas + 4), (c, comp - 3), (0, comp - 3)], q["seg"])
     for s in (-1, 1): h -= Manifold.cube([20, 2, comp - alas - 3], True).translate([0, s * (haste / 2 - .6 + 1), (comp - alas - 3) / 2 - .01])
-    m = h + al - Manifold.cylinder(comp + 4, 1.3, 1.3, q["seg"] // 2).translate([0, 0, -2]) - Manifold.cylinder(28, 2.0, 2.0, q["seg"] // 2).translate([0, 0, -.1]) - Manifold.cube([2.4, 20, 5], True)
+    m = h + al - Manifold.cylinder(comp + 4, 1.3, 1.3, q["seg"] // 2).translate([0, 0, -2]) - Manifold.cylinder(28, 2.06, 2.06, q["seg"] // 2).translate([0, 0, -.1]) - Manifold.cube([2.4, 20, 5], True)
     return {"lamina": (m.rotate([180, 0, 0]), material)}
 
 
@@ -174,7 +174,7 @@ _dhs = lambda pid, ang, n, barril: _P(placa_barril, pid=pid, ang=ang, barril=bar
 PECAS = {
     "placa_dhs_135_2f": _dhs("placa_dhs_135_2f", 135, 2, 38.0), "placa_dhs_135_4f": _dhs("placa_dhs_135_4f", 135, 4, 38.0),
     "placa_dhs_130_4f": _dhs("placa_dhs_130_4f", 130, 4, 38.0), "placa_dhs_135_4f_barril_curto": _dhs("placa_dhs_135_4f_barril_curto", 135, 4, 25.0),
-    "placa_dcs_95_8f": _P(placa_barril, pid="placa_dcs_95_8f", ang=95, barril=25.0, x1=142.0, furos=[(19.5, "R"), (34.5, "R")] + [(50.5 + 16 * i, "O") for i in range(6)], larg=16.5, esp=5.6),
+    "placa_dcs_95_8f": _P(placa_barril, pid="placa_dcs_95_8f", ang=95, barril=25.0, x1=142.0, furos=[(19.5, "R"), (34.5, "R")] + [(50.5 + 16 * i, "O") for i in range(6)], larg=16.0, esp=5.4),
     "placa_lamina_95_9f": _P(placa_lamina, pid="placa_lamina_95_9f", ang=95, lamina=80.0, x1=153.0, furos=[(15, "R"), (30, "R")] + [(48 + 16 * i, "O") for i in range(7)][:7]),
     "placa_lamina_130_4f": _P(placa_lamina, pid="placa_lamina_130_4f", ang=130, lamina=95.0, x1=77.0, furos=O16(4, 20.0)),
     "placa_colo_femoral_1f": _P(placa_barril, pid="placa_colo_femoral_1f", ang=130, barril=20.0, x1=27.0, furos=[(18.5, "B")], larg=15.5, esp=5.6, r_ext=6.6, r_int=5.1, chanfro=0, r_boca=6.0, material="titanio"),
@@ -187,10 +187,10 @@ PECAS = {
 }
 _Q = dict(passo=1.75, material="titanio_magenta", canula=2.9)
 parafusos.TIPOS.update({
-    "deslizante_dhs_12p7": deslizante, "compressao_dhs_3p9": compressao, "antirrotacao_colo_6p4": antirrotacao,
+    "deslizante_dhs_12p7": deslizante, "compressao_dhs_4p0": compressao, "antirrotacao_colo_6p4": antirrotacao,
     "bloqueado_canulado_7p3": _P(bloqueado_canulado, d=7.3, nucleo=5.6, cabeca=10.0, **_Q), "bloqueado_canulado_5p0": _P(bloqueado_canulado, d=5.0, nucleo=4.3, passo=1.2, cabeca=6.6, canula=1.8, material="titanio_verde"),
 })
-LOTE = ["parafuso_deslizante_dhs_12p7x85", "parafuso_deslizante_dhs_12p7x100", "parafuso_deslizante_dhs_12p7x115", "parafuso_compressao_dhs_3p9x36", "lamina_dhs_12p4x100", "pino_colo_femoral_10x90", "pino_colo_femoral_10x105", "parafuso_antirrotacao_colo_6p4x85", "parafuso_antirrotacao_colo_6p4x100", "parafuso_bloqueado_canulado_7p3x90", "parafuso_bloqueado_canulado_5p0x80"]
+LOTE = ["parafuso_deslizante_dhs_12p7x85", "parafuso_deslizante_dhs_12p7x100", "parafuso_deslizante_dhs_12p7x115", "parafuso_compressao_dhs_4p0x36", "lamina_dhs_12p4x100", "pino_colo_femoral_10x90", "pino_colo_femoral_10x105", "parafuso_antirrotacao_colo_6p4x85", "parafuso_antirrotacao_colo_6p4x100", "parafuso_bloqueado_canulado_7p3x90", "parafuso_bloqueado_canulado_5p0x80"]
 
 
 def obter(pid):

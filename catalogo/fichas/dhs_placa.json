@@ -20,10 +20,10 @@
    "leitura": "documento aberto e conferido"
   },
   {
-   "medida": "espessura",
-   "valor": "cerca de 6,2 mm",
+   "medida": "espessura, largura e passo",
+   "valor": "5,8 mm, 19 mm e 16 mm; outro estudo mede cerca de 6,2 de espessura",
    "status": "confirmada",
-   "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9706946/",
+   "fonte": "https://www.indianorthopaedic.com/610/d-h-s-barrel-plates-with-dynamic-compression-holes-and-slot-for-tension-device.htm",
    "leitura": "documento aberto e conferido"
   },
   {
@@ -47,18 +47,15 @@
    "observacao": "a fonte não diz de onde mede"
   },
   {
-   "medida": "largura",
-   "valor": "19 mm",
-   "status": "a_confirmar"
+   "medida": "barril e ângulo mais usados",
+   "valor": "38 mm e 135 graus",
+   "status": "confirmada",
+   "fonte": "https://cdn.shopify.com/s/files/1/0108/0043/1167/files/DHS_ingles.pdf",
+   "leitura": "documento aberto e conferido"
   },
   {
    "medida": "diâmetro do barril",
    "valor": "12,6 mm",
-   "status": "a_confirmar"
-  },
-  {
-   "medida": "espaço entre furos",
-   "valor": "16 mm",
    "status": "a_confirmar"
   }
  ]

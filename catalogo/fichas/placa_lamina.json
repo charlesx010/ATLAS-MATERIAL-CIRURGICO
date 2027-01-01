@@ -28,25 +28,36 @@
    "medida": "largura, espessura e passo",
    "valor": "16 mm, 5,6 mm e 16 mm na de 95 graus",
    "status": "confirmada",
-   "fonte": "https://indianorthopaedic.com/605/condylar-blade-plate-95.htm",
-   "leitura": "trecho de busca"
+   "fonte": "https://www.indianorthopaedic.com/605/condylar-blade-plate-95.htm",
+   "leitura": "documento aberto e conferido"
   },
   {
    "medida": "lâminas de 95 graus",
    "valor": "50, 60, 70 e 80 mm; modelo 80",
    "status": "confirmada",
-   "fonte": "https://indianorthopaedic.com/605/condylar-blade-plate-95.htm",
+   "fonte": "https://www.indianorthopaedic.com/605/condylar-blade-plate-95.htm",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "lâmina em U",
+   "valor": "6,5 x 16 mm",
+   "status": "confirmada",
+   "fonte": "https://www.indianorthopaedic.com/648_02/angled-blade-plates-for-intertrochanteric-femoral-osteotomies-in-adults.htm",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "placa de 130 graus",
+   "valor": "5,6 mm, 16 mm e passo de 16",
+   "status": "confirmada",
+   "fonte": "https://www.indianorthopaedic.com/604/angled-blade-plate-4-5-mm-130.htm",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "lâminas de 130 graus",
+   "valor": "65 a 105 mm em um fabricante, 50 a 80 em outro; modelo 95",
+   "status": "confirmada",
+   "fonte": "https://siiora.com/?p=4488",
    "leitura": "trecho de busca"
-  },
-  {
-   "medida": "lâmina de 130 graus",
-   "valor": "95 mm",
-   "status": "a_confirmar"
-  },
-  {
-   "medida": "espessura da lâmina",
-   "valor": "6,4 mm",
-   "status": "a_confirmar"
   }
  ]
 }

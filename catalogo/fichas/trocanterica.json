@@ -20,9 +20,11 @@
    "status": "a_confirmar"
   },
   {
-   "medida": "encaixe",
-   "valor": "por cima da placa de DHS de 4 furos",
-   "status": "a_confirmar"
+   "medida": "função e encaixe",
+   "valor": "usada com o DHS; evita o desvio lateral do trocânter maior",
+   "status": "confirmada",
+   "fonte": "https://www.indianorthopaedic.com/817/trochanter-stablising-plate-for-dhs-4-5mm.htm",
+   "leitura": "documento aberto e conferido"
   },
   {
    "medida": "forma",

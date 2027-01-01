@@ -8,8 +8,8 @@
 - Gerar: `encaixar_femur.py`, depois `gerar.py hi lote_08`.
 
 ## Posição
-- DHS, lâmina de 130 graus e sistema de colo: eixo a até 2 mm do centro da cabeça. DCS e lâmina de 95 graus: eixo 9 mm abaixo do centro.
-- Pontas a 6 a 13 mm da superfície da cabeça. Nenhum parafuso chega a menos de 1,9 mm da cortical do colo.
+- DHS, lâmina de 130 graus e sistema de colo: eixo a até 2 mm do centro da cabeça. DCS e lâmina de 95 graus: eixo 9 a 10 mm abaixo do centro.
+- Pontas a 6 a 13 mm da superfície da cabeça. Nenhum parafuso ou lâmina fica a menos de 2,2 mm da cortical do colo, contando as bordas da lâmina.
 - Ganchos 5 a 6 mm dentro do trocânter maior.
 
 ## Limites
@@ -17,4 +17,4 @@
 - O lado em que o antirrotação sai do pino de colo (proximal) está `a_confirmar`.
 - DHS de 2 furos, barril curto e 130 graus, e a placa de colo de 2 furos têm posição gravada, mas não têm montagem com parafusos.
 - Os ossos estão inteiros: a fratura precisa ser feita na cena do vídeo. O deslizamento do parafuso no barril é um movimento no eixo Z da peça.
-- Larguras, diâmetro do barril, parafuso de compressão e a placa trocantérica inteira estão `a_confirmar`.
+- Estão `a_confirmar`: diâmetro do barril, desenho da placa trocantérica, medidas das placas bloqueadas e inclinação dos furos.

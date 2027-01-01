@@ -24,7 +24,7 @@ def cabeca(f):
 def centro(f, z): v = f.section([0, 0, 1], [0, 0, z]).vertices; return (v.min(0) + v.max(0)) / 2
 
 
-def assentar(f, pid, ang, abaixo, peso_eixo=.10, anterior=0):
+def assentar(f, pid, ang, abaixo, peso_eixo=.10, anterior=0, colo_livre=((0, 8.0),)):
     """Três giros e o alvo na cabeça livres em poucos mm; a altura sai do primeiro contato com o osso."""
     g = femur.PECAS[pid]; v = vertices(g(W, so_placa=True)["placa"][0]); u = femur.direcao(ang); C = cabeca(f)[0] - [0, anterior, 0]; L = v[:, 0].max()
     ex = centro(f, -190) - centro(f, -90); ex /= np.linalg.norm(ex); colo = np.array([-21.5, 6.3, -18.5])
@@ -37,10 +37,12 @@ def assentar(f, pid, ang, abaixo, peso_eixo=.10, anterior=0):
         for _ in range(3):                                               # escorrega ao longo do eixo até encostar
             z = raios(f, R, o, xy, 70); k = np.isfinite(z); d = np.nanmax((z - fundo)[k]) + .12 if k.any() else 0; o = o - (R @ u) * (d / -u[2])
         return R, o, fundo - z, k
+    prox = np.array([-1., 0, 0]); prox = prox - u * (prox @ u); prox /= np.linalg.norm(prox); ts = np.linspace(22, 80, 10)[:, None]
     def custo(p):
         R, o, h, k = pose(p); a = R @ u; t = meio - o; w = colo - o; w = w - a * (w @ a)
-        return np.nanmean(h[k]) + 12 * (1 - k.mean()) + .02 * ((t @ R[:, 1]) ** 2).mean() + peso_eixo * np.linalg.norm(w) + .004 * np.sum(np.maximum(0, np.abs(p[:3] - [-0, 0, 0]) - [25, 4, 8]) ** 2) + .15 * np.sum(p[3:] ** 2)
-    b = min((minimize(custo, [a, 0, 0, 0, 0], method="Nelder-Mead", options=dict(maxiter=260, initial_simplex=np.array([a, 0, 0, 0, 0]) + np.vstack([np.zeros(5), np.diag([8, 3, 4, 2, 2])]))) for a in (-15, 15)), key=lambda r: r.fun)
+        colo_ = sum(max(0, need - float(trimesh.proximity.signed_distance(f, o + ts * a + R @ prox * d).min())) ** 2 for d, need in colo_livre)     # (afastamento proximal do eixo, distância mínima à cortical)
+        return .5 * colo_ + np.nanmean(h[k]) + 12 * (1 - k.mean()) + .02 * ((t @ R[:, 1]) ** 2).mean() + peso_eixo * np.linalg.norm(w) + .004 * np.sum(np.maximum(0, np.abs(p[:3] - [-0, 0, 0]) - [25, 4, 8]) ** 2) + .15 * np.sum(p[3:] ** 2)
+    b = min((minimize(custo, [a, 0, 0, 0, 0], method="Nelder-Mead", options=dict(maxiter=500, initial_simplex=np.array([a, 0, 0, 0, 0]) + np.vstack([np.zeros(5), np.diag([8, 3, 4, 2, 2])]))) for a in (-15, 8, 15, 19, 24)), key=lambda r: r.fun)
     R, o, h, k = pose(b.x); mi = conferir(f, v, R, o)
     if mi < .05: o = o + R[:, 2] * (.1 - mi); mi = .1
     a = R @ u; w = C - o; h = -trimesh.proximity.signed_distance(f, np.c_[xy, fundo] @ R.T + o)
@@ -72,24 +74,24 @@ def main():
     pasta = sys.argv[1]; E = os.path.join(RAIZ, "catalogo/encaixes.json"); e = json.load(open(E, encoding="utf-8")); M = e["_montagens"]; f = osso(pasta, "femur")
     def parafusar(R, o, fs, quais):
         it = [parafuso(f, R, o, fs[i], t, c, md) for i, t, c, md in quais]; print("   ", [(x["peca"].split("_")[-1], x["sobra_ponta_mm"], x["margem_lateral_mm"]) if x else None for x in it], flush=True); return [x for x in it if x]
-    def barril(pid, chave, ang, abaixo, esp, furos, anterior=0, peca="parafuso_deslizante_dhs_12p7"):
-        R, o, u, sup, reg, fs = assentar(f, pid, ang, abaixo, anterior=anterior); e[pid] = [reg]; L, cauda = escolher(sup, esp); s = esp / -u[2]
+    def barril(pid, chave, ang, abaixo, esp, furos, anterior=0, colo_livre=((0, 8.0),), peca="parafuso_deslizante_dhs_12p7"):
+        R, o, u, sup, reg, fs = assentar(f, pid, ang, abaixo, anterior=anterior, colo_livre=colo_livre); e[pid] = [reg]; L, cauda = escolher(sup, esp); s = esp / -u[2]
         it = [dict(peca=pid, matriz_mm=M4(R, o)), no_eixo(R, o, u, cauda, f"{peca}x{L}", sup, L)]
-        if "deslizante" in peca: it.append(no_eixo(R, o, u, -s + 1.2, "parafuso_compressao_dhs_3p9x36"))
+        if "deslizante" in peca: it.append(no_eixo(R, o, u, -s + 1.2, "parafuso_compressao_dhs_4p0x36"))
         print("   eixo:", L, "cauda", round(cauda, 1), "compressão em", round(-s + 1.2, 1)); it += parafusar(R, o, fs, furos)
         if chave: M[chave] = it
         return R, o, u, sup, fs, it
     C45 = lambda *i: [(k, "cortical_4p5", COMP45, "bi") for k in i]
-    R, o, u, sup, fs, base = barril("placa_dhs_135_4f", "dhs_no_femur", 135, 2, 6.2, C45(0, 1, 2, 3))
+    R, o, u, sup, fs, base = barril("placa_dhs_135_4f", "dhs_no_femur", 135, 3, 5.8, C45(0, 1, 2, 3), colo_livre=((0, 8.0), (14.1, 5.8)))
     for pid, n in (("placa_dhs_135_2f", 2), ("placa_dhs_135_4f_barril_curto", 4)):
         e[pid] = [dict(e["placa_dhs_135_4f"][0])]
-    M["dhs_com_lamina_helicoidal"] = [dict(base[0]), None] + [dict(x) for x in base[3:]]; L, cauda = escolher(sup, 6.2); M["dhs_com_lamina_helicoidal"][1] = no_eixo(R, o, u, cauda, f"lamina_dhs_12p4x{L}", sup, L)
+    M["dhs_com_lamina_helicoidal"] = [dict(base[0]), None] + [dict(x) for x in base[3:]]; L, cauda = escolher(sup, 5.8); M["dhs_com_lamina_helicoidal"][1] = no_eixo(R, o, u, cauda, f"lamina_dhs_12p4x{L}", sup, L)
     # placa estabilizadora: perfil medido no osso, na posição da placa com barril
-    pid = "placa_estabilizadora_trocanterica"; d = json.load(open(an.MOLDES)); esp = 6.2; xs = np.arange(-56, -3.9, 2.0); ys = np.linspace(-13, 13, 11); H = np.array([raios(f, R, o, np.c_[np.full(11, x), ys], 70) for x in xs]); n = len(xs)
+    pid = "placa_estabilizadora_trocanterica"; d = json.load(open(an.MOLDES)); esp = 5.8; xs = np.arange(-56, -3.9, 2.0); ys = np.linspace(-13, 13, 11); H = np.array([raios(f, R, o, np.c_[np.full(11, x), ys], 70) for x in xs]); n = len(xs)
     larg = np.interp(xs, [-52, -40, -28, -15, 0], [12, 13.5, 12.5, 10, 10]); A, b = [], []                           # variáveis: z_i, k_i (queda transversal)
     for i in range(n):
         for j, y in enumerate(ys):
-            if abs(y) <= larg[i] and np.isfinite(H[i, j]): r = np.zeros(2 * n); r[i] = -1; r[n + i] = y * y; A.append(r); b.append(-(H[i, j] + .5))
+            if abs(y) <= larg[i] and np.isfinite(H[i, j]): r = np.zeros(2 * n); r[i] = -1; r[n + i] = y * y; A.append(r); b.append(-(H[i, j] + .8))
     for i in range(1, n - 1):
         for s in (-1, 1):
             r = np.zeros(2 * n); r[i - 1], r[i], r[i + 1] = s, -2 * s, s; A.append(r); b.append(.28); r = np.zeros(2 * n); r[n + i - 1], r[n + i] = s, -s; A.append(r); b.append(.0014)
@@ -102,10 +104,10 @@ def main():
     a = R @ u; x = np.interp(-15.5, sa, X); z = np.interp(-15.5, sa, Z) + 1.5; p = o + R @ [x, 0, z]
     lo = f.ray.intersects_location([p + a * 30], [a])[0]; sp = float(np.min((lo - p) @ a)); La = int((sp - 7) // 5 * 5); ar = no_eixo(R, p, u, 0, f"parafuso_canulado_7p3_r16x{La}", sp, La); print("   antirrotação", La, ar["ponta_superficie_mm"], "distância entre eixos", round(float(np.linalg.norm(np.cross(p - o, a))), 1))
     M["dhs_com_placa_trocanterica"] = [dict(x) for x in base[:3]] + [dict(peca=pid, matriz_mm=M4(R, o)), ar] + parafusar(R, o, ft, C45(0, 1, 2, 3))
-    barril("placa_dhs_130_4f", None, 130, 1, 6.2, [])
-    barril("placa_dcs_95_8f", "dcs_no_femur", 95, 9, 5.6, [(0, "esponjoso_6p5_r32", range(40, 111, 5), "cabeca")] + C45(2, 3, 5, 7), 3)
+    barril("placa_dhs_130_4f", None, 130, 1, 5.8, [])
+    barril("placa_dcs_95_8f", "dcs_no_femur", 95, 9, 5.4, [(0, "esponjoso_6p5_r32", range(40, 111, 5), "cabeca")] + C45(2, 3, 5, 7), 3)
     for pid, chave, ang, ab, lam, fu in (("placa_lamina_95_9f", "placa_lamina_95_no_femur", 95, 9, 80, [(0, "esponjoso_6p5_r32", range(40, 111, 5), "cabeca")] + C45(2, 3, 5, 7, 8)), ("placa_lamina_130_4f", "placa_lamina_130_no_femur", 130, 3, 95, C45(0, 1, 2, 3))):
-        R, o, u, sup, reg, fs = assentar(f, pid, ang, ab); reg["ponta_lamina_superficie_mm"] = round(sup - lam, 1); print("   lâmina a", reg["ponta_lamina_superficie_mm"], "mm da superfície"); e[pid] = [reg]; M[chave] = [dict(peca=pid, matriz_mm=M4(R, o))] + parafusar(R, o, fs, fu)
+        R, o, u, sup, reg, fs = assentar(f, pid, ang, ab, colo_livre=((0, 9.5 if ang == 95 else 8.0),)); reg["bordas_da_lamina_ao_colo_mm"] = [round(float(trimesh.proximity.signed_distance(f, o + np.linspace(18, lam - 4, 30)[:, None] * (R @ u) + R[:, 1] * y).min()), 1) for y in (-8, 8)]; print("   bordas da lâmina", reg["bordas_da_lamina_ao_colo_mm"]); reg["ponta_lamina_superficie_mm"] = round(sup - lam, 1); print("   lâmina a", reg["ponta_lamina_superficie_mm"], "mm da superfície"); e[pid] = [reg]; M[chave] = [dict(peca=pid, matriz_mm=M4(R, o))] + parafusar(R, o, fs, fu)
     for pid, chave, fu in (("placa_colo_femoral_1f", "sistema_de_colo_no_femur", [(0, "bloqueado_5p0", COMP50, "bi")]), ("placa_colo_femoral_2f", None, [])):
         R, o, u, sup, reg, fs = assentar(f, pid, 130, 1, .15); e[pid] = [reg]; L, cauda = escolher(sup, 5.6, 6.0, -6.5)
         if not chave: continue
@@ -113,7 +115,7 @@ def main():
         so = float(np.min((f.ray.intersects_location([oa + R @ ua * 50], [R @ ua])[0] - oa) @ (R @ ua))); La = min(L, int((so - 5) // 5 * 5)); print("   pino", L, "cauda", round(cauda, 1), "| antirrotação", La, "ponta a", round(so - La, 1))
         M[chave] = [dict(peca=pid, matriz_mm=M4(R, o)), no_eixo(R, o, u, cauda, f"pino_colo_femoral_10x{L}", sup, L, px), no_eixo(R, oa, ua, 0, f"parafuso_antirrotacao_colo_6p4x{La}", so, La)] + parafusar(R, o, fs, fu)
     # placas bloqueadas, moldadas na face lateral
-    Q = np.array(e["placa_lamina_95_9f"][0]["matriz_mm"]); R0, oq = Q[:3, :3], Q[:3, 3]      # a placa-lâmina de 95 graus já segue a anteversão do colo e o meio da diáfise
+    R0, oq = assentar(f, "placa_lamina_95_9f", 95, 9, colo_livre=())[:2]      # a placa-lâmina de 95 graus já segue a anteversão do colo e o meio da diáfise
     mapa = (("placa_femur_proximal_6f", "placa_proximal_no_femur", -26, 156, None, [(0, "bloqueado_canulado_7p3", range(50, 116, 5), "cabeca"), (1, "bloqueado_canulado_7p3", range(50, 116, 5), "cabeca"), (2, "bloqueado_canulado_5p0", range(40, 66, 5), "sub")], 3),
              ("placa_femur_proximal_gancho_6f", "placa_gancho_no_femur", -24, 142, lambda v: (v[:, 0] > -12) & ((v[:, 0] > 5) | (v[:, 2] > -8)), [(0, "bloqueado_canulado_7p3", range(50, 116, 5), "cabeca"), (1, "bloqueado_canulado_5p0", range(30, 51, 5), "sub")], 2))
     for pid, chave, z0, comp, livre, fu, k0 in mapa:
