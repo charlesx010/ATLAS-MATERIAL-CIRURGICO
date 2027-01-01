@@ -1,0 +1,57 @@
+{
+ "id": "escapula",
+ "lote": 5,
+ "nome_pt": "Placas de escápula: borda lateral, borda medial, acrômio e glenoide",
+ "familia_catalogo": "placa_de_escapula_e_glenoide",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_escapula_acromio_6f",
+  "placa_escapula_borda_lateral_10f",
+  "placa_escapula_borda_medial_9f",
+  "placa_escapula_glenoide_4f"
+ ],
+ "medidas": [
+  {
+   "medida": "furos",
+   "valor": "borda lateral 10; borda medial 9 ou 13; acrômio 6 ou 7; glenoide 4",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2017/12/Scapula-Plating-System-Brochure.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "3,5 mm recomendados; 2,7 e 4,0 opcionais",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2017/12/Scapula-Plating-System-Brochure.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos no modelo",
+   "valor": "2,7 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "a borda da escápula do atlas é fina"
+  },
+  {
+   "medida": "espessura",
+   "valor": "2,4 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura",
+   "valor": "8,8 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espaço entre furos",
+   "valor": "9,0 mm na lateral; 9,5 mm na medial",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

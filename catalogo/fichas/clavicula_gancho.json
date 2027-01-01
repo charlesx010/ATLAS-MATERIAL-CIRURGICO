@@ -1,0 +1,59 @@
+{
+ "id": "clavicula_gancho",
+ "lote": 5,
+ "nome_pt": "Placa-gancho de clavícula: ganchos de 12, 15 e 18 mm",
+ "familia_catalogo": "placa_gancho_de_clavicula",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_gancho_clavicula_12",
+  "placa_gancho_clavicula_15",
+  "placa_gancho_clavicula_18"
+ ],
+ "medidas": [
+  {
+   "medida": "altura do gancho",
+   "valor": "12, 15 e 18 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Clavicle_Hook_Plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos",
+   "valor": "4 a 7, direita e esquerda; modelo com 5",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Clavicle_Hook_Plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento com 5 furos",
+   "valor": "69 mm em outro sistema",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2021/07/Acumed-EN-Clavicle-Hook-Plating-System-Surgical-Technique-SHD10-10-A.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura e espessura",
+   "valor": "11,2 e 3,4 mm em outro sistema",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2021/07/Acumed-EN-Clavicle-Hook-Plating-System-Surgical-Technique-SHD10-10-A.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "avanço do gancho sob o acrômio",
+   "valor": "18 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "diâmetro do gancho",
+   "valor": "3,8 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

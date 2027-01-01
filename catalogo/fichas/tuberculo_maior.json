@@ -1,0 +1,41 @@
+{
+ "id": "tuberculo_maior",
+ "lote": 5,
+ "nome_pt": "Placa curta de tubérculo maior",
+ "familia_catalogo": "placa_de_tuberculo_maior",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_tuberculo_maior"
+ ],
+ "medidas": [
+  {
+   "medida": "existência",
+   "valor": "placa de apoio para tubérculo maior, parafusos 4,0 proximais e 3,5 distais",
+   "status": "a_confirmar",
+   "observacao": "valor visto só em resumo de busca; falta abrir o documento"
+  },
+  {
+   "medida": "desenho",
+   "valor": "5 furos na cabeça, 2 na haste e 6 de sutura",
+   "status": "decisao_de_desenho",
+   "observacao": "desenho próprio"
+  },
+  {
+   "medida": "comprimento e largura",
+   "valor": "54 x 27 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura",
+   "valor": "2,4 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

@@ -7,12 +7,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from materiais_pbr import material
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
-MOLDADAS = ("placa_volar", "placa_dorsal", "placa_ulna", "placa_ponte_punho", "placa_artrodese", "placa_encurtamento")
+MOLDADAS = ("placa_volar", "placa_dorsal", "placa_ulna", "placa_ponte_punho", "placa_artrodese", "placa_encurtamento", "placa_clavicula", "placa_gancho", "placa_escapula", "placa_tuberculo")
 
 
 def normal_do_molde(c, x, y):
     """Normal exata da superfície polinomial de catalogo/moldes.json (ver anatomicas.altura)."""
-    u, v, a = np.clip((x - c["x0"]) / c["ex"], -1.15, 1.15), y / c["ey"], c["a"]; hx = hy = np.zeros_like(x)
+    u, v, a = np.clip((x - c["x0"]) / c["ex"], -1.15, 1.15), np.clip(y / c["ey"], -1.15, 1.15), c["a"]; hx = hy = np.zeros_like(x)
     for i, linha in enumerate(a):
         for j, k in enumerate(linha):
             hx = hx + (k * i * u ** (i - 1) * v ** j / c["ex"] if i else 0); hy = hy + (k * j * u ** i * v ** (j - 1) / c["ey"] if j else 0)
@@ -21,9 +21,21 @@ def normal_do_molde(c, x, y):
 
 def alisar_faces(me, c):
     """As faces amplas usam a normal exata do molde; bordas e furos continuam com a normal da malha."""
-    V = np.array([v.co for v in me.vertices]) * 1000; N = normal_do_molde(c, V[:, 0], V[:, 1]); T = np.array([p.vertices[:] for p in me.polygons]); F = np.array([p.normal for p in me.polygons])
-    co = np.einsum("fk,fjk->fj", F, N[T]); plana = np.abs(co).min(1) > .985; topo = np.zeros(len(V), int); topo[T[plana]] = np.sign(co[plana]).astype(int)
-    cn = np.array([k.vector for k in me.corner_normals]).reshape(-1, 3, 3); s = topo[T]; usa = (s != 0) & (co * s > .85); cn[usa] = (N[T] * s[..., None])[usa]
+    V = np.array([v.co for v in me.vertices]) * 1000
+    if "eixo" in c:                                                     # volta da curva no plano para (comprimento, lado) da placa
+        E = np.array(c["eixo"]); s = np.linspace(E[0, 0], E[-1, 0], 3000); q = np.c_[np.interp(s, E[:, 0], E[:, 1]), np.interp(s, E[:, 0], E[:, 2])]; t = np.gradient(q, s, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]
+        k = np.concatenate([np.linalg.norm(v[:, None, :2] - q[None], axis=2).argmin(1) for v in np.array_split(V, len(V) // 400 + 1)]); d = V[:, :2] - q[k]; T = t[k]; L = np.c_[-T[:, 1], T[:, 0]]
+        n = normal_do_molde(c, s[k] + (d * T).sum(1), (d * L).sum(1)); N = np.c_[n[:, :1] * T + n[:, 1:2] * L, n[:, 2]]
+    else: N = normal_do_molde(c, V[:, 0], V[:, 1])
+    T = np.array([p.vertices[:] for p in me.polygons]); F = np.array([p.normal for p in me.polygons])
+    co = np.einsum("fk,fjk->fj", F, N[T]); plana = np.abs(co).min(1) > .985
+    if "rigido" in c: plana &= ((d * L).sum(1)[T].max(1) < c["rigido"][1]) | (s[k][T].min(1) > c["rigido"][0] + 9.5)     # o gancho não segue o molde
+    topo = np.zeros(len(V), int); topo[T[plana]] = np.sign(co[plana]).astype(int)
+    cn = np.array([k.vector for k in me.corner_normals]).reshape(-1, 3, 3); s = topo[T]; A = V[T]; e = np.linalg.norm(A - np.roll(A, 1, 1), axis=2).max(1); fino = np.linalg.norm(np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0]), axis=1) / e < .03
+    t2 = topo.copy()
+    for _ in range(8):                                                  # cadeias de triângulos finíssimos herdam a face lisa vizinha
+        u = t2[T[fino]]; m = np.where(u.max(1) + u.min(1) == 0, 0, np.sign(u.sum(1)))[:, None]; t2[T[fino]] = np.where(u == 0, m, u)
+    s = np.where(fino[:, None], t2[T], s); usa = (s != 0) & ((co * s > .85) | fino[:, None]); cn[usa] = (N[T] * s[..., None])[usa]
     me.normals_split_custom_set(cn.reshape(-1, 3).tolist())
 
 

@@ -34,17 +34,20 @@ def pegada(mn):
     c = v[t].mean(1); ok = (n[:, 2] < -.75 * np.linalg.norm(n, axis=1)); return c[ok] if ok.sum() > 50 else v
 
 
-def moldar(m, pid, R, o, graus, gerar_plana, folga=.15, suave=1.0):
+def moldar(m, pid, R, o, graus, gerar_plana, folga=.15, suave=1.0, eixo=None, faixa=None, rigido=None):
     """Ajusta o polinômio por cima do osso: toca sem penetrar e fica o mais perto possível (programação linear)."""
     p = pegada(gerar_plana()); p = p[np.random.default_rng(0).choice(len(p), min(len(p), 900), replace=False)]
-    z = raios(m, R, o, p[:, :2]); ok = np.isfinite(z); z = z - p[:, 2]
+    xy = p[:, :2]
+    if eixo is not None: C, T = an.linha(dict(eixo=eixo), p[:, 0]); xy = C + np.c_[-T[:, 1], T[:, 0]] * p[:, 1:2]
+    if faixa: k = (p[:, 0] >= faixa[0]) & (p[:, 0] <= faixa[1]) & (p[:, 2] > -1) & (np.abs(p[:, 1]) < 9); p, xy = p[k], xy[k]
+    z = raios(m, R, o, xy); ok = np.isfinite(z); z = z - p[:, 2]
     # bordas que passam do osso não puxam a placa: só contam pontos até 4 mm abaixo da mediana local
     x0 = (p[:, 0].min() + p[:, 0].max()) / 2; ex = np.ptp(p[:, 0]) / 2; ey = max(np.ptp(p[:, 1]) / 2, 1); gx, gy = graus
     u, v = (p[:, 0] - x0) / ex, p[:, 1] / ey; B = np.stack([u ** i * v ** j for i in range(gx + 1) for j in range(gy + 1)], 1)
     A, h = B[ok], z[ok]; c = A.mean(0); esc = np.array([1e-3 * suave * (i + j) ** 2 for i in range(gx + 1) for j in range(gy + 1)]); k = len(c)
     r = linprog(np.r_[c + esc, -c + esc], A_ub=np.hstack([-A, A]), b_ub=-(h + folga), bounds=[(0, None)] * (2 * k))
     a = (r.x[:k] - r.x[k:]).reshape(gx + 1, gy + 1); d = json.load(open(an.MOLDES)) if os.path.exists(an.MOLDES) else {}
-    d[pid] = dict(x0=round(float(x0), 3), ex=round(float(ex), 3), ey=round(float(ey), 3), a=np.round(a, 4).tolist()); json.dump(d, open(an.MOLDES, "w"), indent=1)
+    d[pid] = dict(x0=round(float(x0), 3), ex=round(float(ex), 3), ey=round(float(ey), 3), a=np.round(a, 4).tolist(), **({"eixo": np.round(eixo, 3).tolist()} if eixo is not None else {}), **({"rigido": rigido} if rigido else {})); json.dump(d, open(an.MOLDES, "w"), indent=1)
 
 
 def apoiar(m, R, o, b, folga=.15, voltas=4, rolar=.15):
@@ -65,16 +68,16 @@ def M4(R, t):
 
 
 def parafuso(m, R, t, furo, tipo, comps, modo):
-    """modo: bi (bicortical, +1 mm) ou sub (para 2 mm antes da cortical oposta)."""
+    """modo bi1: sai na primeira cortical oposta (escápula). modo: bi (bicortical, +1 mm) ou sub (para 2 mm antes da cortical oposta)."""
     p, e, _ = furo; o = t + R @ p; d = R @ e; d /= np.linalg.norm(d); L = m.ray.intersects_location([o + d * .01], [-d])[0]
     if not len(L): return None
-    s = np.sort((o - L) @ d); s = s[s > 0]; saida = s[-1] if modo == "bi" else s[min(1, len(s) - 1)]; ent = s[0]
-    c = [k for k in comps if (k >= saida + .3 if modo == "bi" else k <= saida - 1.5)]; k = (min(c) if modo == "bi" else max(c)) if c else None
+    s = np.sort((o - L) @ d); s = s[s > 0]; saida = s[-1] if modo == "bi" else s[1] if modo == "bi1" and len(s) > 1 else s[min(1, len(s) - 1)]; ent = s[0]
+    c = [k for k in comps if (k >= saida + .3 if modo in ("bi", "bi1") else k <= saida - 1.5)]; k = (min(c) if modo in ("bi", "bi1") else max(c)) if c else None
     if k is None: return None
     if isinstance(modo, int): k = modo                                         # para antes dos parafusos da outra placa
     corpo = [o - d * (ent + (min(k, saida) - ent) * f) for f in (.35, .5, .65)]; margem = float(trimesh.proximity.signed_distance(m, corpo).min())
     a = np.cross([0, 1, 0] if abs(d[1]) < .9 else [1, 0, 0], d); a /= np.linalg.norm(a)
-    return dict(peca=f"parafuso_{tipo}x{k}", local={"bi": "bicortical", "sub": "subcondral", "uni": "unicortical"}.get(modo, "subcondral"), margem_lateral_mm=round(margem, 1), sobra_ponta_mm=round(float(k - saida), 1), matriz_mm=M4(np.c_[a, np.cross(d, a), d], o))
+    return dict(peca=f"parafuso_{tipo}x{k}", local={"bi": "bicortical", "bi1": "bicortical", "sub": "subcondral", "uni": "unicortical"}.get(modo, "subcondral"), margem_lateral_mm=round(margem, 1), sobra_ponta_mm=round(float(k - saida), 1), matriz_mm=M4(np.c_[a, np.cross(d, a), d], o))
 
 EXT = 15.0                                                               # o punho do atlas está 5 graus fletido: 15 levam a 10 de extensão
 GRAU = 1.0
@@ -140,4 +143,5 @@ def main():
     json.dump(e, open(E, "w"), indent=1, ensure_ascii=False)
 
 
-main()
+if __name__ == "__main__":
+    main()

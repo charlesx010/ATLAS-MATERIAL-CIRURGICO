@@ -2,7 +2,7 @@
 import json, os
 R = os.path.dirname(os.path.abspath(__file__))
 # documentos abertos e lidos nesta fase (os demais links vieram de trecho de busca)
-ABERTAS = ("rch.org.au", "faculty.washington.edu", "wheelessonline.com", "unicat.msf.org", "acumed.net", "lcp-distal-ulna-plate-20", "2009/lcp-wrist-fusion-plate")
+ABERTAS = ("rch.org.au", "faculty.washington.edu", "wheelessonline.com", "unicat.msf.org", "acumed.net", "lcp-distal-ulna-plate-20", "2009/lcp-wrist-fusion-plate", "2009/lcp-superior-anterior-clavicle-35", "2010/35-mm-lcp-superior-clavicle")
 S = {"C": "confirmada", "A": "a_confirmar", "D": "decisao_de_desenho"}
 LCP = "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf"
 F = {
@@ -124,7 +124,17 @@ L4 = {
  "bloqueado_2p0": ("Parafuso bloqueado 2,0 mm", "parafuso_bloqueado_2p0_mm", "parafuso_bloqueado_2p0", [a("núcleo", "1,5 mm"), a("cabeça", "2,75 mm"), a("passo", "0,5 mm")]),
  "bloqueado_2p4": ("Parafuso bloqueado 2,4 mm", "parafuso_bloqueado_2p4_2p7_mm", "parafuso_bloqueado_2p4", [c("comprimentos", "6 a 30 mm", RAD), a("núcleo", "1,8 mm"), a("cabeça", "3,5 mm"), a("passo", "0,6 mm"), k("cor", "dourado", "para diferenciar do 2,7, azul")]),
 }
-L23 = {**{i: (2, "aprovado", *v) for i, v in L2.items()}, **{i: (3, "aprovado", *v) for i, v in L3.items()}, **{i: (4, "aprovado", *v) for i, v in L4.items()}}
+# ---- lote 05: clavícula e ombro
+CSA, CSU = "https://www.aofoundation.org/approved/approvedsolutionsfolder/2009/lcp-superior-anterior-clavicle-35", "https://www.aofoundation.org/approved/approvedsolutionsfolder/2010/35-mm-lcp-superior-clavicle"
+GAN, GAC, ESC = "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Clavicle_Hook_Plate.pdf", "https://www.acumed.net/wp-content/uploads/2021/07/Acumed-EN-Clavicle-Hook-Plating-System-Surgical-Technique-SHD10-10-A.pdf", "https://www.acumed.net/wp-content/uploads/2017/12/Scapula-Plating-System-Brochure.pdf"
+L5 = {
+ "clavicula_superior": ("Placa superior de clavícula: 6, 7 e 8 furos", "placa_superior_de_clavicula", "placa_clavicula_superior", [c("furos", "6, 7 ou 8, direita e esquerda", CSU), c("parafusos", "3,5 mm", CSU), c("desenho", "curva lateral, entalhes entre furos e furo para fio de Kirschner", CSU), a("comprimento", "85, 98 e 111 mm"), a("largura e espessura", "10,8 e 3,3 mm"), mold]),
+ "clavicula_lateral": ("Placa anterossuperior de clavícula com extensão lateral: 3 e 5 furos", "placa_anterossuperior_de_clavicula_com_extensao_lateral", "placa_clavicula_lateral", [c("furos da haste", "3 a 8 com extensão lateral", CSA), c("parafusos", "bloqueados 2,7 na extensão e 3,5 na haste", CSA), a("furos da extensão", "6"), a("largura da extensão", "16,3 mm"), a("espessura", "3,0 mm"), mold]),
+ "clavicula_gancho": ("Placa-gancho de clavícula: ganchos de 12, 15 e 18 mm", "placa_gancho_de_clavicula", "placa_gancho_clavicula", [c("altura do gancho", "12, 15 e 18 mm", GAN), c("furos", "4 a 7, direita e esquerda; modelo com 5", GAN), c("comprimento com 5 furos", "69 mm em outro sistema", GAC), c("largura e espessura", "11,2 e 3,4 mm em outro sistema", GAC), a("avanço do gancho sob o acrômio", "18 mm"), a("diâmetro do gancho", "3,8 mm"), mold]),
+ "escapula": ("Placas de escápula: borda lateral, borda medial, acrômio e glenoide", "placa_de_escapula_e_glenoide", "placa_escapula", [c("furos", "borda lateral 10; borda medial 9 ou 13; acrômio 6 ou 7; glenoide 4", ESC), c("parafusos", "3,5 mm recomendados; 2,7 e 4,0 opcionais", ESC), k("parafusos no modelo", "2,7 mm", "a borda da escápula do atlas é fina"), a("espessura", "2,4 mm"), a("largura", "8,8 mm"), a("espaço entre furos", "9,0 mm na lateral; 9,5 mm na medial"), mold]),
+ "tuberculo_maior": ("Placa curta de tubérculo maior", "placa_de_tuberculo_maior", "placa_tuberculo", [a("existência", "placa de apoio para tubérculo maior, parafusos 4,0 proximais e 3,5 distais", BUS), k("desenho", "5 furos na cabeça, 2 na haste e 6 de sutura", "desenho próprio"), a("comprimento e largura", "54 x 27 mm"), a("espessura", "2,4 mm"), mold]),
+}
+L23 = {**{i: (2, "aprovado", *v) for i, v in L2.items()}, **{i: (3, "aprovado", *v) for i, v in L3.items()}, **{i: (4, "aprovado", *v) for i, v in L4.items()}, **{i: (5, "em_aprovacao", *v) for i, v in L5.items()}}
 for i, (lote, st, n, fam, pre, ms) in L23.items():
     d = dict(id=i, lote=lote, nome_pt=n, familia_catalogo=fam, status=st, aviso="Modelo didático genérico. Não usar para fabricação, planejamento ou implante.", pecas=sorted(p for p in pecas if p.startswith(pre)),
              medidas=[dict(medida=m, valor=v, status=S[s], **({"fonte": f, "leitura": "documento aberto e conferido" if any(x in f for x in ABERTAS) else "trecho de busca"} if s == "C" else {"observacao": f} if f else {})) for m, v, s, f in ms])

@@ -9,10 +9,15 @@ import estudio, materiais_loader as mat
 
 MAO = ["radius", "ulna", "scaphoid", "lunate", "triquetrum", "pisiform", "trapezium", "trapezoid", "capitate", "hamate"] + [f"{n}_metacarpal" for n in ("first", "second", "third", "fourth", "fifth")]
 # cena: (ossos, montagem, direção da câmera, sobra em z nos dois sentidos)
+OMBRO = ["clavicle", "scapula"]
 LOTE_04 = {
     "volar": (MAO, "placa_volar_no_radio", (-.25, -1, .1), .012), "dorsal": (MAO, "placas_dorsais_no_radio", (-.38, 1, .12), .012), "dorsal_t": (MAO, "placa_dorsal_T_no_radio", (-.2, 1, .12), .014),
     "ponte_punho": (MAO, "placa_ponte_no_punho", (-.12, 1, .1), .004), "artrodese": (MAO, "artrodese_do_punho", (-.3, 1, .1), .006), "ulna": (MAO, "placa_gancho_na_ulna", (1, -.35, -.05), .006),
     "encurtamento": (MAO, "encurtamento_da_ulna", (.3, -1, .05), .012),
+    "clav_sup": (OMBRO, "placa_superior_na_clavicula", (.25, -.6, 1), .004), "clav_lat": (OMBRO, "placa_lateral_na_clavicula", (.1, -.5, 1), .004),
+    "gancho": (OMBRO, "placa_gancho_na_clavicula", (-.35, 1, .55), .01), "gancho_lado": (OMBRO, "placa_gancho_na_clavicula", (-.6, -.8, -.45), .01),
+    "escapula": (OMBRO[1:], "placa_lateral_na_escapula", (-.45, 1, .12), .006), "acromio": (OMBRO[1:], "placa_no_acromio", (-.6, .7, .6), .012), "glenoide": (OMBRO[1:], "placa_na_glenoide", (-.75, .75, .1), .016),
+    "tuberculo": (["humerus"], "placa_no_tuberculo_maior", (-1, -.35, .12), .014),
 }
 
 
@@ -51,6 +56,7 @@ def main():
         w = o.modifiers.new("w", "WELD"); w.merge_threshold = 1e-5
         s = o.modifiers.new("s", "SUBSURF"); s.render_levels = s.levels = 2; s.subdivision_type = "CATMULL_CLARK"
     ims = mat.montar("osteossintese_umero_proximal") if q == "umero" else mat.montar({"fibula": "terco_de_tubo_na_fibula", "ponte": "placa_ponte_no_femur", **{k: v[1] for k, v in LOTE_04.items()}}[q]) if q in ("fibula", "ponte", *LOTE_04) else mat.encaixar({"femur": "haste_cefalomedular_curta_240", "patela": "banda_tensao_patela", "sindesmose": "botao_sindesmose"}[q])
+    if q == "escapula": ims += mat.montar("placa_medial_na_escapula")
     if q == "artrodese": mat.posar("punho_em_extensao")
     bpy.context.view_layer.update()
     P = [o.matrix_world @ Vector(c) for o in ims for c in o.bound_box]

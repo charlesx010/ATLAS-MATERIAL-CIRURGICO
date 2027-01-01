@@ -13,7 +13,9 @@ _AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _AQUI)
 from materiais_pbr import aplicar_microdetalhe
 RAIZ = os.path.abspath(os.path.join(_AQUI, "..", ".."))
-LATERALIZADAS = {"placa_umero_proximal_3f", "placa_volar_radio_5x3", "placa_volar_radio_4x3", "placa_volar_radio_longa_4x8", "placa_dorsal_radio_L_3x4", "placa_dorsal_radio_reta_6f", "placa_dorsal_radio_T_3x3"}   # têm desenho direito/esquerdo: a malha é espelhada
+LATERALIZADAS = {"placa_umero_proximal_3f", "placa_volar_radio_5x3", "placa_volar_radio_4x3", "placa_volar_radio_longa_4x8", "placa_dorsal_radio_L_3x4", "placa_dorsal_radio_reta_6f", "placa_dorsal_radio_T_3x3",
+                 "placa_clavicula_superior_6f", "placa_clavicula_superior_7f", "placa_clavicula_superior_8f", "placa_clavicula_lateral_5f", "placa_clavicula_lateral_3f", "placa_gancho_clavicula_12", "placa_gancho_clavicula_15", "placa_gancho_clavicula_18",
+                 "placa_escapula_borda_lateral_10f", "placa_escapula_borda_medial_9f", "placa_escapula_acromio_6f", "placa_escapula_glenoide_4f", "placa_tuberculo_maior"}   # têm desenho direito/esquerdo: a malha é espelhada
 COLECAO = "Implants_Instruments"          # a mesma coleção usada por atlas.import_implant
 
 
