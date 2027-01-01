@@ -40,12 +40,12 @@ placa_reta_bloqueada_4p5_mm_estreita;Placa reta bloqueada 4,5 mm estreita;narrow
 placa_reta_bloqueada_4p5_mm_larga;Placa reta bloqueada 4,5 mm larga;broad 4.5 mm locking plate;trauma;placas_retas;fêmur;6-18 furos;aço, titânio;B;3;aprovado
 placa_de_reconstrucao_3p5_mm;Placa de reconstrução 3,5 mm;3.5 mm reconstruction plate;trauma;placas_retas;pelve, clavícula;4-20 furos, reta e curva;aço, titânio;B;3;aprovado
 placa_onda_e_placa_ponte;Placa-onda e placa-ponte;wave and bridge plate;trauma;placas_retas;fêmur;configurações de montagem;aço;B;3;aprovado
-placa_superior_de_clavicula;Placa superior de clavícula;superior clavicle plate;trauma;placas_membro_superior;clavícula;6-8 furos, D/E;aço, titânio;B;3;em_aprovacao
-placa_anterossuperior_de_clavicula_com_extensao_lateral;Placa anterossuperior de clavícula com extensão lateral;lateral clavicle plate;trauma;placas_membro_superior;clavícula;3-8 furos, D/E;aço, titânio;B;3;em_aprovacao
-placa_gancho_de_clavicula;Placa gancho de clavícula;clavicle hook plate;trauma;placas_membro_superior;acromioclavicular;ganchos 12-18 mm, D/E;aço, titânio;B;3;em_aprovacao
-placa_de_escapula_e_glenoide;Placa de escápula e glenoide;scapula plate;trauma;placas_membro_superior;escápula;borda lateral, espinha;aço, titânio;B;3;em_aprovacao
+placa_superior_de_clavicula;Placa superior de clavícula;superior clavicle plate;trauma;placas_membro_superior;clavícula;6-8 furos, D/E;aço, titânio;B;3;aprovado
+placa_anterossuperior_de_clavicula_com_extensao_lateral;Placa anterossuperior de clavícula com extensão lateral;lateral clavicle plate;trauma;placas_membro_superior;clavícula;3-8 furos, D/E;aço, titânio;B;3;aprovado
+placa_gancho_de_clavicula;Placa gancho de clavícula;clavicle hook plate;trauma;placas_membro_superior;acromioclavicular;ganchos 12-18 mm, D/E;aço, titânio;B;3;aprovado
+placa_de_escapula_e_glenoide;Placa de escápula e glenoide;scapula plate;trauma;placas_membro_superior;escápula;borda lateral, espinha;aço, titânio;B;3;aprovado
 placa_bloqueada_de_umero_proximal;Placa bloqueada de úmero proximal;proximal humerus locking plate;trauma;placas_membro_superior;úmero proximal;3 e 5 furos, longa;aço, titânio;C;3;aprovado
-placa_de_tuberculo_maior;Placa de tubérculo maior;greater tuberosity plate;trauma;placas_membro_superior;úmero proximal;curta;titânio;B;3;em_aprovacao
+placa_de_tuberculo_maior;Placa de tubérculo maior;greater tuberosity plate;trauma;placas_membro_superior;úmero proximal;curta;titânio;B;3;aprovado
 placa_extra_articular_de_umero_distal;Placa extra-articular de úmero distal;extra-articular distal humerus plate;trauma;placas_membro_superior;úmero distal;4-10 furos, D/E;aço, titânio;B;3;planejado
 placa_medial_de_umero_distal;Placa medial de úmero distal;medial distal humerus plate;trauma;placas_membro_superior;úmero distal;3-9 furos;aço, titânio;B;3;planejado
 placa_posterolateral_de_umero_distal;Placa posterolateral de úmero distal;posterolateral distal humerus plate;trauma;placas_membro_superior;úmero distal;3-9 furos, com apoio lateral;aço, titânio;B;3;planejado

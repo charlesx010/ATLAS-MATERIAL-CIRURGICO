@@ -1,6 +1,6 @@
 # Lote 05: clavícula e ombro (Fase 3)
 
-**Situação:** aguardando aprovação. Folha de imagens: `previews/folha_lote_05.jpg`.
+**Situação:** aprovado em 01/01/2027. Só o gancho de 18 mm fica montado no osso. Folha de imagens: `previews/folha_lote_05.jpg`.
 
 - 5 famílias e 13 placas: superior de clavícula (6, 7 e 8 furos), anterossuperior com extensão lateral (3 e 5 furos na haste), gancho (12, 15 e 18 mm), escápula (borda lateral, borda medial, acrômio e glenoide) e tubérculo maior.
 - Todas são moldadas aos ossos do atlas. Na clavícula e na escápula a placa também acompanha a curva do osso no plano (`eixo` em `catalogo/moldes.json`). O gancho é rígido e não segue o molde.

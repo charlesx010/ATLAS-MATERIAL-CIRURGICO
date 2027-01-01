@@ -3,7 +3,7 @@
  "lote": 5,
  "nome_pt": "Placas de escápula: borda lateral, borda medial, acrômio e glenoide",
  "familia_catalogo": "placa_de_escapula_e_glenoide",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_escapula_acromio_6f",

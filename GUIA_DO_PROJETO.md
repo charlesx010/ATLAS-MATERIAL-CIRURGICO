@@ -13,9 +13,9 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 | Lote 02 (fios, cerclagem, hastes elásticas, grampos, botão) | Aprovado. Fase 2 fechada |
 | Lote 03 (placas retas gerais) | Aprovado. Terço de tubo moldado na fíbula, a seu pedido |
 | Lote 04 (rádio distal e punho) | Aprovado, 6 famílias e 13 placas. Guia de corte retirado a seu pedido |
-| Lote 05 (clavícula e ombro) | 5 famílias e 13 placas, **aguardando sua aprovação** |
+| Lote 05 (clavícula e ombro) | Aprovado, 5 famílias e 13 placas |
 | Montagens no osso | Placa de úmero proximal com 12 parafusos, a 8 mm do topo do tubérculo maior; haste cefalomedular no fêmur, toda dentro do osso |
-| Próximo passo | Seu sim no lote 05. Depois: cotovelo, metacarpo e falange |
+| Próximo passo | Lote 06: cotovelo. Depois: metacarpo e falange |
 
 Peças-piloto: parafuso cortical 3,5, parafuso bloqueado 3,5, placa reta bloqueada 3,5 de 7 furos, placa de úmero proximal (tipo PHILOS), haste cefalomedular curta (tipo PFNA) e afastador de Hohmann.
 
@@ -108,7 +108,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 8. Pendências que dependem de você
 
-1. Aprovar ou corrigir o lote 05.
+1. Nenhuma no momento. O lote 06 (cotovelo) está em produção.
 
 ## 9. Estrutura do repositório
 

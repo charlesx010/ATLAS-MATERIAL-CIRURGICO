@@ -3,7 +3,7 @@
  "lote": 5,
  "nome_pt": "Placa anterossuperior de clavícula com extensão lateral: 3 e 5 furos",
  "familia_catalogo": "placa_anterossuperior_de_clavicula_com_extensao_lateral",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_clavicula_lateral_3f",
