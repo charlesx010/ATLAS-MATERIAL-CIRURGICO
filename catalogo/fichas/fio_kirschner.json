@@ -1,0 +1,33 @@
+{
+ "id": "fio_kirschner",
+ "lote": 2,
+ "nome_pt": "Fio de Kirschner 1,0, 1,6, 2,0 e 2,5 mm",
+ "familia_catalogo": "fio_de_kirschner",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "fio_kirschner_1p0x150",
+  "fio_kirschner_1p6x150",
+  "fio_kirschner_2p0x150",
+  "fio_kirschner_2p5x230"
+ ],
+ "medidas": [
+  {
+   "medida": "fio 2,5",
+   "valor": "230 mm, ponta trocarte",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14337",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "fios 1,0, 1,6 e 2,0",
+   "valor": "150 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "ângulo da ponta",
+   "valor": "cerca de 17 graus por face",
+   "status": "a_confirmar"
+  }
+ ]
+}

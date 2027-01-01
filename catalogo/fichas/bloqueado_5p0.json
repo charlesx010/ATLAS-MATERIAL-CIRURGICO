@@ -3,7 +3,7 @@
  "lote": 1,
  "nome_pt": "Parafuso bloqueado 5,0 mm",
  "familia_catalogo": "parafuso_bloqueado_5p0_mm",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "parafuso_bloqueado_5p0x26",

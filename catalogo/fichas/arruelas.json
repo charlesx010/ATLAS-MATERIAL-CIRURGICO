@@ -3,7 +3,7 @@
  "lote": 1,
  "nome_pt": "Arruelas lisas 7, 10 e 13 mm e espiculada 13,5 mm",
  "familia_catalogo": "arruela_lisa_e_espiculada",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "arruela_espiculada_13",

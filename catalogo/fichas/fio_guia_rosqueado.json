@@ -1,0 +1,32 @@
+{
+ "id": "fio_guia_rosqueado",
+ "lote": 2,
+ "nome_pt": "Fio guia rosqueado 1,25, 1,6 e 2,8 mm",
+ "familia_catalogo": "fio_guia_rosqueado",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "fio_guia_rosqueado_1p25x150",
+  "fio_guia_rosqueado_1p6x150",
+  "fio_guia_rosqueado_2p8x300"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetros",
+   "valor": "1,25, 1,6 e 2,8 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/Cannulated_Screws_3_0-4_0-4_5-6_5-7_3mm_Flyer.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos",
+   "valor": "150 e 300 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "rosca da ponta",
+   "valor": "8, 10 e 16 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

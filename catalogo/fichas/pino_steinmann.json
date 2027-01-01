@@ -1,0 +1,27 @@
+{
+ "id": "pino_steinmann",
+ "lote": 2,
+ "nome_pt": "Pino de Steinmann 3, 4 e 5 mm",
+ "familia_catalogo": "pino_de_steinmann",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "pino_steinmann_3p0x230",
+  "pino_steinmann_4p0x210",
+  "pino_steinmann_5p0x200"
+ ],
+ "medidas": [
+  {
+   "medida": "pino 4,0",
+   "valor": "210 mm, ponta trocarte",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14135",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "pinos 3,0 e 5,0",
+   "valor": "230 e 200 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

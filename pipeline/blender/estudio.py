@@ -70,14 +70,16 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     res = op("--res", 1400); preparar((res, int(res * .66)), op("--am", 64))
     grupo = op("--grupo", "").split(",") if "--grupo" in a else []
-    y = 0
+    foco = op("--foco", 0.0) / 1000          # mostra só os últimos N mm, com as pontas alinhadas
+    PLANAS = ("arruela", "cerclagem", "cabo"); y = 0
     for i in grupo:                          # peças deitadas lado a lado, cabeças alinhadas à esquerda
         antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{RAIZ}/modelos/hi/{i}.glb")
         novos = [o for o in bpy.data.objects if o not in antes and o.type == "MESH"]
-        larg = max(o.dimensions.x for o in novos); y -= larg * (.5 if y else 0)
+        grampo, plana = i.startswith("grampo"), i.startswith(PLANAS)
+        larg = max(o.dimensions.z if grampo else o.dimensions.y if plana else o.dimensions.x for o in novos); y -= larg * (.5 if y else 0)
         for o in novos:
-            o.rotation_mode = "XYZ"; o.rotation_euler = (0, 0, 0) if i.startswith("arruela") else (0, math.radians(-90), 0)
-            o.location = (larg / 2 if i.startswith("arruela") else 0, y, 0 if i.startswith("arruela") else larg / 2)
+            o.rotation_mode = "XYZ"; o.rotation_euler = (math.radians(90), 0, 0) if grampo else (0, 0, 0) if plana else (0, math.radians(-90), 0)
+            o.location = (larg / 2, y, 0) if plana or grampo else (-max(o.dimensions.z for o in novos) if foco else 0, y, larg / 2)
         y -= larg * 1.15
     if not grupo: bpy.ops.import_scene.gltf(filepath=f"{RAIZ}/modelos/hi/{pid}.glb")
     bpy.context.view_layer.update()
@@ -85,13 +87,16 @@ def main():
     rot, direcao, folga = POSES.get(pid, ((0, 0, 24), (-.1, -1, .8), 1.1))
     if pid.startswith("haste_cefalo"):      # vista montada, deitada para aproveitar o quadro
         rot, direcao = (0, -78, 12), (0, -1, .42)
-    if grupo: rot, direcao = (0, 0, 0), (-.62, -.62, .62)
+    if grupo: rot, direcao = (0, 0, 0), (.62 if foco else -.62, -.62, .62)
     R = Euler([math.radians(x) for x in rot]).to_matrix().to_4x4()
     for o in obs:
         o.rotation_mode = "XYZ"; o.matrix_world = R @ o.matrix_world
         for m in o.data.materials: aplicar_microdetalhe(m)
     bpy.context.view_layer.update()
     pts = [o.matrix_world @ v.co for o in obs for v in list(o.data.vertices)[::7]]
+    if foco:
+        mx = max(p.x for p in pts) - op("--recuo", 0.0) / 1000; ys, zs = [p.y for p in pts], [p.z for p in pts]
+        pts = [p for p in pts if mx - foco < p.x <= mx] + [Vector((x_, a_, b_)) for x_ in (mx - foco, mx) for a_ in (min(ys), max(ys)) for b_ in (min(zs), max(zs))]
     c = sum(pts, Vector()) / len(pts); T = max((p - c).length for p in pts)
     enquadrar(pts, direcao, folga)
     area(c + Vector((-2.2, -1.2, 3.0)) * T, c, 2.4 * T, 85 * T * T, (1, .97, .92))

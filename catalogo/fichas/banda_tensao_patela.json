@@ -1,0 +1,29 @@
+{
+ "id": "banda_tensao_patela",
+ "lote": 2,
+ "nome_pt": "Banda de tensão da patela montada",
+ "familia_catalogo": "banda_de_tensao_montada",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "banda_tensao_patela"
+ ],
+ "medidas": [
+  {
+   "medida": "fios de Kirschner",
+   "valor": "1,6 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cerclagem",
+   "valor": "1,25 mm em oito",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "caminho dos fios",
+   "valor": "14 mm entre fios, cerclagem rente ao osso",
+   "status": "decisao_de_desenho",
+   "observacao": "medido na patela do atlas"
+  }
+ ]
+}

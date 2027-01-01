@@ -2,7 +2,7 @@
  "id": "afastador_hohmann_18",
  "nome_pt": "Afastador de Hohmann 18 mm",
  "familia_catalogo": "afastador_de_hohmann",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "medidas": [
   {

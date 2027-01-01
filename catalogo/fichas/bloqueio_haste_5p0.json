@@ -3,7 +3,7 @@
  "lote": 1,
  "nome_pt": "Parafuso de bloqueio para haste 5,0 mm",
  "familia_catalogo": "parafuso_de_bloqueio_para_haste",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "parafuso_bloqueio_haste_5p0x30",

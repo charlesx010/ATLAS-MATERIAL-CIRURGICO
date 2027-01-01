@@ -1,0 +1,24 @@
+{
+ "id": "cerclagem",
+ "lote": 2,
+ "nome_pt": "Fio de cerclagem 1,25 mm em laço",
+ "familia_catalogo": "fio_de_cerclagem",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "cerclagem_1p25_laco32"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro",
+   "valor": "1,25 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "laço",
+   "valor": "32 mm internos, 5 voltas de torção",
+   "status": "decisao_de_desenho",
+   "observacao": "exemplo; muda por parâmetro"
+  }
+ ]
+}

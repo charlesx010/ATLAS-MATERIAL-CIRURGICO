@@ -1,6 +1,6 @@
 # Lote 01: parafusos e arruelas (Fase 2)
 
-**Situação:** aguardando aprovação. Folha de imagens: `previews/folha_lote_01.jpg`.
+**Situação:** **aprovado** em 01/01/2027. O bloqueado 2,7 fica azul. Folha de imagens: `previews/folha_lote_01.jpg`.
 
 - 16 famílias de parafusos e arruelas, 22 tipos, em aço ou titânio.
 - Três comprimentos por família, na maioria. Outro tamanho: `python pipeline/geometria/gerar.py hi parafuso_cortical_4p5x52`.

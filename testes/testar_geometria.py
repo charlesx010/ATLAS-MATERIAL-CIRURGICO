@@ -35,7 +35,16 @@ ok(enc["haste_cefalomedular_curta_240"][0]["folga_haste_superficie_mm"] >= 3, "h
 for i in enc["_montagens"]["osteossintese_umero_proximal"][1:]:
     ok(i["peca"] in ids["hi"], f"montagem usa peça inexistente {i['peca']}")
     ok(i["folga_ponta_mm"] >= 4 if i["local"] == "cabeca" else -3 <= i["folga_ponta_mm"] <= 0, f"ponta fora do alvo: {i['peca']} {i['folga_ponta_mm']}")
-ok(5 <= pl["distancia_tuberculo_maior_mm"] <= 8, f"placa a {pl['distancia_tuberculo_maior_mm']} mm do tubérculo maior (alvo 5-8)")
+ok(7.8 <= pl["distancia_tuberculo_maior_mm"] <= 8.8, f"placa a {pl['distancia_tuberculo_maior_mm']} mm do tubérculo maior (alvo 8)")
+b = enc["banda_tensao_patela"][0]
+ok(b["fio_osso_dentro_mm"] <= 0, "cerclagem entra na patela"); ok(b["fio_cruzamento_mm"] >= 1.25, "cerclagem atravessa a si mesma"); ok(min(b["fio_k_dentro_mm"]) >= 25, "fio de Kirschner fora da patela")
+bt = trimesh.load(R + "/modelos/hi/botao_sindesmose.glb"); za = [g.bounds[:, 1] * 1000 for k, g in bt.geometry.items() if "medial" in k][0]
+ok(abs(-za[1] - enc["botao_sindesmose"][0]["vao_mm"]) < .2, f"vão do botão {za} difere do osso {enc['botao_sindesmose'][0]['vao_mm']}")
+import re
+for pid in ids["hi"]:                                                   # o comprimento do nome tem de ser o da peça
+    k = re.fullmatch(r"(?:parafuso|fio|pino|haste_elastica)_.*x(\d+)", pid)
+    if k:
+        e = trimesh.load(f"{R}/modelos/hi/{pid}.glb").extents.max() * 1000; ok(abs(e - int(k[1])) < 1, f"{pid}: mede {e:.1f} mm")
 eixos = []
 for i in enc["_montagens"]["osteossintese_umero_proximal"][1:]:
     M = np.array(i["matriz_mm"]); eixos.append(M[:3, 3] - np.linspace(0, int(i["peca"].split("x")[-1]), 300)[:, None] * M[:3, 2])

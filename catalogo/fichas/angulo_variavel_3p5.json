@@ -1,0 +1,50 @@
+{
+ "id": "angulo_variavel_3p5",
+ "lote": 2,
+ "nome_pt": "Parafuso bloqueado de ângulo variável 3,5 mm",
+ "familia_catalogo": "parafuso_bloqueado_de_angulo_variavel",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_angulo_variavel_3p5x16",
+  "parafuso_angulo_variavel_3p5x28",
+  "parafuso_angulo_variavel_3p5x44"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro e comprimentos",
+   "valor": "3,5 mm; série de 12 a 50 mm",
+   "status": "confirmada",
+   "fonte": "https://www.jnjmedtech.com/system/files/pdf/Inventory%20Control%20Form%20-%20Variable%20Angle%20LCP%C2%AE%20Medial%20Column%20Fusion%20Plating%20System%20%283.5%20mm%29.pdf",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "encaixe",
+   "valor": "estrela T15",
+   "status": "confirmada",
+   "fonte": "https://www.jnjmedtech.com/system/files/pdf/Inventory%20Control%20Form%20-%20Variable%20Angle%20LCP%C2%AE%20Medial%20Column%20Fusion%20Plating%20System%20%283.5%20mm%29.pdf",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "núcleo",
+   "valor": "2,9 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "5,0 mm, esférica e roscada",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "passo",
+   "valor": "0,8 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cor",
+   "valor": "magenta",
+   "status": "decisao_de_desenho",
+   "observacao": "para diferenciar do bloqueado de ângulo fixo"
+  }
+ ]
+}

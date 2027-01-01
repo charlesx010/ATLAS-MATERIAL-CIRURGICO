@@ -1,0 +1,30 @@
+{
+ "id": "fio_oliva",
+ "lote": 2,
+ "nome_pt": "Fio com oliva 1,8 x 400 mm",
+ "familia_catalogo": "fio_com_oliva",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "fio_oliva_1p8x400"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro e comprimento",
+   "valor": "1,8 x 400 mm",
+   "status": "confirmada",
+   "fonte": "https://revmedconnect.com/device/medicalplastic-srl/102107/28033201841765",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "oliva",
+   "valor": "4,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "posição da oliva",
+   "valor": "170 mm da ponta",
+   "status": "a_confirmar"
+  }
+ ]
+}

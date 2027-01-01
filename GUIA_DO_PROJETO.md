@@ -9,9 +9,10 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 | Base técnica (gerar, exportar, fotografar, encaixar, testar) | Pronta |
 | Catálogo | 322 famílias listadas, cada uma com fase |
 | Peças-piloto | Aprovadas; Hohmann refeito a seu pedido |
-| Lote 01 (parafusos e arruelas) | 16 famílias modeladas, **aguardando sua aprovação** |
+| Lote 01 (parafusos e arruelas) | Aprovado |
+| Lote 02 (fios, cerclagem, hastes elásticas, grampos, botão) | 12 famílias modeladas, **aguardando sua aprovação** |
 | Montagens no osso | Placa de úmero proximal com 12 parafusos, a 5,7 mm do topo do tubérculo maior; haste cefalomedular no fêmur, toda dentro do osso |
-| Próximo passo | Seu sim no lote 01. Depois vem o lote 02: fios, cerclagem e demais peças da Fase 2 |
+| Próximo passo | Seu sim no lote 02. Depois começa a Fase 3 |
 
 Peças-piloto: parafuso cortical 3,5, parafuso bloqueado 3,5, placa reta bloqueada 3,5 de 7 furos, placa de úmero proximal (tipo PHILOS), haste cefalomedular curta (tipo PFNA) e afastador de Hohmann.
 
@@ -95,7 +96,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 7. Limites conhecidos
 
-- **Medidas:** 79 têm fonte, 58 estão `a_confirmar` e 5 são decisões de desenho. Cada ficha diz se o documento foi aberto ou se a fonte veio de trecho de busca.
+- **Medidas:** 95 têm fonte, 83 estão `a_confirmar` e 10 são decisões de desenho. Cada ficha diz se o documento foi aberto ou se a fonte veio de trecho de busca.
 - **Atlas completo:** os testes usaram os ossos públicos do atlas. O arquivo principal do Blender ainda não foi testado, por passar do limite do Drive.
 - **Um só esqueleto:** o encaixe vale para os ossos do atlas, não para qualquer paciente.
 - **Conferência de malha:** a placa reta ainda tem 20 triângulos sobrepostos microscópicos, sem efeito visível esperado. O verificador da skill do Blender pode acusar "z-fighting".
@@ -104,8 +105,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 8. Pendências que dependem de você
 
-1. Aprovar ou corrigir o lote 01.
-2. Decidir a altura da placa de úmero: 5,7 mm (atual, dentro da faixa AO) ou 8 mm (manuais Synthes).
+1. Aprovar ou corrigir o lote 02.
 
 ## 9. Estrutura do repositório
 

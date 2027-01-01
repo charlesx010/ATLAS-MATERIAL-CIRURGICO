@@ -372,14 +372,13 @@ Tração esquelética|skeletal traction|fêmur|estribo, peso, férula de Braun|a
 def slug(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower().replace(",", "p")
     return re.sub(r"[^a-z0-9]+", "_", s).strip("_")
-APROVADO = {"parafuso_cortical_3p5_mm", "parafuso_bloqueado_3p5_mm", "placa_reta_bloqueada_3p5_mm", "placa_bloqueada_de_umero_proximal", "haste_cefalomedular_curta"}
-def em_aprovacao():
-    """Famílias com ficha do lote atual ou com revisão pedida."""
+def familias(status):
+    """Famílias com ficha nesse status; o sim do Dr. Charles muda a ficha em gerar_fichas.py."""
     import glob, json
     f = [json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fichas", "*.json"))]
-    return {x["familia_catalogo"] for x in f if x["status"] == "em_aprovacao"}
+    return {x["familia_catalogo"] for x in f if x["status"] == status}
 def main():
-    linhas, EM = [], em_aprovacao()
+    linhas, EM, APROVADO = [], familias("em_aprovacao"), familias("aprovado")
     for area, fam, fase, txt in BLOCOS:
         for l in txt.strip().splitlines():
             n, en, reg, var, mat, cx = [x.strip() for x in l.split("|")]

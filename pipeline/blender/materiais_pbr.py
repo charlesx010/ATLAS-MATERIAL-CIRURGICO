@@ -13,6 +13,8 @@ MATERIAIS = {
     "titanio_magenta":("#9A5A86", 1.0, 0.28, "jateado"),
     "cromo_cobalto":  ("#D9DCDE", 1.0, 0.06, "polido"),
     "titanio_poroso": ("#76736F", 1.0, 0.62, "jateado"),
+    "nitinol":        ("#A9A7A6", 1.0, 0.22, "polido"),
+    "sutura":         ("#3E6FB0", 0.0, 0.62, "liso"),
     "polietileno":    ("#F0EFE8", 0.0, 0.38, "liso"),
     "ceramica":       ("#E9B7B0", 0.0, 0.08, "liso"),
     "peek":           ("#CDB892", 0.0, 0.42, "liso"),

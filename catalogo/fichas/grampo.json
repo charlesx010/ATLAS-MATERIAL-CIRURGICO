@@ -1,0 +1,33 @@
+{
+ "id": "grampo",
+ "lote": 2,
+ "nome_pt": "Grampo de osteossíntese: nitinol 15 x 12 e 20 x 20, aço 18 x 15",
+ "familia_catalogo": "grampo_de_osteossintese",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "grampo_aco_18x15",
+  "grampo_nitinol_15x12",
+  "grampo_nitinol_20x20"
+ ],
+ "medidas": [
+  {
+   "medida": "ponte x perna",
+   "valor": "15 x 12, 18 x 15 e 20 x 20 mm (série em nitinol)",
+   "status": "confirmada",
+   "fonte": "https://www.arthrex.com/resources/LS1-00071-EN/dynanite-product-technique-and-highlights",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "seção",
+   "valor": "1,5 x 1,9 a 1,8 x 2,2 mm",
+   "status": "a_confirmar",
+   "observacao": "uma linha pequena cita 1,5 x 1,2 mm"
+  },
+  {
+   "medida": "convergência das pernas",
+   "valor": "7 graus por perna no nitinol",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id": "epifisiolise_6p5",
+ "lote": 2,
+ "nome_pt": "Parafuso canulado de epifisiólise 6,5 mm",
+ "familia_catalogo": "parafuso_pino_pediatrico_de_epifisiolise",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_epifisiolise_6p5_r16x60",
+  "parafuso_epifisiolise_6p5_r16x75",
+  "parafuso_epifisiolise_6p5_r16x90",
+  "parafuso_epifisiolise_6p5_r32x80"
+ ],
+ "medidas": [
+  {
+   "medida": "rosca",
+   "valor": "16 e 32 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "haste",
+   "valor": "4,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "fio guia",
+   "valor": "2,8 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "8,0 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "sextavado",
+   "valor": "5,0 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "passo",
+   "valor": "2,5 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

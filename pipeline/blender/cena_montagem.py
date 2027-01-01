@@ -1,5 +1,5 @@
 """Render de uma montagem sobre o osso do atlas.
-Uso: python cena_montagem.py <glb_ossos_descompactado> umero|femur <saida.png> [--res 1400] [--am 64]"""
+Uso: python cena_montagem.py <glb_ossos_descompactado> umero|femur|patela|sindesmose <saida.png> [--res 1400] [--am 64]"""
 import os, sys
 import bpy
 from mathutils import Vector
@@ -31,7 +31,7 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     r = op("--res", 1200); estudio.preparar((int(r * .8), r), op("--am", 64)); bpy.context.scene.cycles.transparent_max_bounces = 16
     bpy.ops.import_scene.gltf(filepath=a[0])
-    q = a[1]; alvo = {"umero": ["humerus"], "femur": ["femur"]}[q]
+    q = a[1]; alvo = {"umero": ["humerus"], "femur": ["femur"], "patela": ["patella", "femur", "tibia"], "sindesmose": ["tibia", "fibula", "talus", "calcaneus"]}[q]
     ossos = []
     for o in list(bpy.data.objects):
         if o.type == "MESH":
@@ -41,10 +41,12 @@ def main():
         o.data.materials.clear(); o.data.materials.append(mat_osso(.16 if "--raiox" in a else 1.0)); o.data.shade_smooth()
         w = o.modifiers.new("w", "WELD"); w.merge_threshold = 1e-5
         s = o.modifiers.new("s", "SUBSURF"); s.render_levels = s.levels = 2; s.subdivision_type = "CATMULL_CLARK"
-    ims = mat.montar("osteossintese_umero_proximal") if q == "umero" else mat.encaixar("haste_cefalomedular_curta_240")
+    ims = mat.montar("osteossintese_umero_proximal") if q == "umero" else mat.encaixar({"femur": "haste_cefalomedular_curta_240", "patela": "banda_tensao_patela", "sindesmose": "botao_sindesmose"}[q])
     bpy.context.view_layer.update()
     P = [o.matrix_world @ Vector(c) for o in ims for c in o.bound_box]
     if q == "umero": P += [Vector((.024, -.02, .024)), Vector((-.03, .02, -.11))]; d = (-.80, -.85, .18)
+    elif q == "patela": d = (-.16, -1, .12)
+    elif q == "sindesmose": d = (-.75, -.9, .12); P += [p + Vector((0, 0, s)) for p in P for s in (-.035, .035)]
     else: P += [Vector((.025, 0, .028)), Vector((-.06, 0, 0))]; d = (-.22, -1, .08)
     c = sum(P, Vector()) / len(P); T = max((p - c).length for p in P)
     estudio.enquadrar(P, d, 1.14)

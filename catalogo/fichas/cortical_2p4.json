@@ -3,7 +3,7 @@
  "lote": 1,
  "nome_pt": "Parafuso cortical 2,4 mm",
  "familia_catalogo": "parafuso_cortical_2p4_mm",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "parafuso_cortical_2p4x10",

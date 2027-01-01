@@ -1,0 +1,34 @@
+{
+ "id": "haste_elastica",
+ "lote": 2,
+ "nome_pt": "Haste elástica de titânio 2,0, 3,0 e 4,0 mm",
+ "familia_catalogo": "haste_elastica_ten",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "haste_elastica_2p0x440",
+  "haste_elastica_3p0x440",
+  "haste_elastica_4p0x440"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetros",
+   "valor": "1,5 a 4,0 mm, de 0,5 em 0,5",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2004/elastic-nail-in-titanium-ten-and-steel-sten",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "440 mm (a de 1,5 tem 300 mm)",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2004/elastic-nail-in-titanium-ten-and-steel-sten",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "ponta",
+   "valor": "curva de 32 graus, achatada",
+   "status": "a_confirmar"
+  }
+ ]
+}

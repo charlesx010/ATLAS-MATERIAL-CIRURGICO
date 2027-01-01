@@ -3,7 +3,7 @@
  "lote": 1,
  "nome_pt": "Parafuso canulado 4,0 mm",
  "familia_catalogo": "parafuso_canulado_3p0_3p5_4p0_mm",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "parafuso_canulado_4p0x20",

@@ -3,7 +3,7 @@
  "lote": 1,
  "nome_pt": "Parafuso canulado 4,5 mm",
  "familia_catalogo": "parafuso_canulado_4p5_mm",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "parafuso_canulado_4p5x30",

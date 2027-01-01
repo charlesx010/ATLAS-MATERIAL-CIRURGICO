@@ -19,7 +19,7 @@ def raio(m, o, d):
     return out
 
 
-def quadro_umero(m, az=5.0, z0=14.0, comp=90.0):
+def quadro_umero(m, az=5.0, z0=11.6, comp=90.0):
     """Eixo X = distal ao longo da face lateral; Z = para fora do osso."""
     a = np.radians(az); fora = np.array([-np.cos(a), -np.sin(a), 0])
     zs = np.linspace(z0 - comp, z0 - comp * .6, 12)
@@ -56,7 +56,7 @@ def main():
     g = folgas(0); dz = -g.min() + .1; g = folgas(dz)
     print(f"placa: folga média {g.mean():.2f} mm, máx {g.max():.2f}, mín {g.min():.2f}")
     T = np.eye(4); T[:3, :3] = R; T[:3, 3] = o + R[:, 2] * dz
-    # altura clínica: 5 a 8 mm distal ao topo do tubérculo maior (crista lateral: x < -14, perto do plano da placa)
+    # altura clínica: 8 mm (manual PHILOS: pelo menos 8; AO: 5 a 8) distal ao topo do tubérculo maior (crista lateral: x < -14, perto do plano da placa)
     V = h.vertices; tub = float(V[(V[:, 0] < -14) & (V[:, 2] > -60)][:, 2].max())
     P = np.load(os.path.join(RAIZ, "build/hi/placa_umero_proximal_3f/placa.npz"))["v"] @ T[:3, :3].T + T[:3, 3]
     abaixo = tub - float(P[:, 2].max()); print(f"topo da placa {abaixo:.1f} mm abaixo do topo do tubérculo maior")

@@ -3,7 +3,7 @@
  "lote": 1,
  "nome_pt": "Parafuso canulado 7,3 mm, rosca 16 mm",
  "familia_catalogo": "parafuso_canulado_6p5_7p0_7p3_mm",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "parafuso_canulado_7p3_r16x110",

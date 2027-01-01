@@ -1,0 +1,57 @@
+{
+ "id": "botao_sindesmose",
+ "lote": 2,
+ "nome_pt": "Botão de sindesmose com fio",
+ "familia_catalogo": "botao_de_sindesmose_com_fio",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "botao_sindesmose"
+ ],
+ "medidas": [
+  {
+   "medida": "desenho",
+   "valor": "botão medial oblongo e lateral redondo",
+   "status": "confirmada",
+   "fonte": "https://www.arthrex.com/resources/LT1-00082-EN/syndesmosis-tightrope-xp-implant-system",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "altura",
+   "valor": "15 mm acima da articulação",
+   "status": "confirmada",
+   "fonte": "https://www.arthrex.com/resources/LT1-00082-EN/syndesmosis-tightrope-xp-implant-system",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "botão redondo",
+   "valor": "6,35 mm em um sistema; modelo com 6,5",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/anz/medical-professionals/foot-and-ankle/product/ziptight-fixation-system.html",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "botão oblongo",
+   "valor": "3,4 x 13 mm em sistema para LCA",
+   "status": "confirmada",
+   "fonte": "https://arthrex.com/es/recursos/DOC1-001278-en-US/tightrope-ii-attachable-button-system-abs",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "espessura",
+   "valor": "1,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cordão",
+   "valor": "0,84 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "vão",
+   "valor": "56 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "medido na tíbia e na fíbula do atlas"
+  }
+ ]
+}

@@ -110,7 +110,7 @@ def placa_reta_bloqueada(q, furos=7, larg=11.0, esp=3.3, passo=13.0, material="t
 # Contorno anatômico ajustado ao úmero do open-ortho-atlas (ver a skill encaixe-no-atlas).
 # x=0 é o polo proximal da placa; x cresce para distal. z = afastamento da linha da diáfise.
 UMERO_X = np.array([0, 8, 16, 24, 32, 42, 54, 70, 90, 114.0])
-UMERO_Z = np.array([5.2, 5.4, 4.6, 3.5, 2.4, 1.4, 0.9, 0.5, 0.3, 0.3])
+UMERO_Z = np.array([5.3, 5.2, 4.4, 2.9, 2.0, 1.2, 0.8, 0.4, 0.2, 0.2])
 UMERO_RAIO = np.array([24, 24, 23, 21, 18, 14, 12, 11.5, 11.5, 11.5])
 
 # Furos proximais: (x, y, inclinação em x [graus, + = ponta para proximal], inclinação em y [graus])
@@ -328,7 +328,9 @@ def obter(pid):
     import functools, re
     if pid in PECAS:
         return PECAS[pid]
-    import parafusos
+    import fios, parafusos
+    if fios.obter(pid):
+        return fios.obter(pid)
     if parafusos.obter(pid):
         return parafusos.obter(pid)
     m = re.fullmatch(r"parafuso_(cortical|bloqueado)_3p5x(\d+)", pid)

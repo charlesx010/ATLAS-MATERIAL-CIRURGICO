@@ -42,5 +42,5 @@ for lado in "RL":
 # função original do atlas apontando para a nossa biblioteca
 for pid in mat.listar():
     obs = atlas.load_implant(pid, cache_dir=R + "/modelos/hi")
-    d, _ = caixa(obs); assert .004 < max(d) < .30, (pid, d)
+    d, _ = caixa(obs); assert .004 < max(d) < .46, (pid, d)
 print(f"PASS atlas.load_implant original carregou {len(mat.listar())} peças em metros")

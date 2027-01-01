@@ -32,7 +32,7 @@ F = {
 }
 os.makedirs(R + "/fichas", exist_ok=True)
 for i, (n, fam, cx, ms) in F.items():
-    d = dict(id=i, nome_pt=n, familia_catalogo=fam, status="aprovado" if i != "afastador_hohmann_18" and i != "afastador_hohmann_8" else "em_aprovacao", aviso="Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+    d = dict(id=i, nome_pt=n, familia_catalogo=fam, status="aprovado", aviso="Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
              medidas=[dict(medida=a, valor=b, status=S[c], **({"fonte": f, "leitura": "documento aberto e conferido" if any(k in f for k in ABERTAS) else "trecho de busca"} if f and c == "C" else {"observacao": f} if f else {})) for a, b, c, f in ms])
     if cx: d["caixa_mm"] = cx
     json.dump(d, open(f"{R}/fichas/{i}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -66,11 +66,37 @@ L1 = {
  "bloqueio_haste_5p0": ("Parafuso de bloqueio para haste 5,0 mm", "parafuso_de_bloqueio_para_haste", [a("núcleo", "4,3 mm"), a("cabeça", "7,6 mm"), a("encaixe", "estrela T25"), a("passo", "1,75 mm")]),
  "arruelas": ("Arruelas lisas 7, 10 e 13 mm e espiculada 13,5 mm", "arruela_lisa_e_espiculada", [c("externo x interno", "7,0 x 3,6; 10,0 x 4,6; 13,0 x 6,6 mm", CAN), a("espessura", "1,0 a 1,5 mm"), a("espiculada", "13,5 mm, 10 espículas")]),
 }
+# ---- lote 02: fios, cerclagem, hastes elásticas, grampos, botão e dois parafusos
+AOT = "https://www.aofoundation.org/approved/approvedsolutionsfolder/2004/elastic-nail-in-titanium-ten-and-steel-sten"
+CAB, MSK, MSS = "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/Orthopeadic_Cable_System.pdf", "https://unicat.msf.org/cat/product/14337", "https://unicat.msf.org/cat/product/14135"
+DYN, XP = "https://www.arthrex.com/resources/LS1-00071-EN/dynanite-product-technique-and-highlights", "https://www.arthrex.com/resources/LT1-00082-EN/syndesmosis-tightrope-xp-implant-system"
+ABS, ZIP = "https://arthrex.com/es/recursos/DOC1-001278-en-US/tightrope-ii-attachable-button-system-abs", "https://www.zimmerbiomet.com/anz/medical-professionals/foot-and-ankle/product/ziptight-fixation-system.html"
+OLI = "https://revmedconnect.com/device/medicalplastic-srl/102107/28033201841765"
+VAF = "https://www.jnjmedtech.com/system/files/pdf/Inventory%20Control%20Form%20-%20Variable%20Angle%20LCP%C2%AE%20Medial%20Column%20Fusion%20Plating%20System%20%283.5%20mm%29.pdf"
+k = lambda n, v, o: (n, v, "D", o)
+L2 = {
+ "angulo_variavel_3p5": ("Parafuso bloqueado de ângulo variável 3,5 mm", "parafuso_bloqueado_de_angulo_variavel", "parafuso_angulo_variavel", [c("diâmetro e comprimentos", "3,5 mm; série de 12 a 50 mm", VAF), c("encaixe", "estrela T15", VAF), a("núcleo", "2,9 mm"), a("cabeça", "5,0 mm, esférica e roscada"), a("passo", "0,8 mm"), k("cor", "magenta", "para diferenciar do bloqueado de ângulo fixo")]),
+ "epifisiolise_6p5": ("Parafuso canulado de epifisiólise 6,5 mm", "parafuso_pino_pediatrico_de_epifisiolise", "parafuso_epifisiolise", [a("rosca", "16 e 32 mm"), a("haste", "4,5 mm"), a("fio guia", "2,8 mm"), a("cabeça", "8,0 mm"), a("sextavado", "5,0 mm"), a("passo", "2,5 mm")]),
+ "fio_kirschner": ("Fio de Kirschner 1,0, 1,6, 2,0 e 2,5 mm", "fio_de_kirschner", "fio_kirschner", [c("fio 2,5", "230 mm, ponta trocarte", MSK), a("fios 1,0, 1,6 e 2,0", "150 mm"), a("ângulo da ponta", "cerca de 17 graus por face")]),
+ "fio_guia_rosqueado": ("Fio guia rosqueado 1,25, 1,6 e 2,8 mm", "fio_guia_rosqueado", "fio_guia", [c("diâmetros", "1,25, 1,6 e 2,8 mm", CAN), a("comprimentos", "150 e 300 mm"), a("rosca da ponta", "8, 10 e 16 mm")]),
+ "fio_oliva": ("Fio com oliva 1,8 x 400 mm", "fio_com_oliva", "fio_oliva", [c("diâmetro e comprimento", "1,8 x 400 mm", OLI), a("oliva", "4,5 mm"), a("posição da oliva", "170 mm da ponta")]),
+ "pino_steinmann": ("Pino de Steinmann 3, 4 e 5 mm", "pino_de_steinmann", "pino_steinmann", [c("pino 4,0", "210 mm, ponta trocarte", MSS), a("pinos 3,0 e 5,0", "230 e 200 mm")]),
+ "haste_elastica": ("Haste elástica de titânio 2,0, 3,0 e 4,0 mm", "haste_elastica_ten", "haste_elastica", [c("diâmetros", "1,5 a 4,0 mm, de 0,5 em 0,5", AOT), c("comprimento", "440 mm (a de 1,5 tem 300 mm)", AOT), a("ponta", "curva de 32 graus, achatada")]),
+ "cerclagem": ("Fio de cerclagem 1,25 mm em laço", "fio_de_cerclagem", "cerclagem", [a("diâmetro", "1,25 mm"), k("laço", "32 mm internos, 5 voltas de torção", "exemplo; muda por parâmetro")]),
+ "cabo_cerclagem": ("Cabo de cerclagem 1,7 mm com trava", "cabo_de_cerclagem_com_trava", "cabo_cerclagem", [c("diâmetro", "1,7 mm (existe também 1,0)", CAB), c("trama", "8 feixes de 7 fios em volta de um central de 19", CAB), c("material do cabo", "liga de cromo-cobalto", CAB), a("trava", "9,5 x 5,3 x 3,6 mm"), k("laço", "34 mm internos", "exemplo; muda por parâmetro")]),
+ "grampo": ("Grampo de osteossíntese: nitinol 15 x 12 e 20 x 20, aço 18 x 15", "grampo_de_osteossintese", "grampo", [c("ponte x perna", "15 x 12, 18 x 15 e 20 x 20 mm (série em nitinol)", DYN), a("seção", "1,5 x 1,9 a 1,8 x 2,2 mm", "uma linha pequena cita 1,5 x 1,2 mm"), a("convergência das pernas", "7 graus por perna no nitinol")]),
+ "botao_sindesmose": ("Botão de sindesmose com fio", "botao_de_sindesmose_com_fio", "botao", [c("desenho", "botão medial oblongo e lateral redondo", XP), c("altura", "15 mm acima da articulação", XP), c("botão redondo", "6,35 mm em um sistema; modelo com 6,5", ZIP), c("botão oblongo", "3,4 x 13 mm em sistema para LCA", ABS), a("espessura", "1,5 mm"), a("cordão", "0,84 mm"), k("vão", "56 mm", "medido na tíbia e na fíbula do atlas")]),
+ "banda_tensao_patela": ("Banda de tensão da patela montada", "banda_de_tensao_montada", "banda_tensao", [a("fios de Kirschner", "1,6 mm"), a("cerclagem", "1,25 mm em oito"), k("caminho dos fios", "14 mm entre fios, cerclagem rente ao osso", "medido na patela do atlas")]),
+}
 import glob
 pecas = [os.path.basename(p)[:-4] for p in glob.glob(R + "/../modelos/hi/*.glb")]
 for i, (n, fam, ms) in L1.items():
-    d = dict(id=i, lote=1, nome_pt=n, familia_catalogo=fam, status="em_aprovacao", aviso="Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+    d = dict(id=i, lote=1, nome_pt=n, familia_catalogo=fam, status="aprovado", aviso="Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
              pecas=sorted(p for p in pecas if p.startswith("arruela_" if i == "arruelas" else f"parafuso_{i}x")),
              medidas=[dict(medida=m, valor=v, status=S[k], **({"fonte": f, "leitura": "documento aberto e conferido" if any(x in f for x in ABERTAS) else "trecho de busca"} if k == "C" else {"observacao": f} if f else {})) for m, v, k, f in ms])
     json.dump(d, open(f"{R}/fichas/{i}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-ms = [m for v in F.values() for m in v[3]] + [m for v in L1.values() for m in v[2]]; print(len(ms), {k: sum(m[2] == k for m in ms) for k in S})
+for i, (n, fam, pre, ms) in L2.items():
+    d = dict(id=i, lote=2, nome_pt=n, familia_catalogo=fam, status="em_aprovacao", aviso="Modelo didático genérico. Não usar para fabricação, planejamento ou implante.", pecas=sorted(p for p in pecas if p.startswith(pre)),
+             medidas=[dict(medida=m, valor=v, status=S[s], **({"fonte": f, "leitura": "documento aberto e conferido" if any(x in f for x in ABERTAS) else "trecho de busca"} if s == "C" else {"observacao": f} if f else {})) for m, v, s, f in ms])
+    json.dump(d, open(f"{R}/fichas/{i}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ms = [m for v in L2.values() for m in v[3]] + [m for v in F.values() for m in v[3]] + [m for v in L1.values() for m in v[2]]; print(len(ms), {k: sum(m[2] == k for m in ms) for k in S})

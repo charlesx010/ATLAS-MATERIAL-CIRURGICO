@@ -1,0 +1,45 @@
+{
+ "id": "cabo_cerclagem",
+ "lote": 2,
+ "nome_pt": "Cabo de cerclagem 1,7 mm com trava",
+ "familia_catalogo": "cabo_de_cerclagem_com_trava",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "cabo_cerclagem_1p7_laco34"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro",
+   "valor": "1,7 mm (existe também 1,0)",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/Orthopeadic_Cable_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "trama",
+   "valor": "8 feixes de 7 fios em volta de um central de 19",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/Orthopeadic_Cable_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "material do cabo",
+   "valor": "liga de cromo-cobalto",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/Orthopeadic_Cable_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "trava",
+   "valor": "9,5 x 5,3 x 3,6 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "laço",
+   "valor": "34 mm internos",
+   "status": "decisao_de_desenho",
+   "observacao": "exemplo; muda por parâmetro"
+  }
+ ]
+}
