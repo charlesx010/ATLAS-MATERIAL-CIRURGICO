@@ -3,7 +3,7 @@
  "lote": 2,
  "nome_pt": "Haste elástica de titânio 2,0, 3,0 e 4,0 mm",
  "familia_catalogo": "haste_elastica_ten",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "haste_elastica_2p0x440",

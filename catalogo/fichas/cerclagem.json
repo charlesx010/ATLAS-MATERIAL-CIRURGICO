@@ -3,7 +3,7 @@
  "lote": 2,
  "nome_pt": "Fio de cerclagem 1,25 mm em laço",
  "familia_catalogo": "fio_de_cerclagem",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "cerclagem_1p25_laco32"

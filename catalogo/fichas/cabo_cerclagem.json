@@ -3,7 +3,7 @@
  "lote": 2,
  "nome_pt": "Cabo de cerclagem 1,7 mm com trava",
  "familia_catalogo": "cabo_de_cerclagem_com_trava",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "cabo_cerclagem_1p7_laco34"

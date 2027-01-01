@@ -3,7 +3,7 @@
  "lote": 2,
  "nome_pt": "Grampo de osteossíntese: nitinol 15 x 12 e 20 x 20, aço 18 x 15",
  "familia_catalogo": "grampo_de_osteossintese",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "grampo_aco_18x15",

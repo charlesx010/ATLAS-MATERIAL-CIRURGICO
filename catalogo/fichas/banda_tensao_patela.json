@@ -3,7 +3,7 @@
  "lote": 2,
  "nome_pt": "Banda de tensão da patela montada",
  "familia_catalogo": "banda_de_tensao_montada",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "banda_tensao_patela"

@@ -3,7 +3,7 @@
  "lote": 2,
  "nome_pt": "Botão de sindesmose com fio",
  "familia_catalogo": "botao_de_sindesmose_com_fio",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "botao_sindesmose"

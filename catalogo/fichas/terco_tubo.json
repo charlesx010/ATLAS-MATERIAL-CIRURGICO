@@ -1,0 +1,41 @@
+{
+ "id": "terco_tubo",
+ "lote": 3,
+ "nome_pt": "Placa um terço de tubo 3,5 mm",
+ "familia_catalogo": "placa_um_terco_de_tubo",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_terco_tubo_3p5_6f",
+  "placa_terco_tubo_3p5_8f",
+  "placa_terco_tubo_bloqueada_3p5_7f"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura e largura",
+   "valor": "1 e 9 mm",
+   "status": "confirmada",
+   "fonte": "https://www.wheelessonline.com/orthopaedics/one-third-tubular-plates/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "série convencional",
+   "valor": "2 a 12 furos, 25 a 145 mm (12 mm por furo)",
+   "status": "confirmada",
+   "fonte": "https://www.wheelessonline.com/orthopaedics/one-third-tubular-plates/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "bloqueada com 7 furos",
+   "valor": "81 mm, com colar",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "raio da curva",
+   "valor": "5,5 mm por fora",
+   "status": "a_confirmar"
+  }
+ ]
+}

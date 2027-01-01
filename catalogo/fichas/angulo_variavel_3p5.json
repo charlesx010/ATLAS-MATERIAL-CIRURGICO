@@ -3,7 +3,7 @@
  "lote": 2,
  "nome_pt": "Parafuso bloqueado de ângulo variável 3,5 mm",
  "familia_catalogo": "parafuso_bloqueado_de_angulo_variavel",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "parafuso_angulo_variavel_3p5x16",

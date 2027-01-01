@@ -11,7 +11,7 @@ parafuso_maleolar_4p5_mm;Parafuso maleolar 4,5 mm;4.5 mm malleolar screw;trauma;
 parafuso_bloqueado_2p4_2p7_mm;Parafuso bloqueado 2,4/2,7 mm;2.4/2.7 mm locking screw;trauma;parafusos;punho, pé;8-60 mm;aço, titânio;A;2;aprovado
 parafuso_bloqueado_3p5_mm;Parafuso bloqueado 3,5 mm;3.5 mm locking screw;trauma;parafusos;geral;10-95 mm;aço, titânio;A;2;aprovado
 parafuso_bloqueado_5p0_mm;Parafuso bloqueado 5,0 mm;5.0 mm locking screw;trauma;parafusos;fêmur, tíbia;14-120 mm;aço, titânio;A;2;aprovado
-parafuso_bloqueado_de_angulo_variavel;Parafuso bloqueado de ângulo variável;variable-angle locking screw;trauma;parafusos;periarticular;2,4 / 2,7 / 3,5 / 5,0 mm;aço, titânio;B;2;em_aprovacao
+parafuso_bloqueado_de_angulo_variavel;Parafuso bloqueado de ângulo variável;variable-angle locking screw;trauma;parafusos;periarticular;2,4 / 2,7 / 3,5 / 5,0 mm;aço, titânio;B;2;aprovado
 parafuso_bloqueado_periprotetico;Parafuso bloqueado periprotético;periprosthetic locking screw;trauma;parafusos;fêmur;8-18 mm, ponta romba;aço, titânio;A;2;aprovado
 parafuso_canulado_3p0_3p5_4p0_mm;Parafuso canulado 3,0/3,5/4,0 mm;small cannulated screw;trauma;parafusos;escafoide, maléolo, pé;10-70 mm;aço, titânio;A;2;aprovado
 parafuso_canulado_4p5_mm;Parafuso canulado 4,5 mm;4.5 mm cannulated screw;trauma;parafusos;tornozelo, tálus;20-80 mm;aço, titânio;A;2;aprovado
@@ -19,26 +19,26 @@ parafuso_canulado_6p5_7p0_7p3_mm;Parafuso canulado 6,5/7,0/7,3 mm;large cannulat
 parafuso_de_compressao_sem_cabeca;Parafuso de compressão sem cabeça;headless compression screw;trauma;parafusos;escafoide, falanges, cabeça do rádio;2,0-7,5 mm;titânio;B;2;aprovado
 parafuso_de_bloqueio_para_haste;Parafuso de bloqueio para haste;interlocking bolt;trauma;parafusos;fêmur, tíbia, úmero;4,0 / 5,0 / 6,0 mm;titânio;A;2;aprovado
 arruela_lisa_e_espiculada;Arruela lisa e espiculada;plain and spiked washer;trauma;parafusos;geral;7 / 13 / 16 mm;aço, titânio;A;2;aprovado
-parafuso_pino_pediatrico_de_epifisiolise;Parafuso-pino pediátrico de epifisiólise;SCFE screw;trauma;parafusos;quadril pediátrico;rosca 16 e 32 mm;aço, titânio;A;2;em_aprovacao
-fio_de_kirschner;Fio de Kirschner;Kirschner wire;trauma;fios_e_cerclagem;geral;"0,8-3,0 mm; 150 e 310 mm; liso e rosqueado";aço;A;2;em_aprovacao
-fio_guia_rosqueado;Fio guia rosqueado;threaded guide wire;trauma;fios_e_cerclagem;geral;1,1-3,2 mm;aço;A;2;em_aprovacao
-fio_com_oliva;Fio com oliva;olive wire;trauma;fios_e_cerclagem;fixador circular;1,5 e 1,8 mm;aço;A;2;em_aprovacao
-pino_de_steinmann;Pino de Steinmann;Steinmann pin;trauma;fios_e_cerclagem;tração, fêmur;3,0-5,0 mm;aço;A;2;em_aprovacao
-fio_de_cerclagem;Fio de cerclagem;cerclage wire;trauma;fios_e_cerclagem;patela, olécrano, fêmur;0,8-1,5 mm;aço;B;2;em_aprovacao
-cabo_de_cerclagem_com_trava;Cabo de cerclagem com trava;cerclage cable with crimp;trauma;fios_e_cerclagem;fêmur periprotético;1,0 e 1,7 mm;cromo-cobalto, aço;B;2;em_aprovacao
-banda_de_tensao_montada;Banda de tensão montada;tension band construct;trauma;fios_e_cerclagem;patela, olécrano;K + cerclagem em oito;aço;B;2;em_aprovacao
-botao_de_sindesmose_com_fio;Botão de sindesmose com fio;suture button for syndesmosis;trauma;fios_e_cerclagem;tornozelo;1 e 2 botões;titânio, polietileno;B;2;em_aprovacao
-haste_elastica_ten;Haste elástica (TEN);elastic stable intramedullary nail;trauma;fios_e_cerclagem;pediatria;1,5-4,0 mm;titânio;A;2;em_aprovacao
-grampo_de_osteossintese;Grampo de osteossíntese;bone staple;trauma;fios_e_cerclagem;pé, joelho pediátrico;8-25 mm, inclui nitinol;aço, nitinol;A;2;em_aprovacao
-placa_de_minifragmentos_1p5_2p0_mm;Placa de minifragmentos 1,5/2,0 mm;mini-fragment plate;trauma;placas_retas;mão, pé;reta, T, L, Y, condilar;aço, titânio;B;3;planejado
-placa_um_terco_de_tubo;Placa um terço de tubo;one-third tubular plate;trauma;placas_retas;fíbula, ulna;3-12 furos, convencional e bloqueada;aço, titânio;A;3;planejado
-placa_dcp_3p5_mm;Placa DCP 3,5 mm;3.5 mm dynamic compression plate;trauma;placas_retas;antebraço;4-12 furos;aço;A;3;planejado
-placa_de_baixo_contato_3p5_mm;Placa de baixo contato 3,5 mm;3.5 mm limited-contact plate;trauma;placas_retas;antebraço, clavícula;4-14 furos;aço, titânio;B;3;planejado
+parafuso_pino_pediatrico_de_epifisiolise;Parafuso-pino pediátrico de epifisiólise;SCFE screw;trauma;parafusos;quadril pediátrico;rosca 16 e 32 mm;aço, titânio;A;2;aprovado
+fio_de_kirschner;Fio de Kirschner;Kirschner wire;trauma;fios_e_cerclagem;geral;"0,8-3,0 mm; 150 e 310 mm; liso e rosqueado";aço;A;2;aprovado
+fio_guia_rosqueado;Fio guia rosqueado;threaded guide wire;trauma;fios_e_cerclagem;geral;1,1-3,2 mm;aço;A;2;aprovado
+fio_com_oliva;Fio com oliva;olive wire;trauma;fios_e_cerclagem;fixador circular;1,5 e 1,8 mm;aço;A;2;aprovado
+pino_de_steinmann;Pino de Steinmann;Steinmann pin;trauma;fios_e_cerclagem;tração, fêmur;3,0-5,0 mm;aço;A;2;aprovado
+fio_de_cerclagem;Fio de cerclagem;cerclage wire;trauma;fios_e_cerclagem;patela, olécrano, fêmur;0,8-1,5 mm;aço;B;2;aprovado
+cabo_de_cerclagem_com_trava;Cabo de cerclagem com trava;cerclage cable with crimp;trauma;fios_e_cerclagem;fêmur periprotético;1,0 e 1,7 mm;cromo-cobalto, aço;B;2;aprovado
+banda_de_tensao_montada;Banda de tensão montada;tension band construct;trauma;fios_e_cerclagem;patela, olécrano;K + cerclagem em oito;aço;B;2;aprovado
+botao_de_sindesmose_com_fio;Botão de sindesmose com fio;suture button for syndesmosis;trauma;fios_e_cerclagem;tornozelo;1 e 2 botões;titânio, polietileno;B;2;aprovado
+haste_elastica_ten;Haste elástica (TEN);elastic stable intramedullary nail;trauma;fios_e_cerclagem;pediatria;1,5-4,0 mm;titânio;A;2;aprovado
+grampo_de_osteossintese;Grampo de osteossíntese;bone staple;trauma;fios_e_cerclagem;pé, joelho pediátrico;8-25 mm, inclui nitinol;aço, nitinol;A;2;aprovado
+placa_de_minifragmentos_1p5_2p0_mm;Placa de minifragmentos 1,5/2,0 mm;mini-fragment plate;trauma;placas_retas;mão, pé;reta, T, L, Y, condilar;aço, titânio;B;3;em_aprovacao
+placa_um_terco_de_tubo;Placa um terço de tubo;one-third tubular plate;trauma;placas_retas;fíbula, ulna;3-12 furos, convencional e bloqueada;aço, titânio;A;3;em_aprovacao
+placa_dcp_3p5_mm;Placa DCP 3,5 mm;3.5 mm dynamic compression plate;trauma;placas_retas;antebraço;4-12 furos;aço;A;3;em_aprovacao
+placa_de_baixo_contato_3p5_mm;Placa de baixo contato 3,5 mm;3.5 mm limited-contact plate;trauma;placas_retas;antebraço, clavícula;4-14 furos;aço, titânio;B;3;em_aprovacao
 placa_reta_bloqueada_3p5_mm;Placa reta bloqueada 3,5 mm;3.5 mm locking compression plate;trauma;placas_retas;antebraço, úmero;4-16 furos;aço, titânio;B;3;aprovado
-placa_reta_bloqueada_4p5_mm_estreita;Placa reta bloqueada 4,5 mm estreita;narrow 4.5 mm locking plate;trauma;placas_retas;tíbia, úmero;4-16 furos;aço, titânio;B;3;planejado
-placa_reta_bloqueada_4p5_mm_larga;Placa reta bloqueada 4,5 mm larga;broad 4.5 mm locking plate;trauma;placas_retas;fêmur;6-18 furos;aço, titânio;B;3;planejado
-placa_de_reconstrucao_3p5_mm;Placa de reconstrução 3,5 mm;3.5 mm reconstruction plate;trauma;placas_retas;pelve, clavícula;4-20 furos, reta e curva;aço, titânio;B;3;planejado
-placa_onda_e_placa_ponte;Placa-onda e placa-ponte;wave and bridge plate;trauma;placas_retas;fêmur;configurações de montagem;aço;B;3;planejado
+placa_reta_bloqueada_4p5_mm_estreita;Placa reta bloqueada 4,5 mm estreita;narrow 4.5 mm locking plate;trauma;placas_retas;tíbia, úmero;4-16 furos;aço, titânio;B;3;em_aprovacao
+placa_reta_bloqueada_4p5_mm_larga;Placa reta bloqueada 4,5 mm larga;broad 4.5 mm locking plate;trauma;placas_retas;fêmur;6-18 furos;aço, titânio;B;3;em_aprovacao
+placa_de_reconstrucao_3p5_mm;Placa de reconstrução 3,5 mm;3.5 mm reconstruction plate;trauma;placas_retas;pelve, clavícula;4-20 furos, reta e curva;aço, titânio;B;3;em_aprovacao
+placa_onda_e_placa_ponte;Placa-onda e placa-ponte;wave and bridge plate;trauma;placas_retas;fêmur;configurações de montagem;aço;B;3;em_aprovacao
 placa_superior_de_clavicula;Placa superior de clavícula;superior clavicle plate;trauma;placas_membro_superior;clavícula;6-8 furos, D/E;aço, titânio;B;3;planejado
 placa_anterossuperior_de_clavicula_com_extensao_lateral;Placa anterossuperior de clavícula com extensão lateral;lateral clavicle plate;trauma;placas_membro_superior;clavícula;3-8 furos, D/E;aço, titânio;B;3;planejado
 placa_gancho_de_clavicula;Placa gancho de clavícula;clavicle hook plate;trauma;placas_membro_superior;acromioclavicular;ganchos 12-18 mm, D/E;aço, titânio;B;3;planejado

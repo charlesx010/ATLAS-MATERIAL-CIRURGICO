@@ -1,0 +1,45 @@
+{
+ "id": "reconstrucao_3p5",
+ "lote": 3,
+ "nome_pt": "Placa de reconstrução 3,5 mm, reta e curva",
+ "familia_catalogo": "placa_de_reconstrucao_3p5_mm",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_reconstrucao_3p5_8f",
+  "placa_reconstrucao_curva_3p5_10f"
+ ],
+ "medidas": [
+  {
+   "medida": "largura e espessura",
+   "valor": "10 e 2,8 mm",
+   "status": "confirmada",
+   "fonte": "https://www.wheelessonline.com/bones/humerus/reconstruction-plates-3-5-mm/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espaço entre furos",
+   "valor": "12 mm na reta",
+   "status": "confirmada",
+   "fonte": "https://www.wheelessonline.com/bones/humerus/reconstruction-plates-3-5-mm/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "curva bloqueada com 10 furos",
+   "valor": "129 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "raio da curva",
+   "valor": "98 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "entalhe",
+   "valor": "2 mm de cada lado",
+   "status": "a_confirmar"
+  }
+ ]
+}

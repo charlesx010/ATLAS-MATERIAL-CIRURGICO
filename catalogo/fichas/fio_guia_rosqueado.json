@@ -3,7 +3,7 @@
  "lote": 2,
  "nome_pt": "Fio guia rosqueado 1,25, 1,6 e 2,8 mm",
  "familia_catalogo": "fio_guia_rosqueado",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "fio_guia_rosqueado_1p25x150",

@@ -1,0 +1,31 @@
+{
+ "id": "onda_4p5",
+ "lote": 3,
+ "nome_pt": "Placa em onda 4,5 mm, 12 furos",
+ "familia_catalogo": "placa_onda_e_placa_ponte",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_onda_4p5_12f"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento antes de dobrar",
+   "valor": "224 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "altura da onda",
+   "valor": "8 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "placa-ponte",
+   "valor": "montagem com a placa larga de 14 furos no fêmur",
+   "status": "decisao_de_desenho",
+   "observacao": "parafusos só nas pontas"
+  }
+ ]
+}

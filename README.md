@@ -2,7 +2,7 @@
 
 Biblioteca 3D de implantes e instrumentais ortopédicos, genérica e realista, feita para encaixar no [open-ortho-atlas](https://github.com/charlesx010/open-ortho-atlas).
 
-**Situação:** piloto e lote 01 aprovados; lote 02 (fios, cerclagem, hastes elásticas, grampos e botão) aguardando aprovação. Catálogo com 322 famílias planejadas.
+**Situação:** Fases 1 e 2 aprovadas; lote 03 (placas retas gerais) aguardando aprovação. Catálogo com 322 famílias planejadas.
 
 ![Placa de úmero proximal montada no osso do atlas](previews/montagem_umero_proximal.png)
 

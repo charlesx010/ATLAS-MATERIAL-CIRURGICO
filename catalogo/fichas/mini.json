@@ -1,0 +1,45 @@
+{
+ "id": "mini",
+ "lote": 3,
+ "nome_pt": "Placas de minifragmentos 1,5 e 2,0 mm",
+ "familia_catalogo": "placa_de_minifragmentos_1p5_2p0_mm",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_mini_1p5_T",
+  "placa_mini_1p5_reta_6f",
+  "placa_mini_2p0_L",
+  "placa_mini_2p0_Y",
+  "placa_mini_2p0_condilar",
+  "placa_mini_2p0_reta_6f"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura da 2,0",
+   "valor": "1,2 mm",
+   "status": "confirmada",
+   "fonte": "https://www.arthrex.com/foot-ankle/mini-fragment-system-20-24-27",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "espessura da 1,5",
+   "valor": "0,8 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espaço entre furos",
+   "valor": "5,0 e 6,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura",
+   "valor": "4,3 e 5,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "pino da condilar",
+   "valor": "1,9 x 13 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

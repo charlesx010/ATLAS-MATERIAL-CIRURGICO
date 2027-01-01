@@ -1,0 +1,34 @@
+{
+ "id": "baixo_contato_3p5",
+ "lote": 3,
+ "nome_pt": "Placa de baixo contato 3,5 mm",
+ "familia_catalogo": "placa_de_baixo_contato_3p5_mm",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_baixo_contato_3p5_8f"
+ ],
+ "medidas": [
+  {
+   "medida": "largura e espessura",
+   "valor": "11 e 4,0 mm",
+   "status": "confirmada",
+   "fonte": "https://www.wheelessonline.com/bones/humerus/dynamic-compression-plates-dcp-3-5-mm/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espaço entre furos",
+   "valor": "13 mm",
+   "status": "confirmada",
+   "fonte": "https://www.wheelessonline.com/bones/humerus/dynamic-compression-plates-dcp-3-5-mm/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento com 8 furos",
+   "valor": "103 mm (série de 4 a 12 furos, 51 a 155 mm)",
+   "status": "confirmada",
+   "fonte": "https://www.wheelessonline.com/bones/humerus/dynamic-compression-plates-dcp-3-5-mm/",
+   "leitura": "documento aberto e conferido"
+  }
+ ]
+}

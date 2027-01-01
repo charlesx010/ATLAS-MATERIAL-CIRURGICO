@@ -13,6 +13,7 @@ Biblioteca 3D genérica de implantes e instrumentais, compatível com o `open-or
 - Parafusos: cortical e esponjoso em aço; bloqueados em titânio colorido. Três comprimentos por tipo.
 - Hohmann: cabo reto e plano, como nas caixas de fragmentos.
 - Lote 01 aprovado em 01/01/2027. Bloqueado 2,7 fica azul. Placa de úmero a 8 mm do tubérculo maior.
+- Lote 02 aprovado em 01/01/2027. Epifisiólise 6,5 mantida, com medidas a confirmar. Fase 3 começa pelas placas retas gerais.
 - Referências: fontes públicas, inclusive sites de fabricantes e lojas.
 
 ## Regras
@@ -28,7 +29,7 @@ Dois ambientes Python 3.11: geometria (`requirements-geometria.txt`) e Blender 4
 python pipeline/geometria/gerar.py hi|web [id ...]      # malhas em build/
 python pipeline/blender/exportar_glb.py hi|web [id ...] # GLB em modelos/
 python pipeline/blender/estudio.py <id>                 # foto em previews/
-python pipeline/geometria/encaixar.py <pasta npz>; python pipeline/geometria/encaixar_fios.py <pasta npz>
+python pipeline/geometria/encaixar.py <pasta npz>; python pipeline/geometria/encaixar_fios.py <pasta npz>; python pipeline/geometria/encaixar_placas.py <pasta npz>
 python testes/testar_geometria.py
 python testes/testar_ponte_atlas.py <open-ortho-atlas> <ossos.glb>
 python catalogo/gerar_catalogo.py; python catalogo/gerar_fichas.py

@@ -71,7 +71,7 @@ def main():
     res = op("--res", 1400); preparar((res, int(res * .66)), op("--am", 64))
     grupo = op("--grupo", "").split(",") if "--grupo" in a else []
     foco = op("--foco", 0.0) / 1000          # mostra só os últimos N mm, com as pontas alinhadas
-    PLANAS = ("arruela", "cerclagem", "cabo"); y = 0
+    PLANAS = ("placa", "arruela", "cerclagem", "cabo"); y = 0
     for i in grupo:                          # peças deitadas lado a lado, cabeças alinhadas à esquerda
         antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{RAIZ}/modelos/hi/{i}.glb")
         novos = [o for o in bpy.data.objects if o not in antes and o.type == "MESH"]
@@ -88,6 +88,7 @@ def main():
     if pid.startswith("haste_cefalo"):      # vista montada, deitada para aproveitar o quadro
         rot, direcao = (0, -78, 12), (0, -1, .42)
     if grupo: rot, direcao = (0, 0, 0), (.62 if foco else -.62, -.62, .62)
+    if grupo and grupo[0].startswith("placa"): direcao = (-.30, -1, 1.05)
     R = Euler([math.radians(x) for x in rot]).to_matrix().to_4x4()
     for o in obs:
         o.rotation_mode = "XYZ"; o.matrix_world = R @ o.matrix_world

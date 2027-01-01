@@ -95,8 +95,23 @@ for i, (n, fam, ms) in L1.items():
              pecas=sorted(p for p in pecas if p.startswith("arruela_" if i == "arruelas" else f"parafuso_{i}x")),
              medidas=[dict(medida=m, valor=v, status=S[k], **({"fonte": f, "leitura": "documento aberto e conferido" if any(x in f for x in ABERTAS) else "trecho de busca"} if k == "C" else {"observacao": f} if f else {})) for m, v, k, f in ms])
     json.dump(d, open(f"{R}/fichas/{i}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-for i, (n, fam, pre, ms) in L2.items():
-    d = dict(id=i, lote=2, nome_pt=n, familia_catalogo=fam, status="em_aprovacao", aviso="Modelo didático genérico. Não usar para fabricação, planejamento ou implante.", pecas=sorted(p for p in pecas if p.startswith(pre)),
+# ---- lote 03: placas retas gerais
+LCS = LCP
+TUB, REC, DC35 = "https://www.wheelessonline.com/orthopaedics/one-third-tubular-plates/", "https://www.wheelessonline.com/bones/humerus/reconstruction-plates-3-5-mm/", "https://www.wheelessonline.com/bones/humerus/dynamic-compression-plates-dcp-3-5-mm/"
+LC45, LC35, MIN = "https://www.wheelessonline.com/orthopaedics/lc-dcp-4-5-mm-in-pure-titanium/", DC35, "https://www.arthrex.com/foot-ankle/mini-fragment-system-20-24-27"
+L3 = {
+ "terco_tubo": ("Placa um terço de tubo 3,5 mm", "placa_um_terco_de_tubo", "placa_terco_tubo", [c("espessura e largura", "1 e 9 mm", TUB), c("série convencional", "2 a 12 furos, 25 a 145 mm (12 mm por furo)", TUB), c("bloqueada com 7 furos", "81 mm, com colar", LCS), a("raio da curva", "5,5 mm por fora")]),
+ "dcp_3p5": ("Placa de compressão dinâmica (DCP) 3,5 mm", "placa_dcp_3p5_mm", "placa_dcp_3p5", [c("largura e espessura", "10 e 3,0 mm", DC35), c("espaço entre furos", "12 mm; 16 mm no centro", DC35), c("comprimento", "73 mm com 6 furos e 97 mm com 8 (série de 2 a 12 furos, 25 a 145 mm)", DC35)]),
+ "baixo_contato_3p5": ("Placa de baixo contato 3,5 mm", "placa_de_baixo_contato_3p5_mm", "placa_baixo_contato", [c("largura e espessura", "11 e 4,0 mm", LC35), c("espaço entre furos", "13 mm", LC35), c("comprimento com 8 furos", "103 mm (série de 4 a 12 furos, 51 a 155 mm)", LC35)]),
+ "reconstrucao_3p5": ("Placa de reconstrução 3,5 mm, reta e curva", "placa_de_reconstrucao_3p5_mm", "placa_reconstrucao", [c("largura e espessura", "10 e 2,8 mm", REC), c("espaço entre furos", "12 mm na reta", REC), c("curva bloqueada com 10 furos", "129 mm", LCS), a("raio da curva", "98 mm"), a("entalhe", "2 mm de cada lado")]),
+ "bloqueada_4p5_estreita": ("Placa reta bloqueada 4,5 mm estreita", "placa_reta_bloqueada_4p5_mm_estreita", "placa_bloqueada_4p5_estreita", [c("comprimento com 8 furos", "152 mm", LCG), c("espaço entre furos", "18 mm", LCG), c("largura e espessura", "13,5 e 4,6 mm, lidas na placa de baixo contato equivalente", LC45)]),
+ "bloqueada_4p5_larga": ("Placa reta bloqueada 4,5 mm larga", "placa_reta_bloqueada_4p5_mm_larga", "placa_bloqueada_4p5_larga", [c("comprimentos", "188 mm com 10 furos; 260 mm com 14", LCG), c("espaço entre furos", "18 mm, alternados", LC45), c("largura e espessura", "17,5 e 6 mm, lidas na placa de baixo contato equivalente", LC45), a("desvio lateral dos furos", "2,6 mm")]),
+ "onda_4p5": ("Placa em onda 4,5 mm, 12 furos", "placa_onda_e_placa_ponte", "placa_onda", [c("comprimento antes de dobrar", "224 mm", LCG), a("altura da onda", "8 mm"), k("placa-ponte", "montagem com a placa larga de 14 furos no fêmur", "parafusos só nas pontas")]),
+ "mini": ("Placas de minifragmentos 1,5 e 2,0 mm", "placa_de_minifragmentos_1p5_2p0_mm", "placa_mini", [c("espessura da 2,0", "1,2 mm", MIN), a("espessura da 1,5", "0,8 mm"), a("espaço entre furos", "5,0 e 6,5 mm"), a("largura", "4,3 e 5,5 mm"), a("pino da condilar", "1,9 x 13 mm")]),
+}
+L23 = {**{i: (2, "aprovado", *v) for i, v in L2.items()}, **{i: (3, "em_aprovacao", *v) for i, v in L3.items()}}
+for i, (lote, st, n, fam, pre, ms) in L23.items():
+    d = dict(id=i, lote=lote, nome_pt=n, familia_catalogo=fam, status=st, aviso="Modelo didático genérico. Não usar para fabricação, planejamento ou implante.", pecas=sorted(p for p in pecas if p.startswith(pre)),
              medidas=[dict(medida=m, valor=v, status=S[s], **({"fonte": f, "leitura": "documento aberto e conferido" if any(x in f for x in ABERTAS) else "trecho de busca"} if s == "C" else {"observacao": f} if f else {})) for m, v, s, f in ms])
     json.dump(d, open(f"{R}/fichas/{i}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-ms = [m for v in L2.values() for m in v[3]] + [m for v in F.values() for m in v[3]] + [m for v in L1.values() for m in v[2]]; print(len(ms), {k: sum(m[2] == k for m in ms) for k in S})
+ms = [m for v in L23.values() for m in v[5]] + [m for v in F.values() for m in v[3]] + [m for v in L1.values() for m in v[2]]; print(len(ms), {k: sum(m[2] == k for m in ms) for k in S})

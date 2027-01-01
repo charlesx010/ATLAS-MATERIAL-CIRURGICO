@@ -1,0 +1,40 @@
+{
+ "id": "bloqueada_4p5_larga",
+ "lote": 3,
+ "nome_pt": "Placa reta bloqueada 4,5 mm larga",
+ "familia_catalogo": "placa_reta_bloqueada_4p5_mm_larga",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_bloqueada_4p5_larga_10f",
+  "placa_bloqueada_4p5_larga_14f"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimentos",
+   "valor": "188 mm com 10 furos; 260 mm com 14",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espaço entre furos",
+   "valor": "18 mm, alternados",
+   "status": "confirmada",
+   "fonte": "https://www.wheelessonline.com/orthopaedics/lc-dcp-4-5-mm-in-pure-titanium/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura e espessura",
+   "valor": "17,5 e 6 mm, lidas na placa de baixo contato equivalente",
+   "status": "confirmada",
+   "fonte": "https://www.wheelessonline.com/orthopaedics/lc-dcp-4-5-mm-in-pure-titanium/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "desvio lateral dos furos",
+   "valor": "2,6 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

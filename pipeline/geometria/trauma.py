@@ -328,7 +328,9 @@ def obter(pid):
     import functools, re
     if pid in PECAS:
         return PECAS[pid]
-    import fios, parafusos
+    import fios, parafusos, placas
+    if placas.obter(pid):
+        return placas.obter(pid)
     if fios.obter(pid):
         return fios.obter(pid)
     if parafusos.obter(pid):

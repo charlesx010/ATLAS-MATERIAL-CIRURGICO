@@ -1,6 +1,6 @@
 # Lote 02: fios, cerclagem e fixação especial (fecha a Fase 2)
 
-**Situação:** aguardando aprovação. Folha de imagens: `previews/folha_lote_02.jpg`.
+**Situação:** **aprovado** em 01/01/2027. Epifisiólise 6,5 mantida, com medidas a confirmar. Folha de imagens: `previews/folha_lote_02.jpg`.
 
 - 12 famílias e 28 peças.
 - Duas montagens medidas no osso do atlas: banda de tensão na patela e botão de sindesmose no tornozelo.

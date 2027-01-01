@@ -3,7 +3,7 @@
  "lote": 2,
  "nome_pt": "Pino de Steinmann 3, 4 e 5 mm",
  "familia_catalogo": "pino_de_steinmann",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "pino_steinmann_3p0x230",

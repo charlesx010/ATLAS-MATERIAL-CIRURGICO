@@ -3,7 +3,7 @@
  "lote": 2,
  "nome_pt": "Fio com oliva 1,8 x 400 mm",
  "familia_catalogo": "fio_com_oliva",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "fio_oliva_1p8x400"
