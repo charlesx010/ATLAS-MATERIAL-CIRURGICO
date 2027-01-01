@@ -2,7 +2,7 @@
 import json, os
 R = os.path.dirname(os.path.abspath(__file__))
 # documentos abertos e lidos nesta fase (os demais links vieram de trecho de busca)
-ABERTAS = ("rch.org.au", "faculty.washington.edu", "wheelessonline.com", "unicat.msf.org", "acumed.net", "lcp-distal-ulna-plate-20", "2009/lcp-wrist-fusion-plate", "2009/lcp-superior-anterior-clavicle-35", "2010/35-mm-lcp-superior-clavicle", "Evolve-Proline-operative-technique")
+ABERTAS = ("rch.org.au", "faculty.washington.edu", "wheelessonline.com", "unicat.msf.org", "acumed.net", "lcp-distal-ulna-plate-20", "2009/lcp-wrist-fusion-plate", "2009/lcp-superior-anterior-clavicle-35", "2010/35-mm-lcp-superior-clavicle", "Evolve-Proline-operative-technique", "ALPSHandFractureSurgTech1", "VAX_ST_59")
 S = {"C": "confirmada", "A": "a_confirmar", "D": "decisao_de_desenho"}
 LCP = "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf"
 F = {
@@ -145,7 +145,13 @@ L6 = {
  "placa_cabeca_radio": ("Placas de cabeça do rádio: colo com 2 furos e borda com 3", "placa_de_cabeca_e_colo_do_radio", "placa_cabeca_radio", [c("modelos", "colo e borda, haste com 2, 3 ou 4 furos combinados", RHP), c("parafusos", "bloqueados 2,4 mm", RHP), c("posição", "zona segura de 105 graus", RHP), a("furos da cabeça", "3 no colo e 5 na borda"), a("espessura", "1,6 mm"), a("largura da cabeça", "16 mm"), mold]),
  "protese_cabeca_radio": ("Prótese de cabeça do rádio modular: 20, 22 e 24 mm", "protese_de_cabeca_do_radio", "protese_cabeca_radio", [c("diâmetros da cabeça", "18 a 28 mm; modelos 20, 22 e 24", EVO), c("haste", "4,5 a 9,5 mm; modelo 6,5", EVO), a("altura da cabeça", "9,0 a 10,0 mm"), a("colar", "2 mm"), a("profundidade da concavidade", "1,7 mm"), k("tamanho na montagem", "22 mm", "a cabeça do rádio do atlas mede 23,3 mm")]),
 }
-L23 = {**{i: (2, "aprovado", *v) for i, v in L2.items()}, **{i: (3, "aprovado", *v) for i, v in L3.items()}, **{i: (4, "aprovado", *v) for i, v in L4.items()}, **{i: (5, "aprovado", *v) for i, v in L5.items()}, **{i: (6, "aprovado", *v) for i, v in L6.items()}}
+# ---- lote 07: metacarpo e falange
+ALP, VXH = "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/trauma/alps-hand-facture-system/ALPSHandFractureSurgTech1.pdf", "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/variaxhand/resources/VAX_ST_59.pdf"
+L7 = {
+ "metacarpo": ("Placas de metacarpo 2,0 mm: reta (4 e 6 furos), colo, rotação, grade e base do polegar", "placas_de_metacarpo_e_falange", "placa_metacarpo", [c("tipos", "T, grade (3D), rotação e quinto metacarpo", VXH), c("fenda da placa de rotação", "fenda horizontal para corrigir a rotação antes de travar", VXH), a("parafusos", "bloqueados 2,0 mm; cortical 2,0 na fenda"), a("espessura", "1,3 mm"), a("espaço entre furos", "6,5 mm; 6,8 na grade"), a("largura", "5,5 mm"), a("comprimentos", "25 a 38 mm"), mold]),
+ "falange": ("Placas de falange 1,5 mm: reta (4 e 6 furos), T, T pequena, Y, Z, condilar e gancho", "placas_de_metacarpo_e_falange", "placa_falange", [c("espessura", "1,1 mm", ALP), c("largura da reta", "4,3 mm", ALP), c("parafusos", "1,5 mm, de 8 a 24 mm; modelo de 7 a 15", ALP), c("tipos reta, T, Y e T pequena", "a T pequena é para a falange média", ALP), c("tipo Z", "placa em Z", VXH), a("espaço entre furos", "5,0 mm; 4,6 na Z"), a("comprimentos", "17 a 29 mm; no manual a placa é maior e se corta"), a("pino da condilar", "1,4 x 7 mm"), a("ganchos", "duas pontas de 0,8 mm"), mold]),
+}
+L23 = {**{i: (2, "aprovado", *v) for i, v in L2.items()}, **{i: (3, "aprovado", *v) for i, v in L3.items()}, **{i: (4, "aprovado", *v) for i, v in L4.items()}, **{i: (5, "aprovado", *v) for i, v in L5.items()}, **{i: (6, "aprovado", *v) for i, v in L6.items()}, **{i: (7, "em_aprovacao", *v) for i, v in L7.items()}}
 for i, (lote, st, n, fam, pre, ms) in L23.items():
     d = dict(id=i, lote=lote, nome_pt=n, familia_catalogo=fam, status=st, aviso="Modelo didático genérico. Não usar para fabricação, planejamento ou implante.", pecas=sorted(p for p in pecas if p.startswith(pre)),
              medidas=[dict(medida=m, valor=v, status=S[s], **({"fonte": f, "leitura": "documento aberto e conferido" if any(x in f for x in ABERTAS) else "trecho de busca"} if s == "C" else {"observacao": f} if f else {})) for m, v, s, f in ms])

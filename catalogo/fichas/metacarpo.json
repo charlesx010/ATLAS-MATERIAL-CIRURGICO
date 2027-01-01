@@ -1,0 +1,63 @@
+{
+ "id": "metacarpo",
+ "lote": 7,
+ "nome_pt": "Placas de metacarpo 2,0 mm: reta (4 e 6 furos), colo, rotação, grade e base do polegar",
+ "familia_catalogo": "placas_de_metacarpo_e_falange",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_metacarpo_base_polegar_2p0",
+  "placa_metacarpo_colo_2p0",
+  "placa_metacarpo_grade_2p0_8f",
+  "placa_metacarpo_reta_2p0_4f",
+  "placa_metacarpo_reta_2p0_6f",
+  "placa_metacarpo_rotacao_2p0"
+ ],
+ "medidas": [
+  {
+   "medida": "tipos",
+   "valor": "T, grade (3D), rotação e quinto metacarpo",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/variaxhand/resources/VAX_ST_59.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "fenda da placa de rotação",
+   "valor": "fenda horizontal para corrigir a rotação antes de travar",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/variaxhand/resources/VAX_ST_59.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "bloqueados 2,0 mm; cortical 2,0 na fenda",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura",
+   "valor": "1,3 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espaço entre furos",
+   "valor": "6,5 mm; 6,8 na grade",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura",
+   "valor": "5,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimentos",
+   "valor": "25 a 38 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

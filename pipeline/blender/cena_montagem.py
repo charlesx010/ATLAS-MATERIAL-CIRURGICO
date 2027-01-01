@@ -8,6 +8,9 @@ import estudio, materiais_loader as mat
 
 
 MAO = ["radius", "ulna", "scaphoid", "lunate", "triquetrum", "pisiform", "trapezium", "trapezoid", "capitate", "hamate"] + [f"{n}_metacarpal" for n in ("first", "second", "third", "fourth", "fifth")]
+DEDOS = ("first", "second", "third", "fourth", "fifth")
+MAOS = MAO + [f"{p}_phalanx_of_{n}_finger_of_hand" for p in ("proximal", "middle", "distal") for n in DEDOS]
+DEMAIS = ("placa_de_colo_no_metacarpo_5", "placa_de_rotacao_no_metacarpo_4", "placa_em_grade_no_metacarpo_2", "placa_na_base_do_metacarpo_1", "placa_reta_na_falange", "placa_em_T_na_falange", "placa_em_T_pequena_na_falange_media", "placa_em_Y_na_falange", "placa_em_Z_na_falange", "placa_gancho_na_falange")
 # cena: (ossos, montagem, direção da câmera, sobra em z nos dois sentidos)
 COTO = ["humerus", "ulna", "radius"]
 OMBRO = ["clavicle", "scapula"]
@@ -22,6 +25,11 @@ LOTE_04 = {
     "extra": (COTO[:1], "placa_extra_articular_no_umero", (-.15, 1, .05), .012), "olecrano": (COTO[1:], "placa_no_olecrano", (.2, 1, .15), .008), "olecrano_lado": (COTO, "placa_no_olecrano", (-1, .25, .05), .012),
     "coronoide": (COTO[1:], "placa_no_coronoide", (.8, -.75, .15), .022), "colo": (COTO[1:], "placa_no_colo_do_radio", (-1, .1, .05), .018), "borda": (COTO[1:], "placa_na_borda_da_cabeca_do_radio", (-1, .1, .05), .012),
     "protese": (COTO, "protese_cabeca_radio_22", (-1, -.25, .05), .022),
+    "mc3": (MAOS, "placa_reta_no_metacarpo_3", (-.05, 1, -.1), .012), "mc5": (MAOS, "placa_de_colo_no_metacarpo_5", (.35, 1, -.1), .014), "mc4": (MAOS, "placa_de_rotacao_no_metacarpo_4", (.1, 1, -.1), .014),
+    "mc2": (MAOS, "placa_em_grade_no_metacarpo_2", (-.3, 1, -.1), .016), "mc1": (MAOS, "placa_na_base_do_metacarpo_1", (-1, .7, .3), .014), "fp4": (MAOS, "placa_reta_na_falange", (.1, 1, -.5), .012),
+    "fp2": (MAOS, "placa_em_T_na_falange", (-.25, 1, -.4), .012), "fm2": (MAOS, "placa_em_T_pequena_na_falange_media", (-.35, .8, -.5), .012), "fp3": (MAOS, "placa_em_Y_na_falange", (.05, 1, -.5), .012),
+    "fp5": (MAOS, "placa_em_Z_na_falange", (.15, 1, -.4), .012), "condilar": (MAOS, "placa_condilar_na_falange", (-1, .1, -.1), .012), "gancho_dedo": (MAOS, "placa_gancho_na_falange", (-.15, 1, -.5), .012),
+    "mao": (MAOS, "placa_reta_no_metacarpo_3", (-.05, 1, -.25), .002),
     "tuberculo": (["humerus"], "placa_no_tuberculo_maior", (-1, -.35, .12), .014),
 }
 
@@ -63,6 +71,7 @@ def main():
     if q == "protese": mat.cortar("protese_cabeca_radio_22")
     ims = mat.encaixar(LOTE_04[q][1]) if q == "protese" else mat.montar("osteossintese_umero_proximal") if q == "umero" else mat.montar({"fibula": "terco_de_tubo_na_fibula", "ponte": "placa_ponte_no_femur", **{k: v[1] for k, v in LOTE_04.items()}}[q]) if q in ("fibula", "ponte", *LOTE_04) else mat.encaixar({"femur": "haste_cefalomedular_curta_240", "patela": "banda_tensao_patela", "sindesmose": "botao_sindesmose"}[q])
     if q == "escapula": ims += mat.montar("placa_medial_na_escapula")
+    if q == "mao": ims += [o for m in DEMAIS for o in mat.montar(m)]
     if q == "artrodese": mat.posar("punho_em_extensao")
     bpy.context.view_layer.update()
     P = [o.matrix_world @ Vector(c) for o in ims for c in o.bound_box]

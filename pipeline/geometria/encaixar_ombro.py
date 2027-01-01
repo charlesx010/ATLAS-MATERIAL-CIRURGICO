@@ -20,15 +20,15 @@ def secao(m, n, p):
     s = m.section(n, p); return None if s is None else s.vertices
 
 
-def encaixe(e, pecas, pid, m, nome, R, o, ei, graus, funcs, chave=None, faixa=None, rigido=None, lisa=False, raso=None, arco=None):
+def encaixe(e, pecas, pid, m, nome, R, o, ei, graus, funcs, chave=None, faixa=None, rigido=None, lisa=False, raso=None, arco=None, pares=PARES, livre=None):
     """lisa: o molde é calculado sem os furos, e não muda quando a inclinação deles muda."""
     d = json.load(open(an.MOLDES)); d.pop(pid, None); json.dump(d, open(an.MOLDES, "w"), indent=1)
     g = pecas[pid]; gerar = lambda: g(W)["placa"][0]; plana = pegada(gerar()); moldar(m, pid, R, o, graus, (lambda: g.func(W, **{**g.keywords, "furos": []})["placa"][0].refine_to_length(2.0)) if lisa else gerar, eixo=ei, faixa=faixa, rigido=rigido, raso=raso, arco=arco)
-    mn = gerar(); v = np.asarray(mn.to_mesh().vert_properties[:, :3], float); fs = g.func.furos; mi = conferir(m, v, R, o)
+    mn = gerar(); v = np.asarray(mn.to_mesh().vert_properties[:, :3], float); fs = g.func.furos; mi = conferir(m, v if livre is None else v[(v[:, 0] > livre[0]) & (v[:, 0] < livre[1])], R, o)   # livre: fora dessa faixa de x (ganchos, lâmina) a peça pode entrar no osso
     if mi < .05: o = o + R[:, 2] * (.1 - mi); mi = .1
     b = plana if faixa is None else plana[(plana[:, 0] >= faixa[0]) & (plana[:, 2] > -1)]; b = an._pontos(an.molde(pid), b); fo = -trimesh.proximity.signed_distance(m, (b @ R.T + o)[:: max(1, len(b) // 400)])
     e[pid] = [dict(osso=nome, regiao="01_membro_superior", matriz_mm=M4(R, o), folga_media_mm=round(float(fo.mean()), 2), folga_max_mm=round(float(fo.max()), 2), folga_min_mm=round(mi, 2))]
-    it = [parafuso(m, R, o, fs[i], t, PARES, md) for i, t, md in funcs]
+    it = [parafuso(m, R, o, fs[i], t, pares, md) for i, t, md in funcs]
     print(pid, e[pid][0]["folga_media_mm"], e[pid][0]["folga_max_mm"], round(mi, 2), [(x["peca"].split("_")[-1], x["sobra_ponta_mm"], x["margem_lateral_mm"]) if x else None for x in it], flush=True)
     if chave: e["_montagens"][chave] = [dict(peca=pid, matriz_mm=M4(R, o))] + [x for x in it if x]
     return R, o, v

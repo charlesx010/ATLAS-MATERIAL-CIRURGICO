@@ -1,0 +1,81 @@
+{
+ "id": "falange",
+ "lote": 7,
+ "nome_pt": "Placas de falange 1,5 mm: reta (4 e 6 furos), T, T pequena, Y, Z, condilar e gancho",
+ "familia_catalogo": "placas_de_metacarpo_e_falange",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_falange_T_1p5",
+  "placa_falange_T_pequena_1p5",
+  "placa_falange_Y_1p5",
+  "placa_falange_Z_1p5",
+  "placa_falange_condilar_1p5",
+  "placa_falange_gancho_1p5",
+  "placa_falange_reta_1p5_4f",
+  "placa_falange_reta_1p5_6f"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura",
+   "valor": "1,1 mm",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/trauma/alps-hand-facture-system/ALPSHandFractureSurgTech1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura da reta",
+   "valor": "4,3 mm",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/trauma/alps-hand-facture-system/ALPSHandFractureSurgTech1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "1,5 mm, de 8 a 24 mm; modelo de 7 a 15",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/trauma/alps-hand-facture-system/ALPSHandFractureSurgTech1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "tipos reta, T, Y e T pequena",
+   "valor": "a T pequena é para a falange média",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/trauma/alps-hand-facture-system/ALPSHandFractureSurgTech1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "tipo Z",
+   "valor": "placa em Z",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/variaxhand/resources/VAX_ST_59.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espaço entre furos",
+   "valor": "5,0 mm; 4,6 na Z",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimentos",
+   "valor": "17 a 29 mm; no manual a placa é maior e se corta",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "pino da condilar",
+   "valor": "1,4 x 7 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "ganchos",
+   "valor": "duas pontas de 0,8 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

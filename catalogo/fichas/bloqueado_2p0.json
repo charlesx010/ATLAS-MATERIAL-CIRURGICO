@@ -7,9 +7,14 @@
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "parafuso_bloqueado_2p0x10",
+  "parafuso_bloqueado_2p0x11",
+  "parafuso_bloqueado_2p0x12",
+  "parafuso_bloqueado_2p0x13",
   "parafuso_bloqueado_2p0x14",
+  "parafuso_bloqueado_2p0x15",
   "parafuso_bloqueado_2p0x16",
-  "parafuso_bloqueado_2p0x8"
+  "parafuso_bloqueado_2p0x8",
+  "parafuso_bloqueado_2p0x9"
  ],
  "medidas": [
   {

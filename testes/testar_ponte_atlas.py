@@ -42,14 +42,18 @@ for lado in "RL":
 # lado esquerdo: placas assimétricas são espelhadas e as normais continuam para fora
 for lado in "RL":
     atlas.load_region("01_membro_superior", side=lado, layers=["L1"], catalog_root=raiz)
-    antes = next(o for o in bpy.data.objects if o.name == f"bone.third_metacarpal.{lado}").matrix_world.copy(); n = mat.posar("punho_em_extensao", side=lado); o3 = next(o for o in bpy.data.objects if o.name == f"bone.third_metacarpal.{lado}")
+    antes = next(o for o in bpy.data.objects if o.name == f"bone.third_metacarpal.{lado}").matrix_world.copy(); orig = {o: o.matrix_world.copy() for o in bpy.data.objects if o.name.startswith("bone.")}; n = mat.posar("punho_em_extensao", side=lado); o3 = next(o for o in bpy.data.objects if o.name == f"bone.third_metacarpal.{lado}")
     assert n >= 13, n; c3 = sum((v.co for v in o3.data.vertices), Vector()) / len(o3.data.vertices); dy = (o3.matrix_world @ c3 - antes @ c3).y; assert .008 < dy < .025, dy          # a mão vai para dorsal nos dois lados
+    MAOS = ("placa_reta_no_metacarpo_3", "placa_de_colo_no_metacarpo_5", "placa_de_rotacao_no_metacarpo_4", "placa_em_grade_no_metacarpo_2", "placa_na_base_do_metacarpo_1", "placa_reta_na_falange", "placa_em_T_na_falange", "placa_em_T_pequena_na_falange_media", "placa_em_Y_na_falange", "placa_em_Z_na_falange", "placa_condilar_na_falange", "placa_gancho_na_falange")
     OSSO = dict(ulna="ulna", clavicula="clavicle", escapula="scapula", acromio="scapula", glenoide="scapula", maior="humerus", distal="humerus", apoio="humerus", umero="humerus", olecrano="ulna", coronoide="ulna")
-    for m in ("placa_volar_no_radio", "placas_dorsais_no_radio", "placa_gancho_na_ulna", "artrodese_do_punho", "placa_superior_na_clavicula", "placa_lateral_na_clavicula", "placa_gancho_na_clavicula", "placa_lateral_na_escapula", "placa_no_acromio", "placa_na_glenoide", "placa_no_tuberculo_maior", "placas_no_umero_distal", "placa_posterolateral_com_apoio", "placa_extra_articular_no_umero", "placa_no_olecrano", "placa_no_coronoide", "placa_no_colo_do_radio", "placa_na_borda_da_cabeca_do_radio"):
-        ims = [o for o in mat.montar(m, side=lado) if o.type == "MESH"]; os_ = next(o for o in bpy.data.objects if o.name == f"bone.{OSSO.get(m.split('_')[-1], 'radius')}." + lado); im = os_.matrix_world.inverted()
+    for m in ("placa_volar_no_radio", "placas_dorsais_no_radio", "placa_gancho_na_ulna", "artrodese_do_punho", "placa_superior_na_clavicula", "placa_lateral_na_clavicula", "placa_gancho_na_clavicula", "placa_lateral_na_escapula", "placa_no_acromio", "placa_na_glenoide", "placa_no_tuberculo_maior", "placas_no_umero_distal", "placa_posterolateral_com_apoio", "placa_extra_articular_no_umero", "placa_no_olecrano", "placa_no_coronoide", "placa_no_colo_do_radio", "placa_na_borda_da_cabeca_do_radio", *MAOS):
+        if m == MAOS[0]:                                                  # as placas da mão são medidas na posição original do atlas
+            for o, w in orig.items(): o.matrix_world = w
+            bpy.context.view_layer.update()
+        ims = [o for o in mat.montar(m, side=lado) if o.type == "MESH"]; os_ = next(o for o in bpy.data.objects if o.name == (mat._encaixes()[mat._encaixes()["_montagens"][m][0]["peca"]][0]["osso"][:-1] if m in MAOS else f"bone.{OSSO.get(m.split('_')[-1], 'radius')}.") + lado); im = os_.matrix_world.inverted()
         me = ims[0].data; cn = me.corner_normals; ruim = sum(cn[l].vector.dot(f.normal) < 0 for f in me.polygons if f.area > 1.5e-5 * max((me.vertices[a].co - me.vertices[b].co).length for a, b in f.edge_keys) for l in f.loop_indices)      # lascas com menos de 0,03 mm de altura não contam
         ds = [(im @ (ims[0].matrix_world @ v.co) - os_.closest_point_on_mesh(im @ (ims[0].matrix_world @ v.co))[1]).length for v in list(me.vertices)[::97]]
-        assert ruim < .001 * len(cn), (m, lado, ruim, len(cn)); assert min(ds) < .002, (m, lado, min(ds))
+        assert ruim < .001 * len(cn), (m, lado, ruim, len(cn)); assert min(ds) < (.0005 if m in MAOS else .002), (m, lado, min(ds))
         if m == "placa_gancho_na_clavicula":                              # o gancho passa livre sob o acrômio
             e = next(o for o in bpy.data.objects if o.name == f"bone.scapula.{lado}"); ie = e.matrix_world.inverted(); pior = 1
             for v in list(me.vertices)[::23]:

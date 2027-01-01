@@ -6,9 +6,17 @@
  "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
+  "parafuso_cortical_1p5x10",
+  "parafuso_cortical_1p5x11",
   "parafuso_cortical_1p5x12",
+  "parafuso_cortical_1p5x13",
+  "parafuso_cortical_1p5x14",
+  "parafuso_cortical_1p5x15",
   "parafuso_cortical_1p5x20",
-  "parafuso_cortical_1p5x6"
+  "parafuso_cortical_1p5x6",
+  "parafuso_cortical_1p5x7",
+  "parafuso_cortical_1p5x8",
+  "parafuso_cortical_1p5x9"
  ],
  "medidas": [
   {

@@ -6,6 +6,7 @@
  "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
+  "parafuso_cortical_2p0x12",
   "parafuso_cortical_2p0x16",
   "parafuso_cortical_2p0x28",
   "parafuso_cortical_2p0x8"
