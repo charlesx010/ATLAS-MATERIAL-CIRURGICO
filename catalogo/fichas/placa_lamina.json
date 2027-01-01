@@ -3,7 +3,7 @@
  "lote": 8,
  "nome_pt": "Placa-lâmina: 95 graus com 9 furos e 130 graus com 4",
  "familia_catalogo": "placa_lamina_angulada",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_lamina_130_4f",

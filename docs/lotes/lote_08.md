@@ -1,6 +1,6 @@
 # Lote 08: fêmur proximal (Fase 3)
 
-**Situação:** em aprovação. Folha de imagens: `previews/folha_lote_08.jpg`.
+**Situação:** aprovado em 01/01/2027. DCS e placa-lâmina de 95 graus ficam retas. Folha de imagens: `previews/folha_lote_08.jpg`.
 
 - 12 placas: DHS de 135 graus (2 e 4 furos, e 4 furos com barril curto), DHS de 130 graus, DCS de 95 graus, placa-lâmina de 95 e de 130 graus, sistema de colo femoral (1 e 2 furos), bloqueada de fêmur proximal, placa-gancho e estabilizadora trocantérica.
 - Parafusos e pinos: deslizante de 85, 100 e 115 mm, compressão, lâmina helicoidal, pino de colo de 90 e 105 mm, antirrotação de 85 e 100 mm, bloqueados canulados de 7,3 e 5,0 mm.

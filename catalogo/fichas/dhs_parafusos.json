@@ -3,7 +3,7 @@
  "lote": 8,
  "nome_pt": "Parafuso deslizante de DHS e DCS: 85, 100 e 115 mm, e parafuso de compressão",
  "familia_catalogo": "parafuso_deslizante_do_quadril_dhs",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "parafuso_compressao_dhs_4p0x36",

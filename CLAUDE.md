@@ -19,6 +19,7 @@ Biblioteca 3D genérica de implantes e instrumentais, compatível com o `open-or
 - Lote 05 aprovado em 01/01/2027. Placa-gancho: só a de 18 mm montada no osso. Lote 06: cotovelo.
 - Lote 06 aprovado em 01/01/2027. Placa medial de úmero distal fica acima da ponta do epicôndilo; na placa com apoio, dois furos distais ficam vazios. Lote 07: metacarpo e falange.
 - Lote 07 aprovado em 01/01/2027. Placas de falange usam cortical de 1,5 mm, sem bloqueio. Lote 08: fêmur proximal.
+- Lote 08 aprovado em 01/01/2027. DCS e placa-lâmina de 95 graus ficam retas, como o implante real. Lote 09: fêmur distal e joelho.
 - Referências: fontes públicas, inclusive sites de fabricantes e lojas.
 
 ## Regras

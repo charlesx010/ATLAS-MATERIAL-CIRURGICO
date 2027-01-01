@@ -3,7 +3,7 @@
  "lote": 8,
  "nome_pt": "Lâmina helicoidal de DHS: 100 mm",
  "familia_catalogo": "parafuso_deslizante_do_quadril_dhs",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "lamina_dhs_12p4x100"

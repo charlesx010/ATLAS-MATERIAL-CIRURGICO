@@ -3,7 +3,7 @@
  "lote": 8,
  "nome_pt": "Placa de DCS: 95 graus, 8 furos",
  "familia_catalogo": "parafuso_condilar_dinamico_dcs",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_dcs_95_8f"

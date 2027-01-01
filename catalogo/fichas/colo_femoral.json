@@ -3,7 +3,7 @@
  "lote": 8,
  "nome_pt": "Sistema de colo femoral: placas de 1 e 2 furos, pino e parafuso antirrotação",
  "familia_catalogo": "sistema_de_colo_femoral_com_placa_curta",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "parafuso_antirrotacao_colo_6p4x100",
