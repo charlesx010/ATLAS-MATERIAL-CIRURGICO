@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from materiais_pbr import material
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
-MOLDADAS = ("placa_volar", "placa_dorsal", "placa_ulna", "placa_ponte_punho", "placa_artrodese", "placa_encurtamento", "placa_clavicula", "placa_gancho", "placa_escapula", "placa_tuberculo", "placa_umero_distal", "placa_olecrano", "placa_coronoide", "placa_cabeca_radio", "placa_metacarpo", "placa_falange")
+MOLDADAS = ("placa_volar", "placa_dorsal", "placa_ulna", "placa_ponte_punho", "placa_artrodese", "placa_encurtamento", "placa_clavicula", "placa_gancho", "placa_escapula", "placa_tuberculo", "placa_umero_distal", "placa_olecrano", "placa_coronoide", "placa_cabeca_radio", "placa_metacarpo", "placa_falange", "placa_femur_proximal", "placa_estabilizadora")
 
 
 def normal_do_molde(c, x, y):
@@ -56,10 +56,10 @@ def main():
             ob["peca_id"], ob["parte"], ob["layer"] = pid, nome, "implants"
             ob["atlas_id"] = f"implant.{pid}" if len(partes) == 1 else f"implant.{pid}.{nome}"
             me.shade_smooth()
-            if pid.startswith(("fio_", "pino_")) and "rosqueado" not in pid: liso = True
+            if pid.startswith(("fio_", "pino_steinmann")) and "rosqueado" not in pid: liso = True
             else: liso = False
-            me.set_sharp_from_angle(angle=math.radians(14 if pid.startswith(("fio_", "pino_")) else 32 if q == "hi" else 38))
-            if pid in moldes and "terco" not in pid: alisar_faces(me, moldes[pid])
+            me.set_sharp_from_angle(angle=math.radians(14 if pid.startswith(("fio_", "pino_steinmann")) else 32 if q == "hi" else 38))
+            if pid in moldes and "terco" not in pid and "x0" in moldes[pid]: alisar_faces(me, moldes[pid])
             elif pid.startswith(MOLDADAS):                    # normal pesada pela área: sem riscos de luz nas faces amplas
                 w = ob.modifiers.new("n", "WEIGHTED_NORMAL"); w.mode = "FACE_AREA_WITH_ANGLE"; w.weight = 100; w.keep_sharp = True
             if liso:                                        # cilindro com normal exata: sem brilho ondulado junto à ponta

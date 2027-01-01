@@ -77,12 +77,12 @@ def parafuso(m, R, t, furo, tipo, comps, modo):
     p, e, _ = furo; o = t + R @ p; d = R @ e; d /= np.linalg.norm(d); L = m.ray.intersects_location([o + d * .01], [-d])[0]
     if not len(L): return None
     s = np.sort((o - L) @ d); s = s[s > 0]; saida = s[-1] if modo == "bi" else s[1] if modo == "bi1" and len(s) > 1 else s[min(1, len(s) - 1)]; ent = s[0]
-    c = [k for k in comps if (k >= saida + .3 if modo in ("bi", "bi1") else k <= saida - 1.5)]; k = (min(c) if modo in ("bi", "bi1") else max(c)) if c else None
+    c = [k for k in comps if (k >= saida + .3 if modo in ("bi", "bi1") else k <= saida - (6 if modo == "cabeca" else 1.5))]; k = (min(c) if modo in ("bi", "bi1") else max(c)) if c else None
     if k is None: return None
     if isinstance(modo, int): k = modo                                         # para antes dos parafusos da outra placa
     corpo = [o - d * (ent + (min(k, saida) - ent) * f) for f in (.35, .5, .65)]; margem = float(trimesh.proximity.signed_distance(m, corpo).min())
     a = np.cross([0, 1, 0] if abs(d[1]) < .9 else [1, 0, 0], d); a /= np.linalg.norm(a)
-    return dict(peca=f"parafuso_{tipo}x{k}", local={"bi": "bicortical", "bi1": "bicortical", "sub": "subcondral", "uni": "unicortical"}.get(modo, "subcondral"), margem_lateral_mm=round(margem, 1), sobra_ponta_mm=round(float(k - saida), 1), matriz_mm=M4(np.c_[a, np.cross(d, a), d], o))
+    return dict(peca=f"parafuso_{tipo}x{k}", local={"bi": "bicortical", "bi1": "bicortical", "sub": "subcondral", "cabeca": "subcondral", "uni": "unicortical"}.get(modo, "subcondral"), margem_lateral_mm=round(margem, 1), sobra_ponta_mm=round(float(k - saida), 1), matriz_mm=M4(np.c_[a, np.cross(d, a), d], o))
 
 EXT = 15.0                                                               # o punho do atlas está 5 graus fletido: 15 levam a 10 de extensão
 GRAU = 1.0

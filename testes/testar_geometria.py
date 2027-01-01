@@ -1,5 +1,5 @@
 """Malha, medidas, orçamento web e encaixes. Uso: python testes/testar_geometria.py"""
-import csv, glob, json, os, sys
+import csv, glob, json, os, re, sys
 import numpy as np, trimesh
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 falhas, n = [], 0
@@ -52,18 +52,33 @@ L4 = {"placa_volar_no_radio": (1.2, 3), "placas_dorsais_no_radio": (1.2, 1.9), "
       "placas_no_umero_distal": (1.9, 2.2), "placa_posterolateral_com_apoio": (2.7, 2.3), "placa_extra_articular_no_umero": (2.1, 2.9), "placa_no_olecrano": (1.9, 2.3), "placa_no_coronoide": (2, 2.5), "placa_no_colo_do_radio": (1.1, 2.9), "placa_na_borda_da_cabeca_do_radio": (1.2, 2.8),
       "placa_reta_no_metacarpo_3": (.8, 2.4), "placa_de_colo_no_metacarpo_5": (.9, 1.5), "placa_de_rotacao_no_metacarpo_4": (1, 1.8), "placa_em_grade_no_metacarpo_2": (.9, 2), "placa_na_base_do_metacarpo_1": (.9, 2.5),
       "placa_reta_na_falange": (.4, 1.9), "placa_em_T_na_falange": (.4, 2.1), "placa_em_T_pequena_na_falange_media": (.4, 1.3), "placa_em_Y_na_falange": (.4, 1.8), "placa_em_Z_na_falange": (.5, 1.3), "placa_condilar_na_falange": (.4, .9), "placa_gancho_na_falange": (.4, 1.5)}
+L4.update({"dhs_no_femur": (2.3, 8), "dhs_com_lamina_helicoidal": (2.3, 8), "dhs_com_placa_trocanterica": (2.7, 8), "dcs_no_femur": (4.3, 8), "placa_lamina_95_no_femur": (4, 7), "placa_lamina_130_no_femur": (1.3, 8),
+           "sistema_de_colo_no_femur": (1.5, 10), "placa_proximal_no_femur": (3.2, 6), "placa_gancho_no_femur": (3.4, 6)})       # placas retas sobre a saliência do trocânter: folga maior que nas moldadas
+DIAM = lambda p: float(re.search(r"_(\d+(?:p\d+)?)(?:_r\w*?)?x\d+$", p)[1].replace("p", "."))
 PONTA = {"placa_medial_na_escapula": 3.3}                              # a borda do atlas é mais fina que o menor parafuso (8 mm)
 for nome, (fm, mg) in L4.items():
     eix = []
     for i in enc["_montagens"][nome]:
         ok(i["peca"] in ids["hi"], f"montagem usa peça inexistente {i['peca']}")
+        if i.get("local") == "eixo":                                      # parafuso deslizante, lâmina, pino e antirrotação
+            if "compressao" in i["peca"]: continue
+            ok(5 <= i["ponta_superficie_mm"] <= 11, f"{nome}: ponta de {i['peca']} a {i['ponta_superficie_mm']} mm da superfície da cabeça"); ok(i["folga_no_colo_mm"] >= 1.5, f"{nome}: {i['peca']} a {i['folga_no_colo_mm']} mm da cortical do colo")
+            M = np.array(i["matriz_mm"]); eix.append((M[:3, 3] - np.linspace(0, int(i["peca"].split("x")[-1]), 200)[:, None] * M[:3, 2], DIAM(i["peca"]), "pino_colo" in i["peca"] or "antirrotacao_colo" in i["peca"])); continue
         if "margem_lateral_mm" not in i: f = enc[i["peca"]][0]; ok(f["folga_min_mm"] >= 0, f"{i['peca']} penetra no osso"); ok(f["folga_media_mm"] <= fm, f"{i['peca']} longe do osso ({f['folga_media_mm']})"); continue
         ok(i["margem_lateral_mm"] >= mg, f"{nome}: {i['peca']} perto da cortical lateral ({i['margem_lateral_mm']})")
         ok(i["sobra_ponta_mm"] <= -1.5 if i["local"] == "subcondral" else 0 <= i["sobra_ponta_mm"] <= PONTA.get(nome, 3), f"{nome}: ponta de {i['peca']} a {i['sobra_ponta_mm']} mm")
-        M = np.array(i["matriz_mm"]); eix.append((M[:3, 3] - np.linspace(0, int(i["peca"].split("x")[-1]), 200)[:, None] * M[:3, 2], float(i["peca"].split("_")[-1].split("x")[0].replace("p", "."))))
+        M = np.array(i["matriz_mm"]); eix.append((M[:3, 3] - np.linspace(0, int(i["peca"].split("x")[-1]), 200)[:, None] * M[:3, 2], DIAM(i["peca"]), False))
     for a in range(len(eix)):
         for b in range(a):
+            if eix[a][2] and eix[b][2]: continue                          # o antirrotação passa por dentro do pino, por desenho
             d = np.linalg.norm(eix[a][0][:, None] - eix[b][0][None], axis=2).min(); ok(d >= (eix[a][1] + eix[b][1]) / 2, f"{nome}: parafusos {b} e {a} colidem ({d:.1f} mm)")
+for k in ("placa_proximal_no_femur", "placa_gancho_no_femur"):
+    for i in enc["_montagens"][k]: ok(i.get("folga_no_colo_mm", 9) >= 2, f"{k}: {i['peca']} a {i.get('folga_no_colo_mm')} mm da cortical do colo")
+ok(min(enc["placa_femur_proximal_gancho_6f"][0]["ganchos_dentro_do_osso_mm"]) >= 3, "gancho solto do trocânter maior")
+ok(enc["placa_dhs_135_4f"][0]["eixo_centro_cabeca_mm"] <= 3, "eixo do DHS longe do centro da cabeça"); ok(5 <= enc["placa_lamina_130_4f"][0]["ponta_lamina_superficie_mm"] <= 11 and 5 <= enc["placa_lamina_95_9f"][0]["ponta_lamina_superficie_mm"] <= 13.5, "lâmina fora do alvo")
+for pid, ang in (("placa_dhs_135_2f", 135), ("placa_dhs_135_4f", 135), ("placa_dhs_130_4f", 130), ("placa_dhs_135_4f_barril_curto", 135), ("placa_dcs_95_8f", 95)):     # ângulo medido na malha: eixo do barril contra a placa
+    d = np.load(f"{R}/build/hi/{pid}/placa.npz"); v = d["v"]; t = d["t"]; c = np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]); u = np.array([np.cos(np.radians(ang)), 0, -np.sin(np.radians(ang))]); k = (v[t].mean(1)[:, 2] < -12); cs = np.abs((c[k] / (np.linalg.norm(c[k], axis=1)[:, None] + 1e-12)) @ u)
+    a = np.linalg.norm(c[k], axis=1); ok(a[(cs < .02) | (cs > .6)].sum() > .97 * a.sum(), f"{pid}: barril fora de {ang} graus")
 COMP = {"placa_ponte_punho_171": 171, "placa_ponte_punho_188": 188, "placa_ulna_distal_gancho": 46, "placa_encurtamento_ulna_6f": 62, "placa_dcp_3p5_6f": 73, "placa_dcp_3p5_8f": 97, "placa_baixo_contato_3p5_8f": 103, "placa_terco_tubo_3p5_6f": 73, "placa_terco_tubo_bloqueada_3p5_7f": 81, "placa_bloqueada_4p5_estreita_8f": 152, "placa_bloqueada_4p5_larga_10f": 188, "placa_bloqueada_4p5_larga_14f": 260}
 for pid, L in COMP.items():
     x = trimesh.load(f"{R}/modelos/hi/{pid}.glb").extents.max() * 1000; ok(abs(x - L) < .6, f"{pid}: {x:.1f} mm, manual {L}")

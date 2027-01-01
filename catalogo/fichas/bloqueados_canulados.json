@@ -1,0 +1,40 @@
+{
+ "id": "bloqueados_canulados",
+ "lote": 8,
+ "nome_pt": "Parafusos bloqueados canulados 7,3 e 5,0 mm",
+ "familia_catalogo": "placa_bloqueada_de_femur_proximal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_bloqueado_canulado_5p0x50",
+  "parafuso_bloqueado_canulado_5p0x65",
+  "parafuso_bloqueado_canulado_5p0x80",
+  "parafuso_bloqueado_canulado_7p3x85",
+  "parafuso_bloqueado_canulado_7p3x90"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetros",
+   "valor": "7,3 e 5,0 mm canulados",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2007/lcp-proximal-femoral-hook-plate-45",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "canulação",
+   "valor": "2,9 e 1,8 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "10,0 e 6,6 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cor",
+   "valor": "magenta e verde",
+   "status": "decisao_de_desenho",
+   "observacao": "aço na fonte; a biblioteca usa titânio colorido nos bloqueados"
+  }
+ ]
+}

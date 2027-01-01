@@ -1,0 +1,65 @@
+{
+ "id": "dhs_placa",
+ "lote": 8,
+ "nome_pt": "Placa de DHS: 135 graus (2 e 4 furos), 130 graus e barril curto",
+ "familia_catalogo": "parafuso_deslizante_do_quadril_dhs",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_dhs_130_4f",
+  "placa_dhs_135_2f",
+  "placa_dhs_135_4f",
+  "placa_dhs_135_4f_barril_curto"
+ ],
+ "medidas": [
+  {
+   "medida": "placa de 4 furos",
+   "valor": "78 mm, 135 graus, barril de 38 mm",
+   "status": "confirmada",
+   "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13175151/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura",
+   "valor": "cerca de 6,2 mm",
+   "status": "confirmada",
+   "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9706946/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "barril curto",
+   "valor": "25 mm; o padrão tem 38",
+   "status": "confirmada",
+   "fonte": "https://link.springer.com/chapter/10.1007/978-3-642-69925-2_3",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "ângulos usuais",
+   "valor": "130 ou 135 graus",
+   "status": "confirmada",
+   "fonte": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-simple-pertrochanteric-two-part/sliding-hip-screw",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento no modelo",
+   "valor": "78 mm do eixo do barril à ponta; mais 9 mm de cabeça",
+   "status": "decisao_de_desenho",
+   "observacao": "a fonte não diz de onde mede"
+  },
+  {
+   "medida": "largura",
+   "valor": "19 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "diâmetro do barril",
+   "valor": "12,6 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espaço entre furos",
+   "valor": "16 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

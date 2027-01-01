@@ -30,6 +30,10 @@ LOTE_04 = {
     "fp2": (MAOS, "placa_em_T_na_falange", (-.25, 1, -.4), .012), "fm2": (MAOS, "placa_em_T_pequena_na_falange_media", (-.35, .8, -.5), .012), "fp3": (MAOS, "placa_em_Y_na_falange", (.05, 1, -.5), .012),
     "fp5": (MAOS, "placa_em_Z_na_falange", (.15, 1, -.4), .012), "condilar": (MAOS, "placa_condilar_na_falange", (-1, .1, -.1), .012), "gancho_dedo": (MAOS, "placa_gancho_na_falange", (-.15, 1, -.5), .012),
     "mao": (MAOS, "placa_reta_no_metacarpo_3", (-.05, 1, -.25), .002),
+    "dhs": (["femur"], "dhs_no_femur", (-.55, -1, .1), .012), "dhs_lado": (["femur"], "dhs_no_femur", (-1, -.15, .05), .03), "dhs_lamina": (["femur"], "dhs_com_lamina_helicoidal", (-.35, -1, .1), .012),
+    "trocanterica": (["femur"], "dhs_com_placa_trocanterica", (-1, -.45, .12), .012), "trocanterica_rx": (["femur"], "dhs_com_placa_trocanterica", (-.35, -1, .1), .012), "dcs": (["femur"], "dcs_no_femur", (-.45, -1, .1), .012),
+    "lam95": (["femur"], "placa_lamina_95_no_femur", (-.45, -1, .1), .012), "lam130": (["femur"], "placa_lamina_130_no_femur", (-.45, -1, .1), .012), "colo_f": (["femur"], "sistema_de_colo_no_femur", (-.45, -1, .1), .012),
+    "prox": (["femur"], "placa_proximal_no_femur", (-1, -.45, .1), .012), "prox_rx": (["femur"], "placa_proximal_no_femur", (-.35, -1, .1), .012), "gancho_f": (["femur"], "placa_gancho_no_femur", (-1, -.45, .15), .012), "gancho_rx": (["femur"], "placa_gancho_no_femur", (-.35, -1, .1), .012),
     "tuberculo": (["humerus"], "placa_no_tuberculo_maior", (-1, -.35, .12), .014),
 }
 
@@ -90,6 +94,8 @@ def main():
     estudio.area(c + (-V * 2.0 + lado * 1.2 + Vector((0, 0, 1.6))) * T, c, 1.0 * T, 45 * T * T, (.75, .9, 1))
     if q in ("fibula", "ponte", *LOTE_04): estudio.area(c + (V * 3.0 + Vector((0, 0, .9))) * T, c, 3.2 * T, 60 * T * T)     # placa polida de frente para a câmera
     if q in LOTE_04 and d[1] > 0: estudio.area(c + (V * 3.0 - Vector((0, 0, 1.5))) * T, c, 3.2 * T, 55 * T * T)          # luz baixa para a face dorsal
+    if alvo == ["femur"] and q in LOTE_04:                                  # placa polida: luz grande onde a face externa reflete a câmera
+        n = (ims[0].matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); n = n if n.x < 0 else -n; rf = (2 * n.dot(V) * n - V).normalized(); estudio.area(c + rf * 3.0 * T, c, 3.4 * T, 70 * T * T)
     bpy.context.scene.render.filepath = a[2]; bpy.ops.render.render(write_still=True); print("RENDER", a[2])
 
 

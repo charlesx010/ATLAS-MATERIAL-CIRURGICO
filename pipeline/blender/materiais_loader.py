@@ -17,7 +17,7 @@ LATERALIZADAS = {"placa_umero_proximal_3f", "placa_volar_radio_5x3", "placa_vola
                  "placa_clavicula_superior_6f", "placa_clavicula_superior_7f", "placa_clavicula_superior_8f", "placa_clavicula_lateral_5f", "placa_clavicula_lateral_3f", "placa_gancho_clavicula_12", "placa_gancho_clavicula_15", "placa_gancho_clavicula_18",
                  "placa_escapula_borda_lateral_10f", "placa_escapula_borda_medial_9f", "placa_escapula_acromio_6f", "placa_escapula_glenoide_4f", "placa_tuberculo_maior",
                  *(f"placa_umero_distal_{p}_{n}f" for p in ("medial", "posterolateral") for n in (3, 5, 7)), "placa_umero_distal_posterolateral_apoio_5f", "placa_umero_distal_extra_articular_7f", "placa_olecrano_3f", "placa_olecrano_5f",
-                 "placa_coronoide", "placa_cabeca_radio_colo_2f", "placa_cabeca_radio_borda_3f",
+                 "placa_femur_proximal_6f", "placa_femur_proximal_gancho_6f", "placa_coronoide", "placa_cabeca_radio_colo_2f", "placa_cabeca_radio_borda_3f",
                  *(f"placa_metacarpo_{p}" for p in ("reta_2p0_4f", "reta_2p0_6f", "colo_2p0", "rotacao_2p0", "grade_2p0_8f", "base_polegar_2p0")),
                  *(f"placa_falange_{p}_1p5" + (f"_{n}f" if n else "") for p, n in (("reta", 4), ("reta", 6), ("T", 0), ("T_pequena", 0), ("Y", 0), ("Z", 0), ("condilar", 0), ("gancho", 0)))}   # têm desenho direito/esquerdo: a malha é espelhada
 COLECAO = "Implants_Instruments"          # a mesma coleção usada por atlas.import_implant

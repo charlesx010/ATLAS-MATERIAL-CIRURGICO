@@ -1,5 +1,5 @@
 """Integração com o open-ortho-atlas SEM modificá-lo.
-Uso: python testes/testar_ponte_atlas.py <clone do open-ortho-atlas> <ossos_membro_superior_descompactado.glb>
+Uso: python testes/testar_ponte_atlas.py <clone do open-ortho-atlas> <ossos_membro_superior_descompactado.glb> [ossos_membro_inferior_descompactado.glb]
 Monta uma região mínima (só ossos públicos) porque os .blend mestres ficam no Drive."""
 import os, sys, tempfile
 import bpy
@@ -60,6 +60,27 @@ for lado in "RL":
                 q = ie @ (ims[0].matrix_world @ v.co); _, c, n, _ = e.closest_point_on_mesh(q); pior = min(pior, (q - c).dot(n))
             assert pior > -.0003, (lado, pior)
         print(f"PASS {m} lado {lado}: placa encosta a {min(ds)*1000:.2f} mm")
+
+# membro inferior: implantes do fêmur proximal nos dois lados
+if len(sys.argv) > 3:
+    r2 = f"{raiz}/regioes/02_membro_inferior"; os.makedirs(r2); bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=sys.argv[3]); c = bpy.data.collections.new("L1_ossos"); bpy.context.scene.collection.children.link(c)
+    for o in list(bpy.data.objects):
+        for k in list(o.users_collection): k.objects.unlink(o)
+        c.objects.link(o)
+    bpy.ops.wm.save_as_mainfile(filepath=f"{r2}/02_membro_inferior.blend")
+    for lado in "RL":
+        atlas.load_region("02_membro_inferior", side=lado, layers=["L1"], catalog_root=raiz); fe = next(o for o in bpy.data.objects if o.name == f"bone.femur.{lado}"); im = fe.matrix_world.inverted()
+        for m in ("dhs_no_femur", "dhs_com_lamina_helicoidal", "dhs_com_placa_trocanterica", "dcs_no_femur", "placa_lamina_95_no_femur", "placa_lamina_130_no_femur", "sistema_de_colo_no_femur", "placa_proximal_no_femur", "placa_gancho_no_femur"):
+            ims = [o for o in mat.montar(m, side=lado) if o.type == "MESH"]; itens = mat._encaixes()["_montagens"][m]
+            def dentro(p):                                                # mm positivos: dentro do osso
+                q = im @ p; _, c_, n_, _ = fe.closest_point_on_mesh(q); return -(q - c_).dot(n_) * 1000
+            ds = [(im @ (ims[0].matrix_world @ v.co) - fe.closest_point_on_mesh(im @ (ims[0].matrix_world @ v.co))[1]).length for v in list(ims[0].data.vertices)[::31]]; assert min(ds) < .002, (m, lado, min(ds))
+            pontas = []
+            for o, i in zip(ims, itens):
+                if i.get("local") in ("eixo", "subcondral"):
+                    L = int(i["peca"].split("x")[-1]) / 1000; pontas.append(dentro(o.matrix_world @ Vector((0, 0, -L))))
+            assert all(p > 2 for p in pontas), (m, lado, pontas); assert all(o.matrix_world.to_3x3().determinant() > 0 for o in ims)
+            print(f"PASS {m} lado {lado}: placa a {min(ds)*1000:.2f} mm; pontas dentro da cabeça e do colo: {[round(p, 1) for p in pontas]}")
 
 # função original do atlas apontando para a nossa biblioteca
 for pid in mat.listar():

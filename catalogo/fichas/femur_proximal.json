@@ -1,0 +1,48 @@
+{
+ "id": "femur_proximal",
+ "lote": 8,
+ "nome_pt": "Placa bloqueada de fêmur proximal: 6 furos na haste",
+ "familia_catalogo": "placa_bloqueada_de_femur_proximal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_femur_proximal_6f"
+ ],
+ "medidas": [
+  {
+   "medida": "furos proximais",
+   "valor": "dois de 7,3 e um de 5,0, que converge com o primeiro",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2004/lcp-proximal-femur-45",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "desenho",
+   "valor": "direita e esquerda; furos combinados na haste",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2004/lcp-proximal-femur-45",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "ângulos no modelo",
+   "valor": "101, 106 e 122 graus com a diáfise",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura",
+   "valor": "6,0 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "163 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

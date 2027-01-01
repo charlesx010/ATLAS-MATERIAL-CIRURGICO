@@ -62,12 +62,12 @@ placas_de_metacarpo_e_falange;Placas de metacarpo e falange;metacarpal and phala
 placa_de_sinfise_pubica;Placa de sínfise púbica;symphyseal plate;trauma;placas_pelve_membro_inferior;pelve;4-6 furos;aço;B;4;planejado
 placa_pre_curvada_de_pelve_e_acetabulo;Placa pré-curvada de pelve e acetábulo;pelvic brim plate;trauma;placas_pelve_membro_inferior;acetábulo;infrapectínea, suprapectínea;aço;C;4;planejado
 placa_mola_de_parede_posterior;Placa mola de parede posterior;spring plate;trauma;placas_pelve_membro_inferior;acetábulo;2-3 furos;aço;A;4;planejado
-parafuso_deslizante_do_quadril_dhs;Parafuso deslizante do quadril (DHS);sliding hip screw;trauma;placas_pelve_membro_inferior;fêmur proximal;130-150 graus, 2-12 furos;aço;B;4;planejado
-placa_estabilizadora_trocanterica;Placa estabilizadora trocantérica;trochanter stabilising plate;trauma;placas_pelve_membro_inferior;fêmur proximal;acoplável ao DHS;aço;B;4;planejado
-parafuso_condilar_dinamico_dcs;Parafuso condilar dinâmico (DCS);dynamic condylar screw;trauma;placas_pelve_membro_inferior;fêmur proximal e distal;95 graus, 5-22 furos;aço;B;4;planejado
-placa_lamina_angulada;Placa-lâmina angulada;angled blade plate;trauma;placas_pelve_membro_inferior;fêmur;95, 110, 130 graus;aço;B;4;planejado
-sistema_de_colo_femoral_com_placa_curta;Sistema de colo femoral com placa curta;femoral neck system;trauma;placas_pelve_membro_inferior;colo do fêmur;1 e 2 furos;titânio;B;4;planejado
-placa_bloqueada_de_femur_proximal;Placa bloqueada de fêmur proximal;proximal femur locking plate;trauma;placas_pelve_membro_inferior;fêmur proximal;4-16 furos, com gancho;aço, titânio;B;4;planejado
+parafuso_deslizante_do_quadril_dhs;Parafuso deslizante do quadril (DHS);sliding hip screw;trauma;placas_pelve_membro_inferior;fêmur proximal;130-150 graus, 2-12 furos;aço;B;4;em_aprovacao
+placa_estabilizadora_trocanterica;Placa estabilizadora trocantérica;trochanter stabilising plate;trauma;placas_pelve_membro_inferior;fêmur proximal;acoplável ao DHS;aço;B;4;em_aprovacao
+parafuso_condilar_dinamico_dcs;Parafuso condilar dinâmico (DCS);dynamic condylar screw;trauma;placas_pelve_membro_inferior;fêmur proximal e distal;95 graus, 5-22 furos;aço;B;4;em_aprovacao
+placa_lamina_angulada;Placa-lâmina angulada;angled blade plate;trauma;placas_pelve_membro_inferior;fêmur;95, 110, 130 graus;aço;B;4;em_aprovacao
+sistema_de_colo_femoral_com_placa_curta;Sistema de colo femoral com placa curta;femoral neck system;trauma;placas_pelve_membro_inferior;colo do fêmur;1 e 2 furos;titânio;B;4;em_aprovacao
+placa_bloqueada_de_femur_proximal;Placa bloqueada de fêmur proximal;proximal femur locking plate;trauma;placas_pelve_membro_inferior;fêmur proximal;4-16 furos, com gancho;aço, titânio;B;4;em_aprovacao
 placa_bloqueada_lateral_de_femur_distal;Placa bloqueada lateral de fêmur distal;lateral distal femur locking plate;trauma;placas_pelve_membro_inferior;fêmur distal;5-15 furos, D/E;aço, titânio;C;4;planejado
 placa_medial_de_femur_distal;Placa medial de fêmur distal;medial distal femur plate;trauma;placas_pelve_membro_inferior;fêmur distal;D/E;aço, titânio;B;4;planejado
 placa_de_osteotomia_femoral_distal;Placa de osteotomia femoral distal;distal femoral osteotomy plate;trauma;placas_pelve_membro_inferior;fêmur distal;medial e lateral;aço, titânio;B;4;planejado

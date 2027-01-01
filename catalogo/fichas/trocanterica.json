@@ -1,0 +1,34 @@
+{
+ "id": "trocanterica",
+ "lote": 8,
+ "nome_pt": "Placa estabilizadora trocantérica",
+ "familia_catalogo": "placa_estabilizadora_trocanterica",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_estabilizadora_trocanterica"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura",
+   "valor": "2,0 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "furos da colher",
+   "valor": "10 furos pequenos e um oval para o antirrotação",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "encaixe",
+   "valor": "por cima da placa de DHS de 4 furos",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "forma",
+   "valor": "moldada ao trocânter maior do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "sem medida publicada encontrada"
+  }
+ ]
+}

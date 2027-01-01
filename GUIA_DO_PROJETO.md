@@ -16,8 +16,9 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 | Lote 05 (clavícula e ombro) | Aprovado, 5 famílias e 13 placas |
 | Lote 06 (cotovelo) | Aprovado, 7 famílias e 16 peças |
 | Lote 07 (metacarpo e falange) | Aprovado, 14 placas |
+| Lote 08 (fêmur proximal) | Em aprovação, 12 placas e 9 montagens |
 | Montagens no osso | Placa de úmero proximal com 12 parafusos, a 8 mm do topo do tubérculo maior; haste cefalomedular no fêmur, toda dentro do osso |
-| Próximo passo | Lote 08: fêmur proximal. Depois: fêmur distal e joelho, tornozelo e pé |
+| Próximo passo | Aprovação do lote 08. Depois: fêmur distal e joelho, tornozelo e pé |
 
 Peças-piloto: parafuso cortical 3,5, parafuso bloqueado 3,5, placa reta bloqueada 3,5 de 7 furos, placa de úmero proximal (tipo PHILOS), haste cefalomedular curta (tipo PFNA) e afastador de Hohmann.
 
@@ -101,7 +102,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 7. Limites conhecidos
 
-- **Medidas:** 161 têm fonte, 157 estão `a_confirmar` e 32 são decisões de desenho. Cada ficha diz se o documento foi aberto ou se a fonte veio de trecho de busca.
+- **Medidas:** 183 têm fonte, 183 estão `a_confirmar` e 39 são decisões de desenho. Cada ficha diz se o documento foi aberto ou se a fonte veio de trecho de busca.
 - **Atlas completo:** os testes usaram os ossos públicos do atlas. O arquivo principal do Blender ainda não foi testado, por passar do limite do Drive.
 - **Um só esqueleto:** o encaixe vale para os ossos do atlas, não para qualquer paciente.
 - **Conferência de malha:** a placa reta ainda tem 20 triângulos sobrepostos microscópicos, sem efeito visível esperado. O verificador da skill do Blender pode acusar "z-fighting".
@@ -110,7 +111,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 8. Pendências que dependem de você
 
-1. Nenhuma no momento. O lote 08 (fêmur proximal) está em produção.
+1. Aprovar o lote 08 (fêmur proximal) e escolher o grupo do lote 09.
 
 ## 9. Estrutura do repositório
 

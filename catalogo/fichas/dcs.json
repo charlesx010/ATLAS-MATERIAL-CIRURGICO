@@ -1,0 +1,34 @@
+{
+ "id": "dcs",
+ "lote": 8,
+ "nome_pt": "Placa de DCS: 95 graus, 8 furos",
+ "familia_catalogo": "parafuso_condilar_dinamico_dcs",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_dcs_95_8f"
+ ],
+ "medidas": [
+  {
+   "medida": "barril",
+   "valor": "25 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura e espessura",
+   "valor": "16,5 e 5,6 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "furos",
+   "valor": "2 redondos para esponjoso 6,5 e 6 ovais",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "posição no fêmur proximal",
+   "valor": "eixo 9 mm abaixo do centro da cabeça",
+   "status": "decisao_de_desenho",
+   "observacao": "deixa a rosca na metade inferior da cabeça e longe da cortical"
+  }
+ ]
+}

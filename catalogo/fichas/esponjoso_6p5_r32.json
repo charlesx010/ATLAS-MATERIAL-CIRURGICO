@@ -6,6 +6,8 @@
  "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
+  "parafuso_esponjoso_6p5_r32x55",
+  "parafuso_esponjoso_6p5_r32x60",
   "parafuso_esponjoso_6p5_r32x80"
  ],
  "medidas": [

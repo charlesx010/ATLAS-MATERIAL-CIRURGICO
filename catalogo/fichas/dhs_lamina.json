@@ -1,0 +1,30 @@
+{
+ "id": "dhs_lamina",
+ "lote": 8,
+ "nome_pt": "Lâmina helicoidal de DHS: 100 mm",
+ "familia_catalogo": "parafuso_deslizante_do_quadril_dhs",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "lamina_dhs_12p4x100"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento",
+   "valor": "100 mm, com placa de 135 graus e barril longo",
+   "status": "confirmada",
+   "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3590686/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "diâmetro das alas",
+   "valor": "12,4 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimento das alas",
+   "valor": "34 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

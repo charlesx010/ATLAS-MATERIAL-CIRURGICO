@@ -1,0 +1,52 @@
+{
+ "id": "placa_lamina",
+ "lote": 8,
+ "nome_pt": "Placa-lâmina: 95 graus com 9 furos e 130 graus com 4",
+ "familia_catalogo": "placa_lamina_angulada",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_lamina_130_4f",
+  "placa_lamina_95_9f"
+ ],
+ "medidas": [
+  {
+   "medida": "perfil e parafusos",
+   "valor": "lâmina em U, peça única; 4,5 cortical e 6,5 esponjoso",
+   "status": "confirmada",
+   "fonte": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-intertrochanteric/angled-blade-plate",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "posição da lâmina",
+   "valor": "ponta a 5-10 mm do osso subcondral",
+   "status": "confirmada",
+   "fonte": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/trochanteric-fracture-intertrochanteric/angled-blade-plate",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura, espessura e passo",
+   "valor": "16 mm, 5,6 mm e 16 mm na de 95 graus",
+   "status": "confirmada",
+   "fonte": "https://indianorthopaedic.com/605/condylar-blade-plate-95.htm",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "lâminas de 95 graus",
+   "valor": "50, 60, 70 e 80 mm; modelo 80",
+   "status": "confirmada",
+   "fonte": "https://indianorthopaedic.com/605/condylar-blade-plate-95.htm",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "lâmina de 130 graus",
+   "valor": "95 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura da lâmina",
+   "valor": "6,4 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}
