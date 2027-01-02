@@ -7,7 +7,7 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 | Item | Situação |
 |---|---|
 | Base técnica (gerar, exportar, fotografar, encaixar, testar) | Pronta |
-| Catálogo | 323 famílias listadas, cada uma com fase |
+| Catálogo | 324 famílias listadas, cada uma com fase |
 | Peças-piloto | Aprovadas; Hohmann refeito a seu pedido |
 | Lote 01 (parafusos e arruelas) | Aprovado |
 | Lote 02 (fios, cerclagem, hastes elásticas, grampos, botão) | Aprovado. Fase 2 fechada |
@@ -19,8 +19,9 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 | Lote 08 (fêmur proximal) | Aprovado, 12 placas e 9 montagens |
 | Lote 09 (fêmur distal e joelho) | Aprovado, 15 placas e 12 montagens |
 | Lote 10 (tornozelo e pé) | Aprovado, 16 placas e 16 montagens |
+| Lote 11 (pelve e acetábulo) | Em aprovação, 13 placas e 14 montagens |
 | Montagens no osso | Placa de úmero proximal com 12 parafusos, a 8 mm do topo do tubérculo maior; haste cefalomedular no fêmur, toda dentro do osso |
-| Próximo passo | Lote 11: pelve e acetábulo |
+| Próximo passo | Aprovação do lote 11 |
 
 Peças-piloto: parafuso cortical 3,5, parafuso bloqueado 3,5, placa reta bloqueada 3,5 de 7 furos, placa de úmero proximal (tipo PHILOS), haste cefalomedular curta (tipo PFNA) e afastador de Hohmann.
 
@@ -113,7 +114,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 8. Pendências que dependem de você
 
-1. Nenhuma no momento. O lote 11 (pelve e acetábulo) está em produção.
+1. Aprovar o lote 11 (pelve e acetábulo).
 
 ## 9. Estrutura do repositório
 

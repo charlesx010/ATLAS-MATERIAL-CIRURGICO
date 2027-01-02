@@ -1,0 +1,53 @@
+{
+ "id": "mola",
+ "lote": 11,
+ "nome_pt": "Placa mola de parede posterior: 2 e 3 furos",
+ "familia_catalogo": "placa_mola_de_parede_posterior",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_mola_2f",
+  "placa_mola_3f"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento",
+   "valor": "25 mm com 2 furos e 35 com 3, sem os dentes",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura e espessura",
+   "valor": "9 x 1,5 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "distância entre furos",
+   "valor": "10 mm, furos ovais",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "2,7 ou 3,5",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "número de dentes",
+   "valor": "2",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

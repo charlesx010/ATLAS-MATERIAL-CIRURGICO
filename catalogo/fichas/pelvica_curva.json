@@ -1,0 +1,52 @@
+{
+ "id": "pelvica_curva",
+ "lote": 11,
+ "nome_pt": "Placa curva de reconstrução pélvica 3,5: 7 furos",
+ "familia_catalogo": "placa_pre_curvada_de_pelve_e_acetabulo",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_pelvica_curva_r88_7f"
+ ],
+ "medidas": [
+  {
+   "medida": "raio na fonte",
+   "valor": "88 ou 108 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura e espessura",
+   "valor": "10,5 x 2,5 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "distância entre furos",
+   "valor": "16 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "curva no modelo",
+   "valor": "moldada na parede posterior do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "no centro cirúrgico a placa também é dobrada"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "sacroiliaca_anterior",
+ "lote": 11,
+ "nome_pt": "Placa anterior de sacroilíaca 3,5: 5 furos",
+ "familia_catalogo": "placa_anterior_de_sacroiliaca",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_sacroiliaca_anterior_5f"
+ ],
+ "medidas": [
+  {
+   "medida": "furos",
+   "valor": "cinco: dois craniais e três caudais",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura",
+   "valor": "2,5 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "tamanho",
+   "valor": "39 x 38 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

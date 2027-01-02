@@ -59,6 +59,8 @@ L9 = {"placa_lateral_no_femur_distal": (3.4, 2), "placa_medial_no_femur_distal":
       "osteotomia_de_abertura_da_tibia": (1.9, 2.5), "placa_posteromedial_no_plato": (1.9, 2.5), "placa_posterior_no_plato": (2.1, 5), "placa_em_malha_na_patela": (1.1, 1.9), "placa_de_borda_na_patela": (1.4, 2)}
 L10 = {"placa_anterolateral_na_tibia_distal": (1.8, 2.9), "placa_medial_na_tibia_distal": (2.1, 2.1), "placa_posterior_na_tibia_distal": (1.4, 3.0), "placa_lateral_na_fibula_distal": (1.9, 1.6), "placa_posterolateral_na_fibula_distal": (1.6, 1.2), "placa_gancho_no_maleolo_lateral": (1.5, 3.4), "placa_gancho_no_maleolo_medial": (1.1, 3.9), "placa_perimetral_no_calcaneo": (1.7, 2.3), "placa_do_seio_do_tarso_no_calcaneo": (1.9, 4.0), "placa_no_colo_do_talus": (1.6, 3.0), "placa_no_navicular": (1.3, 1.5), "placa_no_cuboide": (1.0, 3.7), "placa_na_primeira_tarsometatarsal": (1.5, 3.1), "placa_na_segunda_tarsometatarsal": (1.2, 1.9), "artrodese_metatarsofalangica_do_halux": (1.8, 1.4), "osteotomia_proximal_do_primeiro_metatarso": (1.3, 2.7)}
 L4.update(L9); L4.update(L10)
+L11 = {"placa_na_sinfise": (0.9, 3.9), "placa_de_6_furos_na_sinfise": (1.2, 4.1), "placa_na_borda_pelvica": (1.4, 4.0), "placa_na_coluna_anterior": (1.3, 2.4), "placa_suprapectinea_flexivel_no_acetabulo": (1.3, 2.9), "placa_suprapectinea_no_acetabulo": (1.6, 2.6), "placa_infrapectinea_no_acetabulo": (1.4, 2.3), "placa_sacroiliaca_anterior": (1.3, 2.5), "placa_na_parede_posterior": (1.9, 4.0), "placa_mola_na_parede_posterior": (0.9, 3.6), "placa_mola_de_2_furos_na_parede_posterior": (0.9, 5.2), "placa_de_rebordo_posterior": (0.8, 4.1), "placa_larga_de_rebordo_posterior": (1.0, 4.4)}
+L4.update(L11)
 sys.path.insert(0, os.path.join(R, 'pipeline/geometria')); import anatomicas as _an, joelho as _jo                                        # cantos das placas do joelho sem dobra: raio de curvatura do molde
 for p_, d_ in _jo.D.items():
     if "patela" in p_: continue
@@ -76,6 +78,19 @@ for p_, d_ in _pe.D.items():
     for dx, dy in ((1, 0), (0, 1), (.707, .707), (.707, -.707)):
         h_ = lambda s: _an.altura(c_, Q[:, 0] + s * dx * .5, Q[:, 1] + s * dy * .5)[0]; k_ = max(k_, float(np.abs(h_(1) - 2 * h_(0) + h_(-1)).max() / .25))
     ok(1 / max(k_, 1e-6) > 5, f"{p_}: canto dobrado, raio {1 / k_:.1f} mm")
+import pelve as _pv                                                    # lote 11: furos a distância certa sobre a placa dobrada, longe do fêmur e do sacro, cantos sem dobra
+for p_, d_ in _pv.D.items():
+    f_ = enc[p_][0]; ok(f_["osso_vizinho_mais_perto"][1] >= 2, f"{p_}: placa encosta em outro osso {f_['osso_vizinho_mais_perto']}"); ok(f_["parafuso_osso_vizinho_mm"][0] >= 1, f"{p_}: parafuso perto do quadril ou de outro osso {f_['parafuso_osso_vizinho_mm']}")
+    c_ = _an.molde(p_); Q = np.array([(float(_pv._arco(c_, x)) + r * np.cos(t), y + r * np.sin(t)) for g in d_["blocos"] for x, y, r in g for t in np.linspace(0, 6.28, 9)]); k_ = 0
+    for dx, dy in ((1, 0), (0, 1), (.707, .707), (.707, -.707)):
+        h_ = lambda s: _an.altura(c_, Q[:, 0] + s * dx * .5, Q[:, 1] + s * dy * .5)[0]; k_ = max(k_, float(np.abs(h_(1) - 2 * h_(0) + h_(-1)).max() / .25))
+    ok(1 / max(k_, 1e-6) > 5, f"{p_}: canto dobrado, raio {1 / k_:.1f} mm")
+    passo_ = 16 if "sinfise" in p_ or "r88" in p_ else 12 if "borda" in p_ or "coluna" in p_ else 10 if "mola" in p_ else 0
+    if passo_:
+        F_ = _an._pontos(c_, np.array([[h[0], h[1], 0] for h in _pv.plano(p_)["furos"] if h[2] != "K"])); D_ = np.linalg.norm(np.diff(F_, axis=0), axis=1); alvo_ = np.full(len(D_), passo_, float)
+        if "sinfise" in p_: alvo_[len(D_) // 2] = 18
+        ok(np.abs(D_ - alvo_).max() < .2, f"{p_}: distância entre furos {D_.round(1)}")
+ok(enc["_montagens"]["parafuso_iliossacral"][0]["margem_lateral_mm"] >= 2, "parafuso iliossacral perto da cortical")
 DIAM = lambda p: float(re.search(r"_(\d+(?:p\d+)?)(?:_r\w*?)?x\d+$", p)[1].replace("p", "."))
 PONTA = {"placa_medial_na_escapula": 3.3}                              # a borda do atlas é mais fina que o menor parafuso (8 mm)
 for nome, (fm, mg) in L4.items():

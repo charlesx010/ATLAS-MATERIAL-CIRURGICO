@@ -19,7 +19,7 @@ def inclinar(m, placas, fixos=(), passo=6, lim=24, folga=.7, margem=2.0, voltas=
             x, y, t, k = B[i][:4]; L_ = []
             for a in range(-lim, lim + 1, passo):
                 for b in range(-lim, lim + 1, passo):
-                    p, e, _ = an.moldar_furos([([x, y, des["esp"] - .06 * k], _eixo(a, b), t)], c)[0]; p = o + R @ p; d = R @ np.array(e); d /= np.linalg.norm(d)
+                    p, e, _ = an.moldar_furos([([x, y, des["esp"] + (.45 if t in "PO" else -.06) * k], _eixo(a, b), t)], c)[0]; p = o + R @ p; d = R @ np.array(e); d /= np.linalg.norm(d)
                     q = m.ray.intersects_location([p + d * .01], [-d])[0]
                     if len(q) < 2: continue
                     s = np.sort((p - q) @ d); s = s[s > 0]

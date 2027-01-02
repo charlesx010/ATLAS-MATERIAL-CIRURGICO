@@ -74,6 +74,7 @@ Placas de metacarpo e falange|metacarpal and phalangeal plates|mão|reta, T, Y, 
 Placa de sínfise púbica|symphyseal plate|pelve|4-6 furos|aço|B
 Placa pré-curvada de pelve e acetábulo|pelvic brim plate|acetábulo|infrapectínea, suprapectínea|aço|C
 Placa mola de parede posterior|spring plate|acetábulo|2-3 furos|aço|A
+Placa anterior de sacroilíaca|anterior sacroiliac plate|articulação sacroilíaca|5 furos|aço|B
 Parafuso deslizante do quadril (DHS)|sliding hip screw|fêmur proximal|130-150 graus, 2-12 furos|aço|B
 Placa estabilizadora trocantérica|trochanter stabilising plate|fêmur proximal|acoplável ao DHS|aço|B
 Parafuso condilar dinâmico (DCS)|dynamic condylar screw|fêmur proximal e distal|95 graus, 5-22 furos|aço|B

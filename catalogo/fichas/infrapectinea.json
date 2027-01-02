@@ -1,0 +1,63 @@
+{
+ "id": "infrapectinea",
+ "lote": 11,
+ "nome_pt": "Placa infrapectínea 3,5: 14 furos",
+ "familia_catalogo": "placa_pre_curvada_de_pelve_e_acetabulo",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_infrapectinea_14f"
+ ],
+ "medidas": [
+  {
+   "medida": "número de furos",
+   "valor": "14 (pequena) ou 16 (grande)",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura",
+   "valor": "2,5 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "altura na fonte",
+   "valor": "50 mm na pequena",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "altura no modelo",
+   "valor": "41 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "ajustada ao osso do atlas"
+  },
+  {
+   "medida": "largura no modelo",
+   "valor": "10 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "a fonte dá 11,5"
+  },
+  {
+   "medida": "posição dos furos",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

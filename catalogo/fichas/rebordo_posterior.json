@@ -1,0 +1,65 @@
+{
+ "id": "rebordo_posterior",
+ "lote": 11,
+ "nome_pt": "Placas de rebordo posterior do acetábulo: estreita e larga, 2 furos na haste",
+ "familia_catalogo": "placa_mola_de_parede_posterior",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_rebordo_posterior_estreita_2f",
+  "placa_rebordo_posterior_larga_2f"
+ ],
+ "medidas": [
+  {
+   "medida": "largura",
+   "valor": "17 mm na estreita e 29 na larga",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura",
+   "valor": "2,5 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "distância entre furos da haste",
+   "valor": "11 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos do rebordo",
+   "valor": "2,7",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "dentes",
+   "valor": "na ponta, junto ao rebordo",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "36 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "número de furos no rebordo",
+   "valor": "2 e 4",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

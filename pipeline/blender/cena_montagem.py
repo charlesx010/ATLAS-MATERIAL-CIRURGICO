@@ -14,6 +14,7 @@ DEMAIS = ("placa_de_colo_no_metacarpo_5", "placa_de_rotacao_no_metacarpo_4", "pl
 # cena: (ossos, montagem, direção da câmera, sobra em z nos dois sentidos)
 COTO = ["humerus", "ulna", "radius"]
 OMBRO = ["clavicle", "scapula"]
+PV = ["hip_bone", "contra", "sacrum", "femur"]                                 # "contra" e "sacrum" vêm do segundo arquivo: --contexto
 PE = ["tibia", "fibula", "talus", "calcaneus", "navicular", "cuboid", "sesamoid_bones_of_foot"] + [f"{n}_cuneiform" for n in ("medial", "intermediate", "lateral")] + [f"{n}_metatarsal" for n in DEDOS] + [f"{p}_phalanx_of_{n}_finger_of_foot" for p in ("proximal", "middle", "distal") for n in DEDOS]
 LOTE_04 = {
     "volar": (MAO, "placa_volar_no_radio", (-.25, -1, .1), .012), "dorsal": (MAO, "placas_dorsais_no_radio", (-.38, 1, .12), .012), "dorsal_t": (MAO, "placa_dorsal_T_no_radio", (-.2, 1, .12), .014),
@@ -72,6 +73,24 @@ LOTE_04 = {
     "cal_rx": (["calcaneus"], "placa_perimetral_no_calcaneo", (0.1, -0.1, 1), 0.016),
     "mtf_rx": (["first_metatarsal", "proximal_phalanx_of_first_finger_of_foot", "distal_phalanx_of_first_finger_of_foot"], "artrodese_metatarsofalangica_do_halux", (1, 0, 0.1), 0.016),
     "pat_rx": (["patella", "femur", "tibia", "fibula"], "placa_em_malha_na_patela", (-1, -0.1, 0.1), 0.01),
+    "sinf4": (PV, "placa_na_sinfise", (0.15, -1, 0.9), 0.04),
+    "sinf6": (PV, "placa_de_6_furos_na_sinfise", (-0.15, -1, 0.9), 0.03),
+    "borda": (PV, "placa_na_borda_pelvica", (0.45, -1, 0.9), 0.02),
+    "colant": (PV, "placa_na_coluna_anterior", (0.35, -1, 0.9), 0.02),
+    "supraf": (PV, "placa_suprapectinea_flexivel_no_acetabulo", (1, -0.75, 0.75), 0.02),
+    "supra": (PV, "placa_suprapectinea_no_acetabulo", (1, -0.75, 0.75), 0.02),
+    "infra": (["hip_bone", "femur"], "placa_infrapectinea_no_acetabulo", (1, 0.1, 0.25), 0.02),
+    "sacroil": (PV, "placa_sacroiliaca_anterior", (0.25, -1, 0.7), 0.05),
+    "parede": (["hip_bone", "femur"], "placa_na_parede_posterior", (-0.6, 1, 0.1), 0.02),
+    "mola3": (["hip_bone", "femur"], "placa_mola_na_parede_posterior", (-0.6, 1, 0.1), 0.02),
+    "mola2": (["hip_bone", "femur"], "placa_mola_de_2_furos_na_parede_posterior", (-0.6, 1, 0.1), 0.02),
+    "reb_e": (["hip_bone", "femur"], "placa_de_rebordo_posterior", (-0.6, 1, 0.1), 0.02),
+    "reb_l": (["hip_bone", "femur"], "placa_larga_de_rebordo_posterior", (-0.6, 1, 0.1), 0.02),
+    "iliossacral": (["hip_bone", "sacrum", "contra"], "parafuso_iliossacral", (-0.75, 1, 0.25), 0.05),
+    "ilio_rx": (["hip_bone", "sacrum", "contra"], "parafuso_iliossacral", (0, -1, 0.7), 0.05),
+    "sinf_rx": (["hip_bone", "contra"], "placa_na_sinfise", (0, -1, 0.1), 0.03),
+    "supra_rx": (["hip_bone", "femur"], "placa_suprapectinea_no_acetabulo", (0.1, -1, 0.1), 0.03),
+    "parede_rx": (["hip_bone", "femur"], "placa_na_parede_posterior", (1, 0.1, 0.05), 0.03),
     "tuberculo": (["humerus"], "placa_no_tuberculo_maior", (-1, -.35, .12), .014),
 }
 
@@ -100,6 +119,7 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     r = op("--res", 1200); estudio.preparar((int(r * .8), r), op("--am", 64)); bpy.context.scene.cycles.transparent_max_bounces = 16
     bpy.ops.import_scene.gltf(filepath=a[0])
+    if "--contexto" in a: bpy.ops.import_scene.gltf(filepath=op("--contexto", ""))
     q = a[1]; alvo = {"umero": ["humerus"], "femur": ["femur"], "patela": ["patella", "femur", "tibia"], "sindesmose": ["tibia", "fibula", "talus", "calcaneus"], "fibula": ["tibia", "fibula", "talus", "calcaneus"], "ponte": ["femur"], **{k: v[0] for k, v in LOTE_04.items()}}[q]
     ossos = []
     for o in list(bpy.data.objects):
@@ -133,7 +153,7 @@ def main():
     estudio.area(c + (-V * 2.0 + lado * 1.2 + Vector((0, 0, 1.6))) * T, c, 1.0 * T, 45 * T * T, (.75, .9, 1))
     if q in ("fibula", "ponte", *LOTE_04): estudio.area(c + (V * 3.0 + Vector((0, 0, .9))) * T, c, 3.2 * T, 60 * T * T)     # placa polida de frente para a câmera
     if q in LOTE_04 and d[1] > 0: estudio.area(c + (V * 3.0 - Vector((0, 0, 1.5))) * T, c, 3.2 * T, 55 * T * T)          # luz baixa para a face dorsal
-    if "femur" in alvo + ["tibia" in alvo and "femur"] and q in LOTE_04:                                  # placa polida: luz grande onde a face externa reflete a câmera
+    if {"femur", "tibia", "hip_bone"} & set(alvo) and q in LOTE_04:                                  # placa polida: luz grande onde a face externa reflete a câmera
         n = (ims[0].matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); n = n if n.dot(V) > 0 else -n; rf = (2 * n.dot(V) * n - V).normalized(); estudio.area(c + rf * 3.0 * T, c, 3.4 * T, 70 * T * T)
     bpy.context.scene.render.filepath = a[2]; bpy.ops.render.render(write_still=True); print("RENDER", a[2])
 

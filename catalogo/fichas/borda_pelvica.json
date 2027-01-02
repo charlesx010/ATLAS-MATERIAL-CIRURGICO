@@ -1,0 +1,52 @@
+{
+ "id": "borda_pelvica",
+ "lote": 11,
+ "nome_pt": "Placa de rebordo pélvico 3,5: 12 furos",
+ "familia_catalogo": "placa_pre_curvada_de_pelve_e_acetabulo",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_borda_pelvica_12f"
+ ],
+ "medidas": [
+  {
+   "medida": "largura e espessura",
+   "valor": "10,5 x 2,5 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "distância entre furos",
+   "valor": "12 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos para fio",
+   "valor": "nas duas pontas",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "curvas",
+   "valor": "moldadas no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "a placa da fonte tem curva própria"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}
