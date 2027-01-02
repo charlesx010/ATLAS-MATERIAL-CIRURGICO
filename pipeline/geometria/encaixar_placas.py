@@ -73,4 +73,5 @@ def main():
     json.dump(e, open(a, "w"), indent=1, ensure_ascii=False)
 
 
-main()
+if __name__ == "__main__":
+    main()

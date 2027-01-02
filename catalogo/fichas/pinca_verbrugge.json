@@ -1,0 +1,40 @@
+{
+ "id": "pinca_verbrugge",
+ "lote": 15,
+ "nome_pt": "Pinça de Verbrugge",
+ "familia_catalogo": "pinca_de_verbrugge",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "pinca_verbrugge_240"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento",
+   "valor": "24 cm",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14078",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "ponta",
+   "valor": "9,5 mm",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14078",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "bocas",
+   "valor": "semicirculares; uma serrilhada e outra lisa; um aro grande",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14078",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "curvatura para baixo",
+   "valor": "não modelada",
+   "status": "decisao_de_desenho",
+   "observacao": "a fonte descreve bocas curvadas para baixo"
+  }
+ ]
+}

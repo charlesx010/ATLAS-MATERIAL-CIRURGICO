@@ -84,8 +84,33 @@ def montar(montagem, side="R", **k):
     for n, i in enumerate(_encaixes()["_montagens"][montagem]):
         nome = i["peca"] if n == 0 else f"{i['peca']}.{n:02d}"
         if "trajeto" in i: out += no_trajeto(i["peca"], i["trajeto"], i["avanco_mm"], side=side, nome=nome, **k)
-        else: out += carregar(i["peca"], matriz=_matriz(i["matriz_mm"]), side=side, nome=nome, partes=i.get("partes"), **k)
+        else:
+            novos = carregar(i["peca"], matriz=_matriz(i["matriz_mm"]), side=side, nome=nome, partes=i.get("partes"), **k)
+            if "abertura_graus" in i: abrir_pinca(novos, i["abertura_graus"])
+            if "deslocar_mm" in i: deslocar(novos, i["deslocar_mm"])
+            out += novos
     return out
+
+
+def _parte(o): return o.name.split(".")[1] if "." in o.name else o.get("parte", "")
+
+
+def abrir_pinca(objetos, graus):
+    """Abre a pinça em torno do pino, a partir da posição fechada. Para animar, chame com abrir_pinca(objs, novo - atual)."""
+    from math import radians, sin
+    for o in objetos:
+        p = o.get("parte") or _parte(o); s = {"braco_a": -1, "braco_b": 1}.get(p, 0); dx = {"fuso": -1, "porca": 1}.get(p, 0)
+        if s: o.matrix_world = o.matrix_world @ Matrix.Rotation(s * radians(graus) / 2, 4, "Y")
+        if dx and "braco_a" in "".join(k.name + str(k.get("parte", "")) for k in objetos): o.matrix_world = o.matrix_world @ Matrix.Translation((dx * .062 * sin(radians(graus) / 2), 0, 0))     # autocentrante: fuso e porca acompanham os braços
+    return objetos
+
+
+def deslocar(objetos, partes_mm):
+    """Move partes no eixo Z da peça. Ex.: {"sonda": -24} no medidor, {"sapata": 12, "fuso": 12} na Lowman."""
+    for o in objetos:
+        z = partes_mm.get(o.get("parte") or _parte(o))
+        if z: o.matrix_world = o.matrix_world @ Matrix.Translation((0, 0, z * .001))
+    return objetos
 
 
 def no_trajeto(pid, montagem, avanco_mm, side="R", **k):

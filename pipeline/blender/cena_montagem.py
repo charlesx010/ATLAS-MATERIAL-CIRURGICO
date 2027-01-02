@@ -16,6 +16,8 @@ COTO = ["humerus", "ulna", "radius"]
 OMBRO = ["clavicle", "scapula"]
 PV = ["hip_bone", "contra", "sacrum", "femur"]                                 # "contra" e "sacrum" vêm do segundo arquivo: --contexto
 PE = ["tibia", "fibula", "talus", "calcaneus", "navicular", "cuboid", "sesamoid_bones_of_foot"] + [f"{n}_cuneiform" for n in ("medial", "intermediate", "lateral")] + [f"{n}_metatarsal" for n in DEDOS] + [f"{p}_phalanx_of_{n}_finger_of_foot" for p in ("proximal", "middle", "distal") for n in DEDOS]
+PELVE = ["hip_bone", "sacrum", "contra"]
+ANTE = ["ulna", "radius"]
 LOTE_04 = {
     "volar": (MAO, "placa_volar_no_radio", (-.25, -1, .1), .012), "dorsal": (MAO, "placas_dorsais_no_radio", (-.38, 1, .12), .012), "dorsal_t": (MAO, "placa_dorsal_T_no_radio", (-.2, 1, .12), .014),
     "ponte_punho": (MAO, "placa_ponte_no_punho", (-.12, 1, .1), .004), "artrodese": (MAO, "artrodese_do_punho", (-.3, 1, .1), .006), "ulna": (MAO, "placa_gancho_na_ulna", (1, -.35, -.05), .006),
@@ -101,6 +103,21 @@ LOTE_04 = {
     "k_d2": (["femur"], "dhs_passo_2_fresa_tripla", (-0.35, -1, 0.1), 0.0),
     "k_d3": (["femur"], "dhs_passo_3_parafuso", (-0.35, -1, 0.1), 0.0),
     "k_d4": (["femur"], "dhs_passo_4_impactar_placa", (-0.6, -1, 0.15), 0.0),
+    "k_pc1": (["femur", *PELVE], "cefalomedular_passo_1_abrir_entrada", (-0.35, -1, 0.25), 0.0),                     # as mesmas etapas com os ossos vizinhos em posição cirúrgica
+    "k_pc5": (["femur", *PELVE], "cefalomedular_passo_5_lamina", (-0.3, -1, 0.15), 0.0),
+    "k_pt1": (["tibia", "fibula", "femur", "patella"], "tibia_passo_1_iniciador", (0.9, -0.8, 0.2), 0.0),
+    "k_pt4": (["tibia", "fibula", "femur", "patella"], "tibia_passo_4_martelo_fenestrado", (0.9, -0.8, 0.15), 0.0),
+    "k_u0": (ANTE, "placa_reta_na_ulna", (-1, 1, 0.2), 0.02),
+    "k_u1": (ANTE, "ulna_passo_1_reduzir_com_pontas", (-0.95, 0.35, 0.2), 0.0),
+    "k_u2": (ANTE, "ulna_passo_2_segurar_a_placa", (-0.95, 0.35, 0.2), 0.0),
+    "k_u3": (ANTE, "ulna_passo_3_brocar_com_guia_universal", (-1, -0.25, 0.3), 0.0),
+    "k_u4": (ANTE, "ulna_passo_4_medir", (-1, -0.15, 0.25), 0.0),
+    "k_u5": (ANTE, "ulna_passo_5_parafuso_cortical", (-1, -0.15, 0.25), 0.0),
+    "k_u6": (ANTE, "ulna_passo_6_brocar_para_bloqueado", (-1, -0.25, 0.3), 0.0),
+    "k_u7": (ANTE, "ulna_passo_7_parafuso_bloqueado", (-1, -0.15, 0.25), 0.0),
+    "k_f1": (["femur"], "femur_passo_1_segurar_com_lane", (-1, -0.7, 0.2), 0.0),
+    "k_f2": (["femur"], "femur_passo_2_brocar_para_bloqueado", (-0.3, -1, 0.15), 0.0),
+    "k_f3": (["femur"], "femur_passo_3_parafuso_bloqueado", (-0.3, -1, 0.15), 0.0),
     "h_cefa": (["femur", "hip_bone"], "haste_cefalomedular_longa_no_femur", (0.1, -1, 0.05), 0.01),
     "h_cefa_lat": (["femur"], "haste_cefalomedular_longa_no_femur", (-1, -0.1, 0.05), 0.01),
     "h_retro": (["femur", "tibia", "patella"], "haste_retrograda_no_femur", (0.1, -1, 0.05), 0.01),
@@ -136,6 +153,9 @@ LOTE_04 = {
     "parede_rx": (["hip_bone", "femur"], "placa_na_parede_posterior", (1, 0.1, 0.05), 0.03),
     "tuberculo": (["humerus"], "placa_no_tuberculo_maior", (-1, -.35, .12), .014),
 }
+
+
+POSICAO = {"k_pc": "quadril_em_aducao", "k_pt": "joelho_fletido"}
 
 
 def mat_osso(alfa=1.0, borda=.85):
@@ -179,6 +199,7 @@ def main():
     if q == "mao": ims += [o for m in DEMAIS for o in mat.montar(m)]
     if q == "artrodese": mat.posar("punho_em_extensao")
     if q in ("mtf", "mtf_rx"): mat.posar("halux_em_artrodese")
+    if q[:4] in POSICAO: mat.posar(POSICAO[q[:4]])
     if "--canal" in a:                                                    # osso com canal, aberto de frente para a câmera; --vazio sem implante, --fresa F só fresado até F
         M_ = LOTE_04[q][1]; n_ = LOTE_04[q][0][0]; T_ = json.load(open(f"{mat.RAIZ}/catalogo/encaixes.json"))["_trajetos"][M_]; novos = mat.osso_com_canal(n_); fr = op("--fresa", 1.0 if "--vazio" not in a else 0.0)
         for o in list(bpy.data.objects):
@@ -201,11 +222,14 @@ def main():
     elif q == "sindesmose": d = (-.75, -.9, .12); P += [p + Vector((0, 0, s)) for p in P for s in (-.035, .035)]
     else: P += [Vector((.025, 0, .028)), Vector((-.06, 0, 0))]; d = (-.22, -1, .08)
     if q.startswith("k_"):                                                # passos: o enquadramento ignora a sobra longa de fio guia
-        z0 = min(min((o.matrix_world @ Vector(c)).z for c in o.bound_box) for o in ims if "fio_guia" not in o.name); P = [o.matrix_world @ Vector(c) for o in ims if "fio_guia" not in o.name and "fio_kirsch" not in o.name for c in o.bound_box]
-        if q == "k_c2": P = [p for p in P if p.z < .1] + [Vector((-.05, 0, .12)), Vector((0, 0, -.4))]
-        if q == "k_t2": P = [p for p in P if p.z < -.34] + [Vector((0, 0, -.33)), Vector((.02, 0, -.79))]
-        if q in ("k_c1", "k_c3", "k_c4", "k_c5", "k_d1", "k_d2", "k_d3", "k_d4"): P += [Vector((.03, 0, .03)), Vector((-.03, 0, -.16))]
-        if q in ("k_t1", "k_t3", "k_t4"): P += [Vector((.03, 0, -.52))]
+        qb = q.replace("k_p", "k_"); z0 = min(min((o.matrix_world @ Vector(c)).z for c in o.bound_box) for o in ims if "fio_guia" not in o.name); P = [o.matrix_world @ Vector(c) for o in ims if "fio_guia" not in o.name and "fio_kirsch" not in o.name for c in o.bound_box]
+        if qb == "k_c2": P = [p for p in P if p.z < .1] + [Vector((-.05, 0, .12)), Vector((0, 0, -.4))]
+        if qb == "k_t2": P = [p for p in P if p.z < -.34] + [Vector((0, 0, -.33)), Vector((.02, 0, -.79))]
+        if qb in ("k_c1", "k_c3", "k_c4", "k_c5", "k_d1", "k_d2", "k_d3", "k_d4"): P += [Vector((.03, 0, .03)), Vector((-.03, 0, -.16))]
+        if qb in ("k_t1", "k_t3", "k_t4"): P += [Vector((.03, 0, -.52))]
+    PERTO = {"k_u1": 95, "k_u2": 105, "k_u3": 135, "k_u4": 105, "k_u5": 125, "k_u6": 150, "k_u7": 145, "k_f2": 200, "k_f3": 230}                       # raio do quadro, em mm, em volta do ponto de trabalho
+    if q in PERTO:
+        alvo_ = next((o for o in ims if o.name.startswith(("broca", "chave", "ponteira", "medidor"))), ims[0]).matrix_world.translation.copy(); P = [p for p in (o.matrix_world @ v.co for o in ims for v in list(o.data.vertices)[::9]) if (p - alvo_).length < PERTO[q] / 1000] + [alvo_ + Vector((0, 0, k * PERTO[q] / 2000)) for k in (-1, 1)]
     c = sum(P, Vector()) / len(P); T = max((p - c).length for p in P)
     estudio.enquadrar(P, d, 1.14)
     V = Vector(d).normalized(); lado = V.cross(Vector((0, 0, 1))).normalized()

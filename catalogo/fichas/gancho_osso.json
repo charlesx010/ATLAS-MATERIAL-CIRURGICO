@@ -1,0 +1,25 @@
+{
+ "id": "gancho_osso",
+ "lote": 15,
+ "nome_pt": "Gancho de osso agudo",
+ "familia_catalogo": "gancho_de_osso",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "gancho_osso_230"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento",
+   "valor": "230 mm, agudo, médio",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/Low_Profile_3_5_mm_Pelvic_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "raio do gancho",
+   "valor": "12 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "rugina_6",
+ "lote": 15,
+ "nome_pt": "Rugina de 6 mm, lâmina curva",
+ "familia_catalogo": "rugina_e_elevador_de_periosteo",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "rugina_6"
+ ],
+ "medidas": [
+  {
+   "medida": "lâmina",
+   "valor": "6 mm, curva, borda redonda",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "185 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

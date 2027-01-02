@@ -1,0 +1,38 @@
+{
+ "id": "medidores",
+ "lote": 15,
+ "nome_pt": "Medidores de profundidade pequeno e grande",
+ "familia_catalogo": "medidor_de_profundidade",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "medidor_profundidade_grande",
+  "medidor_profundidade_pequeno"
+ ],
+ "medidas": [
+  {
+   "medida": "pequeno",
+   "valor": "para parafusos 2,7 e menores ou 3,5",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "grande",
+   "valor": "para parafusos 4,5 e 6,5",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "alcance",
+   "valor": "60 e 110 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimentos",
+   "valor": "168 e 225 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

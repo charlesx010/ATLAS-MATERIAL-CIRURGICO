@@ -1,0 +1,32 @@
+{
+ "id": "entortador_de_barra",
+ "lote": 15,
+ "nome_pt": "Barra de entortar placas",
+ "familia_catalogo": "entortador_de_placas",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "entortador_placa_190"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento",
+   "valor": "190 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/Low_Profile_3_5_mm_Pelvic_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "uso",
+   "valor": "em par, em dois furos seguidos",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "fenda",
+   "valor": "3,9 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

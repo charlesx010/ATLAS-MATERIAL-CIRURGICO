@@ -3,7 +3,7 @@
  "lote": 14,
  "nome_pt": "Conjunto de entrada: broca 17, camisa 20/17, camisa centradora e mandril em T",
  "familia_catalogo": "fresa_proximal_trocanterica",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "broca_entrada_17",

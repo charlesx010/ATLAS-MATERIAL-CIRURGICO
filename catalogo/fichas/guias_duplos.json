@@ -1,0 +1,33 @@
+{
+ "id": "guias_duplos",
+ "lote": 15,
+ "nome_pt": "Guias duplos de broca 2,5/3,5 e 3,2/4,5",
+ "familia_catalogo": "guia_duplo_de_broca",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "guia_duplo_2p5_3p5",
+  "guia_duplo_3p2_4p5"
+ ],
+ "medidas": [
+  {
+   "medida": "camisa grande",
+   "valor": "dupla 4,5/3,2 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "camisa pequena",
+   "valor": "3,5/2,5 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos",
+   "valor": "115 e 130 mm entre camisas",
+   "status": "a_confirmar"
+  }
+ ]
+}

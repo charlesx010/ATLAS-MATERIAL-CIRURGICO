@@ -120,7 +120,7 @@ for k_, v_ in X13.items():
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import kit_hastes as _kt, hastes as _ht, trimesh as _tm                  # lote 14: instrumento no eixo do furo da haste, camisas que cabem umas nas outras, fio e fresa curvados no canal
 sys.path.insert(0, os.path.join(RAIZ, "pipeline")); from curvar import curvar as _cv
-K14 = {k: v for k, v in enc["_montagens"].items() if "_passo_" in k}; ok(len(K14) == 14, f"passos: {len(K14)}"); _c = _kt._curta()
+K14 = {k: v for k, v in enc["_montagens"].items() if "_passo_" in k and k.split("_")[0] not in ("ulna", "femur")}; ok(len(K14) == 14, f"passos: {len(K14)}"); _c = _kt._curta()
 for k_, v_ in K14.items():
     for i in v_:
         M = np.array(i["matriz_mm"]); p_ = i["peca"]; ok(p_ in ids["hi"] and p_ in ids["web"], f"{k_}: {p_} sem modelo"); ok(abs(np.linalg.det(M[:3, :3]) - 1) < 1e-3, f"{k_}: {p_} matriz não rígida")
@@ -140,6 +140,26 @@ _r = lambda p, n, f: f(np.hypot(*np.load(f"{RAIZ}/build/hi/{p}/{n}.npz")["v"][:,
 def _tubo(p, n): v = np.load(f"{RAIZ}/build/hi/{p}/{n}.npz")["v"]; c = v[(v[:, 2] > 20) & (v[:, 2] < v[:, 2].max() - 25)]; return np.hypot(c[:, 0], c[:, 1]) if len(c) else np.hypot(v[:, 0], v[:, 1])
 for fora, n1, dentro, n2 in (("camisa_entrada_20_17", "camisa", "broca_entrada_17", "broca"), ("camisa_lamina_16_11", "camisa", "camisa_lamina_11_3p2", "camisa"), ("camisa_lamina_16_11", "camisa", "broca_lamina_11", "broca"), ("camisa_bloqueio_11_8", "camisa", "camisa_bloqueio_8_4", "camisa"), ("camisa_bloqueio_8_4", "camisa", "broca_bloqueio_4p0x300", "broca"), ("camisa_lamina_11_3p2", "camisa", "fio_guia_3p2x400", "fio")):
     v = np.load(f"{RAIZ}/build/hi/{dentro}/{n2}.npz")["v"]; v = v[v[:, 2] < 90]; a_, b_ = _r(fora, n1, np.min), np.hypot(v[:, 0], v[:, 1]).max(); ok(0 < a_ - b_ < .35, f"{dentro} em {fora}: folga {a_ - b_:.2f} mm")
+import kit_trauma as _k5, trauma; from nucleo import QUALIDADE                                                   # lote 15: ferramenta que entra na peça certa, pinça fechada na medida do osso
+K15 = {k: v for k, v in enc["_montagens"].items() if "_passo_" in k and k.split("_")[0] in ("ulna", "femur")}; ok(len(K15) == 10, f"passos do lote 15: {len(K15)}")
+for k_, v_ in K15.items():
+    for i in v_:
+        p_ = i["peca"]; M = np.array(i["matriz_mm"]); ok(p_ in ids["hi"], f"{k_}: {p_} sem modelo"); ok(abs(np.linalg.det(M[:3, :3]) - 1) < 1e-3, f"{k_}: {p_} matriz não rígida")
+        if "abertura_graus" in i: ok(4 < i["abertura_graus"] < 30 and -3 < min(i["braco_a_ao_osso_mm"], i["braco_b_ao_osso_mm"]) < 1, f"{k_}: {p_} {i['abertura_graus']} graus, {i['braco_a_ao_osso_mm']} e {i['braco_b_ao_osso_mm']} mm")
+        if "passa_da_cortical_mm" in i: ok(1 <= i["passa_da_cortical_mm"] <= 4, f"{k_}: broca")
+        if p_.startswith("guia_"): ok(-.1 <= i["ao_osso_mm"] < 5, f"{k_}: {p_} a {i['ao_osso_mm']} mm")
+        if p_.startswith("perfurador"): ok(i["ao_osso_mm"] > 40, f"{k_}: perfurador a {i['ao_osso_mm']} mm")
+_v = lambda p, n: np.load(f"{RAIZ}/build/hi/{p}/{n}.npz")["v"]
+for b_, g_, n_ in (("broca_2p5x110", "guia_duplo_2p5_3p5", "guia"), ("broca_2p5x110", "guia_universal_3p5", "ponta"), ("broca_3p2x145", "guia_duplo_3p2_4p5", "guia"), ("broca_3p2x145", "guia_universal_4p5", "ponta"), ("broca_2p8x165", "guia_rosqueada_2p8", "guia"), ("broca_4p3x180", "guia_rosqueada_4p3", "guia")):
+    v = _v(b_, "broca"); v = v[v[:, 2] < 40]; f_ = np.hypot(*_v(g_, n_)[:, :2].T).min() - np.hypot(*v[:, :2].T).max(); ok(0 < f_ < .2, f"{b_} em {g_}: folga {f_:.2f} mm")
+_rn = lambda p, n: (lambda v: np.hypot(*v[v[:, 2] < -.5][:, :2].T))(_v(p, n))
+for c_, n_, par_ in (("chave_hexagonal_2p5", "chave", "parafuso_cortical_3p5x20"), ("chave_hexagonal_3p5", "chave", "parafuso_cortical_4p5x36"), ("chave_estrelada_T15", "chave", "parafuso_bloqueado_3p5x20"), ("ponteira_estrelada_T25x165", "ponteira", "parafuso_bloqueado_5p0x36")):
+    d_ = _k5.obter(c_)(QUALIDADE["web"])[n_][0]; s_ = trauma.obter(par_)(QUALIDADE["web"])["parafuso"][0]; x_ = (d_ ^ s_).volume(); ok(x_ < .2, f"{c_} não entra em {par_}: cruza {x_:.2f} mm3"); r_ = _rn(c_, n_).max(); ok(r_ > 1, f"{c_}: sem nariz")
+for p_ in _k5.PINCAS:
+    d_ = _k5.obter(p_)(QUALIDADE["web"])
+    for g_ in (0, 6, 14, 22, 28): x_ = (d_["braco_a"][0].rotate([0, -g_ / 2, 0]) ^ d_["braco_b"][0].rotate([0, g_ / 2, 0])).volume(); ok(x_ < .3, f"{p_}: braços se cruzam com {g_} graus ({x_:.2f} mm3)")
+for p_, L_ in (("pinca_pontas_130", 130), ("pinca_pontas_205", 205), ("pinca_serrilhada_143", 143), ("pinca_verbrugge_240", 240), ("pinca_lane_330", 330), ("gancho_osso_230", 230), ("empurrador_esfera_300", 300), ("entortador_placa_190", 190)):
+    z_ = np.concatenate([np.load(a)["v"][:, 2] for a in glob.glob(f"{RAIZ}/build/hi/{p_}/*.npz")]); ok(abs(np.ptp(z_) - L_) < 3, f"{p_}: comprimento {np.ptp(z_):.1f}")
 DIAM = lambda p: float(re.search(r"_(\d+(?:p\d+)?)(?:_r\w*?)?x\d+$", p)[1].replace("p", "."))
 PONTA = {"placa_medial_na_escapula": 3.3}                              # a borda do atlas é mais fina que o menor parafuso (8 mm)
 for nome, (fm, mg) in L4.items():

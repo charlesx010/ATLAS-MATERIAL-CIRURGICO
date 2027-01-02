@@ -1,0 +1,31 @@
+{
+ "id": "pinca_autocentrante",
+ "lote": 15,
+ "nome_pt": "Pinça autocentrante com trava rápida",
+ "familia_catalogo": "pinca_de_reducao_serrilhada_com_cremalheira",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "pinca_autocentrante_190"
+ ],
+ "medidas": [
+  {
+   "medida": "boca e trava",
+   "valor": "serrilhada, autocentrante, trava rápida",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "190 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "trava",
+   "valor": "fuso com porca",
+   "status": "decisao_de_desenho",
+   "observacao": "genérica"
+  }
+ ]
+}

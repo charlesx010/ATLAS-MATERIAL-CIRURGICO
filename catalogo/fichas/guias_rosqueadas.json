@@ -1,0 +1,45 @@
+{
+ "id": "guias_rosqueadas",
+ "lote": 15,
+ "nome_pt": "Guias rosqueadas 2,8 e 4,3 para furo bloqueado",
+ "familia_catalogo": "guia_de_broca_bloqueada",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "guia_rosqueada_2p8",
+  "guia_rosqueada_4p3"
+ ],
+ "medidas": [
+  {
+   "medida": "pequena",
+   "valor": "2,8 mm, centra a broca no furo bloqueado 3,5",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "grande",
+   "valor": "4,3 mm, para parafuso bloqueado 5,0",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "rosca",
+   "valor": "a do furo das placas aprovadas",
+   "status": "decisao_de_desenho",
+   "observacao": "piloto e lote 03"
+  },
+  {
+   "medida": "cor",
+   "valor": "verde",
+   "status": "decisao_de_desenho",
+   "observacao": "a fonte mostra aço"
+  },
+  {
+   "medida": "comprimentos",
+   "valor": "42 e 52 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

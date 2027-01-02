@@ -1,0 +1,39 @@
+{
+ "id": "chaves_hexagonais",
+ "lote": 15,
+ "nome_pt": "Chaves hexagonais 2,5 e 3,5 mm",
+ "familia_catalogo": "chave_hexagonal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "chave_hexagonal_2p5",
+  "chave_hexagonal_3p5"
+ ],
+ "medidas": [
+  {
+   "medida": "pequena",
+   "valor": "2,5 mm para parafuso 3,5",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/Low_Profile_3_5_mm_Pelvic_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "grande",
+   "valor": "está na caixa de grandes fragmentos",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cabo",
+   "valor": "fenolite marrom",
+   "status": "decisao_de_desenho",
+   "observacao": "aspecto das caixas clássicas"
+  },
+  {
+   "medida": "comprimentos",
+   "valor": "205 e 245 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "perfurador",
+ "lote": 15,
+ "nome_pt": "Perfurador ortopédico a bateria",
+ "familia_catalogo": "perfurador_ortopedico",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "perfurador_a_bateria"
+ ],
+ "medidas": [
+  {
+   "medida": "forma",
+   "valor": "pistola genérica, própria",
+   "status": "decisao_de_desenho",
+   "observacao": "sem copiar modelo comercial"
+  },
+  {
+   "medida": "dimensões",
+   "valor": "181 x 160 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "pinca_lowman",
+ "lote": 15,
+ "nome_pt": "Pinça de Lowman",
+ "familia_catalogo": "pinca_de_lowman",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "pinca_lowman_178"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento",
+   "valor": "178 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "abertura",
+   "valor": "até 35 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "forma",
+   "valor": "gancho, sapata de dois dentes e fuso",
+   "status": "decisao_de_desenho",
+   "observacao": "genérica"
+  }
+ ]
+}

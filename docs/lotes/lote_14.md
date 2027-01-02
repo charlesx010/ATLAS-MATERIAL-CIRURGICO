@@ -1,6 +1,6 @@
 # Lote 14: instrumental de haste e quadril (Fase 6)
 
-**Situação:** em aprovação. Folha de imagens: `previews/folha_lote_14.jpg`.
+**Situação:** aprovado em 02/01/2027. Guias em preto fosco mantidos. Folha de imagens: `previews/folha_lote_14.jpg`.
 
 - 34 peças: iniciador curvo, fios guia, fresas flexíveis, conjunto de entrada, guias de inserção cefalomedular e tibial com braço de mira, camisas da lâmina e do bloqueio, insersor da lâmina, martelo fenestrado, guia angulado, fresa tripla, chave e impactor de DHS.
 - 14 passos de cirurgia, cada um uma montagem pronta no osso:

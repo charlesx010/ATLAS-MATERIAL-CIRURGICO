@@ -1,0 +1,40 @@
+{
+ "id": "machos",
+ "lote": 15,
+ "nome_pt": "Machos 3,5, 4,5 e 6,5 mm",
+ "familia_catalogo": "macho",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "macho_3p5x110",
+  "macho_4p5x125",
+  "macho_6p5x195"
+ ],
+ "medidas": [
+  {
+   "medida": "macho 3,5",
+   "valor": "para cortical 3,5, 110 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "machos grandes",
+   "valor": "4,5 e 6,5 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "rosca",
+   "valor": "núcleo e passo dos parafusos aprovados",
+   "status": "decisao_de_desenho",
+   "observacao": "lote 01"
+  },
+  {
+   "medida": "comprimentos de 4,5 e 6,5",
+   "valor": "125 e 195 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

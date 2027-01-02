@@ -1,0 +1,39 @@
+{
+ "id": "limitadores_torque",
+ "lote": 15,
+ "nome_pt": "Limitadores de torque 1,5 e 4,0 Nm",
+ "familia_catalogo": "limitador_de_torque",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "limitador_torque_1p5",
+  "limitador_torque_4p0"
+ ],
+ "medidas": [
+  {
+   "medida": "pequeno",
+   "valor": "1,5 Nm, bloqueado 3,5",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "grande",
+   "valor": "4 Nm, bloqueado 5,0",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "dimensões",
+   "valor": "78 e 84 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "anel de cor",
+   "valor": "verde e azul",
+   "status": "decisao_de_desenho",
+   "observacao": "só para diferenciar"
+  }
+ ]
+}

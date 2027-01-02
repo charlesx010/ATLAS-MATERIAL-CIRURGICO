@@ -143,20 +143,20 @@ afastador_de_fukuda;Afastador de Fukuda;Fukuda retractor;instrumental;afastadore
 afastador_deltoide_de_browne;Afastador deltoide de Browne;deltoid retractor;instrumental;afastadores;ombro;curvo;aço;A;6;planejado
 afastadores_acetabulares_kit;Afastadores acetabulares (kit);acetabular retractors;instrumental;afastadores;quadril;cobra, duplo angulado, com fibra óptica;aço;B;6;planejado
 afastador_de_pcl_e_patela;Afastador de PCL e patela;PCL and patellar retractor;instrumental;afastadores;joelho;garfo e curvo;aço;A;6;planejado
-pinca_de_reducao_com_pontas_weber;Pinça de redução com pontas (Weber);pointed reduction forceps;instrumental;osso_e_reducao;geral;13-25 cm;aço;B;6;planejado
-pinca_de_verbrugge;Pinça de Verbrugge;Verbrugge bone-holding forceps;instrumental;osso_e_reducao;diáfises;17-28 cm;aço;B;6;planejado
-pinca_de_lane;Pinça de Lane;Lane bone-holding forceps;instrumental;osso_e_reducao;diáfises;22-45 cm;aço;B;6;planejado
-pinca_de_lowman;Pinça de Lowman;Lowman bone clamp;instrumental;osso_e_reducao;diáfises;12-20 cm;aço;B;6;planejado
-pinca_de_reducao_serrilhada_com_cremalheira;Pinça de redução serrilhada com cremalheira;serrated reduction forceps;instrumental;osso_e_reducao;diáfises pequenas;14-20 cm;aço;B;6;planejado
+pinca_de_reducao_com_pontas_weber;Pinça de redução com pontas (Weber);pointed reduction forceps;instrumental;osso_e_reducao;geral;13-25 cm;aço;B;6;em_aprovacao
+pinca_de_verbrugge;Pinça de Verbrugge;Verbrugge bone-holding forceps;instrumental;osso_e_reducao;diáfises;17-28 cm;aço;B;6;em_aprovacao
+pinca_de_lane;Pinça de Lane;Lane bone-holding forceps;instrumental;osso_e_reducao;diáfises;22-45 cm;aço;B;6;em_aprovacao
+pinca_de_lowman;Pinça de Lowman;Lowman bone clamp;instrumental;osso_e_reducao;diáfises;12-20 cm;aço;B;6;em_aprovacao
+pinca_de_reducao_serrilhada_com_cremalheira;Pinça de redução serrilhada com cremalheira;serrated reduction forceps;instrumental;osso_e_reducao;diáfises pequenas;14-20 cm;aço;B;6;em_aprovacao
 pinca_colinear;Pinça colinear;collinear reduction clamp;instrumental;osso_e_reducao;pelve, fêmur;com ponteiras;aço;C;6;planejado
 pinca_de_jungbluth_e_farabeuf_pelvica;Pinça de Jungbluth e Farabeuf pélvica;pelvic reduction clamp;instrumental;osso_e_reducao;pelve;3,5 e 4,5 mm;aço;C;6;planejado
 pinca_periarticular_grande;Pinça periarticular grande;large periarticular clamp;instrumental;osso_e_reducao;platô, fêmur distal;com esferas;aço;B;6;planejado
-gancho_de_osso;Gancho de osso;bone hook;instrumental;osso_e_reducao;geral;pequeno e grande;aço;A;6;planejado
-empurrador_com_esfera;Empurrador com esfera;ball spike pusher;instrumental;osso_e_reducao;pelve, geral;30 cm;aço;A;6;planejado
+gancho_de_osso;Gancho de osso;bone hook;instrumental;osso_e_reducao;geral;pequeno e grande;aço;A;6;em_aprovacao
+empurrador_com_esfera;Empurrador com esfera;ball spike pusher;instrumental;osso_e_reducao;pelve, geral;30 cm;aço;A;6;em_aprovacao
 joystick_com_cabo_em_t;Joystick com cabo em T;Schanz T-handle;instrumental;osso_e_reducao;geral;4-6 mm;aço;A;6;planejado
 osteotomo_e_formao;Osteótomo e formão;osteotome and chisel;instrumental;osso_e_reducao;geral;4-40 mm, reto e curvo;aço;A;6;planejado
 cureta;Cureta;curette;instrumental;osso_e_reducao;geral;000 a 6;aço;A;6;planejado
-rugina_e_elevador_de_periosteo;Rugina e elevador de periósteo;periosteal elevator;instrumental;osso_e_reducao;geral;Cobb, Key, Langenbeck, Freer;aço;A;6;planejado
+rugina_e_elevador_de_periosteo;Rugina e elevador de periósteo;periosteal elevator;instrumental;osso_e_reducao;geral;Cobb, Key, Langenbeck, Freer;aço;A;6;em_aprovacao
 goiva_pinca_saca_bocado;Goiva (pinça saca-bocado);rongeur;instrumental;osso_e_reducao;geral;Luer, Stille, dupla ação;aço;C;6;planejado
 cortador_de_osso_liston;Cortador de osso Liston;bone cutter;instrumental;osso_e_reducao;geral;14-27 cm;aço;B;6;planejado
 martelo_ortopedico;Martelo ortopédico;mallet;instrumental;osso_e_reducao;geral;200-900 g;aço, polímero;A;6;planejado
@@ -164,34 +164,34 @@ raspa_ossea;Raspa óssea;bone rasp;instrumental;osso_e_reducao;geral;plana, Putt
 impactor;Impactor;bone tamp;instrumental;osso_e_reducao;geral;reto, curvo;aço;A;6;planejado
 distrator_femoral_grande;Distrator femoral grande;large femoral distractor;instrumental;osso_e_reducao;fêmur, tíbia;com pinos;aço;C;6;planejado
 distrator_laminar;Distrator laminar;lamina spreader;instrumental;osso_e_reducao;geral;com e sem dentes;aço;B;6;planejado
-broca_helicoidal;Broca helicoidal;twist drill bit;instrumental;perfuracao_e_fixacao;geral;"1,1-4,5 mm; calibrada e longa";aço;A;6;planejado
+broca_helicoidal;Broca helicoidal;twist drill bit;instrumental;perfuracao_e_fixacao;geral;"1,1-4,5 mm; calibrada e longa";aço;A;6;em_aprovacao
 broca_canulada;Broca canulada;cannulated drill bit;instrumental;perfuracao_e_fixacao;geral;2,7-5,0 mm;aço;A;6;planejado
-guia_duplo_de_broca;Guia duplo de broca;double drill guide;instrumental;perfuracao_e_fixacao;geral;"1,5/2,0; 2,7/3,5; 3,2/4,5";aço;A;6;planejado
-guia_universal_com_mola;Guia universal com mola;universal drill guide;instrumental;perfuracao_e_fixacao;geral;3,5 e 4,5 mm;aço;B;6;planejado
-guia_de_broca_bloqueada;Guia de broca bloqueada;threaded drill guide;instrumental;perfuracao_e_fixacao;geral;"1,8; 2,8; 4,3 mm";aço;A;6;planejado
-medidor_de_profundidade;Medidor de profundidade;depth gauge;instrumental;perfuracao_e_fixacao;geral;pequeno e grande;aço;B;6;planejado
-macho;Macho;tap;instrumental;perfuracao_e_fixacao;geral;1,5-6,5 mm;aço;A;6;planejado
-chave_hexagonal;Chave hexagonal;hexagonal screwdriver;instrumental;perfuracao_e_fixacao;geral;"1,5; 2,5; 3,5 mm";aço, polímero;A;6;planejado
-chave_estrelada;Chave estrelada;star driver;instrumental;perfuracao_e_fixacao;geral;T4-T40;aço, polímero;A;6;planejado
-limitador_de_torque;Limitador de torque;torque limiter;instrumental;perfuracao_e_fixacao;geral;"0,8; 1,5; 4,0 Nm";aço, polímero;B;6;planejado
-escareador;Escareador;countersink;instrumental;perfuracao_e_fixacao;geral;"3,5; 4,5; 6,5 mm";aço;A;6;planejado
+guia_duplo_de_broca;Guia duplo de broca;double drill guide;instrumental;perfuracao_e_fixacao;geral;"1,5/2,0; 2,7/3,5; 3,2/4,5";aço;A;6;em_aprovacao
+guia_universal_com_mola;Guia universal com mola;universal drill guide;instrumental;perfuracao_e_fixacao;geral;3,5 e 4,5 mm;aço;B;6;em_aprovacao
+guia_de_broca_bloqueada;Guia de broca bloqueada;threaded drill guide;instrumental;perfuracao_e_fixacao;geral;"1,8; 2,8; 4,3 mm";aço;A;6;em_aprovacao
+medidor_de_profundidade;Medidor de profundidade;depth gauge;instrumental;perfuracao_e_fixacao;geral;pequeno e grande;aço;B;6;em_aprovacao
+macho;Macho;tap;instrumental;perfuracao_e_fixacao;geral;1,5-6,5 mm;aço;A;6;em_aprovacao
+chave_hexagonal;Chave hexagonal;hexagonal screwdriver;instrumental;perfuracao_e_fixacao;geral;"1,5; 2,5; 3,5 mm";aço, polímero;A;6;em_aprovacao
+chave_estrelada;Chave estrelada;star driver;instrumental;perfuracao_e_fixacao;geral;T4-T40;aço, polímero;A;6;em_aprovacao
+limitador_de_torque;Limitador de torque;torque limiter;instrumental;perfuracao_e_fixacao;geral;"0,8; 1,5; 4,0 Nm";aço, polímero;B;6;em_aprovacao
+escareador;Escareador;countersink;instrumental;perfuracao_e_fixacao;geral;"3,5; 4,5; 6,5 mm";aço;A;6;em_aprovacao
 extrator_de_parafuso;Extrator de parafuso;screw removal set;instrumental;perfuracao_e_fixacao;geral;cônico, trefina;aço;B;6;planejado
-entortador_de_placas;Entortador de placas;plate bender;instrumental;perfuracao_e_fixacao;geral;barras, prensa, alicate;aço;B;6;planejado
+entortador_de_placas;Entortador de placas;plate bender;instrumental;perfuracao_e_fixacao;geral;barras, prensa, alicate;aço;B;6;em_aprovacao
 alicate_de_cortar_fio;Alicate de cortar fio;wire cutter;instrumental;perfuracao_e_fixacao;geral;pequeno, grande;aço;B;6;planejado
 torcedor_de_fio;Torcedor de fio;wire twister;instrumental;perfuracao_e_fixacao;geral;alicate e manual;aço;B;6;planejado
 tensionador_de_cabo;Tensionador de cabo;cable tensioner;instrumental;perfuracao_e_fixacao;fêmur;com trava;aço;C;6;planejado
 tensionador_articulado_de_placa;Tensionador articulado de placa;articulated tension device;instrumental;perfuracao_e_fixacao;diáfises;4,5 mm;aço;C;6;planejado
-iniciador_curvo;Iniciador curvo;curved awl;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;canulado;aço;A;6;em_aprovacao
-fio_guia_com_oliva_para_haste;Fio guia com oliva para haste;ball-tip reaming rod;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;2,5-3,0 mm x 950 mm;aço;A;6;em_aprovacao
-fresa_flexivel;Fresa flexível;flexible reamer;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;8-18 mm;aço, nitinol;C;6;em_aprovacao
-fresa_proximal_trocanterica;Fresa proximal trocantérica;trochanteric reamer;instrumental;kits_de_haste_e_quadril;fêmur;15-17 mm;aço;B;6;em_aprovacao
-guia_de_insercao_cefalomedular;Guia de inserção cefalomedular;cephalomedullary aiming arm;instrumental;kits_de_haste_e_quadril;fêmur proximal;125, 130, 135 graus;alumínio, carbono, peek;C;6;em_aprovacao
-guia_de_insercao_tibial_e_femoral;Guia de inserção tibial e femoral;nail insertion handle;instrumental;kits_de_haste_e_quadril;tíbia, fêmur;com braço proximal;alumínio, carbono;C;6;em_aprovacao
-camisas_e_trocarte;Camisas e trocarte;protection sleeves and trocar;instrumental;kits_de_haste_e_quadril;geral;conjunto triplo;aço;B;6;em_aprovacao
-guia_angulado_de_dhs;Guia angulado de DHS;DHS angle guide;instrumental;kits_de_haste_e_quadril;fêmur proximal;130-150 graus;aço;B;6;em_aprovacao
-fresa_tripla_de_dhs;Fresa tripla de DHS;DHS triple reamer;instrumental;kits_de_haste_e_quadril;fêmur proximal;regulável;aço;B;6;em_aprovacao
-impactor_de_lamina_helicoidal;Impactor de lâmina helicoidal;helical blade impactor;instrumental;kits_de_haste_e_quadril;fêmur proximal;com trava;aço;B;6;em_aprovacao
-martelo_deslizante;Martelo deslizante;slide hammer;instrumental;kits_de_haste_e_quadril;geral;extração de haste;aço;B;6;em_aprovacao
+iniciador_curvo;Iniciador curvo;curved awl;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;canulado;aço;A;6;aprovado
+fio_guia_com_oliva_para_haste;Fio guia com oliva para haste;ball-tip reaming rod;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;2,5-3,0 mm x 950 mm;aço;A;6;aprovado
+fresa_flexivel;Fresa flexível;flexible reamer;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;8-18 mm;aço, nitinol;C;6;aprovado
+fresa_proximal_trocanterica;Fresa proximal trocantérica;trochanteric reamer;instrumental;kits_de_haste_e_quadril;fêmur;15-17 mm;aço;B;6;aprovado
+guia_de_insercao_cefalomedular;Guia de inserção cefalomedular;cephalomedullary aiming arm;instrumental;kits_de_haste_e_quadril;fêmur proximal;125, 130, 135 graus;alumínio, carbono, peek;C;6;aprovado
+guia_de_insercao_tibial_e_femoral;Guia de inserção tibial e femoral;nail insertion handle;instrumental;kits_de_haste_e_quadril;tíbia, fêmur;com braço proximal;alumínio, carbono;C;6;aprovado
+camisas_e_trocarte;Camisas e trocarte;protection sleeves and trocar;instrumental;kits_de_haste_e_quadril;geral;conjunto triplo;aço;B;6;aprovado
+guia_angulado_de_dhs;Guia angulado de DHS;DHS angle guide;instrumental;kits_de_haste_e_quadril;fêmur proximal;130-150 graus;aço;B;6;aprovado
+fresa_tripla_de_dhs;Fresa tripla de DHS;DHS triple reamer;instrumental;kits_de_haste_e_quadril;fêmur proximal;regulável;aço;B;6;aprovado
+impactor_de_lamina_helicoidal;Impactor de lâmina helicoidal;helical blade impactor;instrumental;kits_de_haste_e_quadril;fêmur proximal;com trava;aço;B;6;aprovado
+martelo_deslizante;Martelo deslizante;slide hammer;instrumental;kits_de_haste_e_quadril;geral;extração de haste;aço;B;6;aprovado
 haste_femoral_nao_cimentada;Haste femoral não cimentada;cementless femoral stem;artroplastia;quadril;quadril;cônica, metafisária, colo padrão e lateralizado;titânio poroso;C;7;planejado
 haste_femoral_cimentada;Haste femoral cimentada;cemented femoral stem;artroplastia;quadril;quadril;polida cônica, com colar;aço, cromo-cobalto;B;7;planejado
 haste_femoral_de_revisao;Haste femoral de revisão;revision femoral stem;artroplastia;quadril;quadril;modular estriada, longa;titânio;C;7;planejado
@@ -294,7 +294,7 @@ canula_de_artroscopia;Cânula de artroscopia;arthroscopic cannula;esporte;instru
 passador_de_sutura;Passador de sutura;suture passer;esporte;instrumental_de_artroscopia;ombro;anterógrado, retrógrado;aço;C;9;planejado
 empurrador_de_no;Empurrador de nó;knot pusher;esporte;instrumental_de_artroscopia;ombro;20 cm;aço;A;9;planejado
 bomba_e_equipo;Bomba e equipo;arthroscopy pump;esporte;instrumental_de_artroscopia;geral;torre;polímero;B;9;planejado
-perfurador_ortopedico;Perfurador ortopédico;orthopaedic drill;sala;motores_e_equipamentos;geral;pistola a bateria, mandril e engate rápido;alumínio, aço;C;10;planejado
+perfurador_ortopedico;Perfurador ortopédico;orthopaedic drill;sala;motores_e_equipamentos;geral;pistola a bateria, mandril e engate rápido;alumínio, aço;C;10;em_aprovacao
 serra_sagital_e_laminas;Serra sagital e lâminas;sagittal saw and blades;sala;motores_e_equipamentos;geral;lâminas 13-25 mm;alumínio, aço;C;10;planejado
 serra_reciproca;Serra recíproca;reciprocating saw;sala;motores_e_equipamentos;geral;lâmina 70 mm;alumínio, aço;C;10;planejado
 serra_de_gigli;Serra de Gigli;Gigli saw;sala;motores_e_equipamentos;geral;com cabos;aço;B;10;planejado

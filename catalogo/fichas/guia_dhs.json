@@ -3,7 +3,7 @@
  "lote": 14,
  "nome_pt": "Guia angulado de DHS 135 graus",
  "familia_catalogo": "guia_angulado_de_dhs",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "guia_angulado_dhs_135"

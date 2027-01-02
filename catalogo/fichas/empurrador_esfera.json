@@ -1,0 +1,25 @@
+{
+ "id": "empurrador_esfera",
+ "lote": 15,
+ "nome_pt": "Empurrador com esfera",
+ "familia_catalogo": "empurrador_com_esfera",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "empurrador_esfera_300"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento e esfera",
+   "valor": "300 mm, esfera de 6,5 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/Low_Profile_3_5_mm_Pelvic_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "ponta",
+   "valor": "2,6 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

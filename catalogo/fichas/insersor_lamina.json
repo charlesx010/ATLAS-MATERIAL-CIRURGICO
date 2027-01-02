@@ -3,7 +3,7 @@
  "lote": 14,
  "nome_pt": "Insersor da lâmina helicoidal",
  "familia_catalogo": "impactor_de_lamina_helicoidal",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "insersor_lamina"

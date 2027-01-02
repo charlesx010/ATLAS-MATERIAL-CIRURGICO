@@ -1,0 +1,33 @@
+{
+ "id": "pincas_de_pontas",
+ "lote": 15,
+ "nome_pt": "Pinças de redução com pontas 130 e 205 mm",
+ "familia_catalogo": "pinca_de_reducao_com_pontas_weber",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "pinca_pontas_130",
+  "pinca_pontas_205"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimentos",
+   "valor": "130 e 205 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/propelvis/resources/pro-st-52-en-ous.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "trava",
+   "valor": "cremalheira",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "abertura",
+   "valor": "limitada pela cremalheira",
+   "status": "a_confirmar"
+  }
+ ]
+}

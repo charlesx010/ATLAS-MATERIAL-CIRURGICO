@@ -1,0 +1,35 @@
+{
+ "id": "chaves_estreladas",
+ "lote": 15,
+ "nome_pt": "Chaves estreladas T15 e T25: inteiras e ponteiras",
+ "familia_catalogo": "chave_estrelada",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "chave_estrelada_T15",
+  "chave_estrelada_T25",
+  "ponteira_estrelada_T15",
+  "ponteira_estrelada_T25x165"
+ ],
+ "medidas": [
+  {
+   "medida": "T15",
+   "valor": "para bloqueado 3,5",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "T25",
+   "valor": "245 mm; ponteira de 165 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos da T15",
+   "valor": "205 e 110 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -162,6 +162,19 @@ for l in "RL":
         o = next(x for x in bpy.data.objects if x.name == f"bone.{n}.{l}"); ims = mat.montar(m, side=l); assert not any("parafuso_distal" in x.name for x in ims)
         df = min(dist(o, x.matrix_world @ v.co) for x in ims if "guia" in x.name and "fio" not in x.name or "braco" in x.name for v in list(x.data.vertices)[::25] if (x.matrix_world @ v.co - o.matrix_world @ o.data.vertices[0].co).length > 0 and "composito" in x.data.materials[0].name); assert df > 15, (m, l, df); print(f"PASS {m} lado {l}: guia a {df:.0f} mm do osso")
 
+# posições cirúrgicas: os vizinhos se movem, o osso operado não, e o instrumental deixa de cruzar a patela
+for l in "RL":
+    atlas.load_region("02_membro_inferior", side=l, layers=["L1"], catalog_root=raiz); ob = lambda n: next(x for x in bpy.data.objects if x.name == f"bone.{n}.{l}")
+    ims = [x for x in mat.montar("tibia_passo_1_iniciador", side=l) if x.type == "MESH"]; t0 = ob("tibia").matrix_world.copy(); V = [x.matrix_world @ v.co for x in ims for v in list(x.data.vertices)[::9]]; antes = min(dist(ob("patella"), p) for p in V)
+    n = mat.posar("joelho_fletido", side=l); dd = [min(dist(ob(k), p) for p in V) for k in ("femur", "patella")]; assert n == 2 and ob("tibia").matrix_world == t0 and antes < 0 < min(dd), (l, n, antes, dd); print(f"PASS joelho fletido lado {l}: iniciador a {dd[0]:.1f} mm do fêmur e a {dd[1]:.1f} da patela (em extensão cruzava {-antes:.1f} mm)")
+assert {g["ossos"][0] for g in mat._encaixes()["_poses"]["quadril_em_aducao"]} == {"hip_bone"}
+
+# pinças: abrem em torno do pino e fecham na espessura do osso, nos dois lados
+for l in "RL":
+    atlas.load_region("01_membro_superior", side=l, layers=["L1"], catalog_root=raiz); u = next(x for x in bpy.data.objects if x.name == f"bone.ulna.{l}")
+    for m in ("ulna_passo_1_reduzir_com_pontas", "ulna_passo_2_segurar_a_placa"):
+        ims = [x for x in mat.montar(m, side=l) if x.get("parte") in ("braco_a", "braco_b")]; dd = [min(dist(u, x.matrix_world @ v.co) for v in list(x.data.vertices)[::3]) for x in ims]; assert len(ims) == 4 and -1 < min(dd) and max(dd) < 6.5, (m, l, dd); print(f"PASS {m} lado {l}: braços a {' / '.join(f'{d:.1f}' for d in dd)} mm da ulna")
+
 # ossos com canal: troca só na cena, fresagem e corte, nos dois lados
 def vol(o):
     import bmesh

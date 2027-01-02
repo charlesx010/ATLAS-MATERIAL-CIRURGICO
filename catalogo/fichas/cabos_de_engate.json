@@ -1,0 +1,33 @@
+{
+ "id": "cabos_de_engate",
+ "lote": 15,
+ "nome_pt": "Cabos com engate rápido: reto e em T",
+ "familia_catalogo": "chave_estrelada",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "cabo_T_engate_rapido",
+  "cabo_engate_rapido"
+ ],
+ "medidas": [
+  {
+   "medida": "cabo reto",
+   "valor": "com engate rápido",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cabo em T",
+   "valor": "com engate rápido",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "dimensões",
+   "valor": "150 mm; travessa de 104 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "escareadores",
+ "lote": 15,
+ "nome_pt": "Escareadores 3,5 e 4,5 mm",
+ "familia_catalogo": "escareador",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "escareador_3p5",
+  "escareador_4p5"
+ ],
+ "medidas": [
+  {
+   "medida": "uso do pequeno",
+   "valor": "cortical 3,5 e esponjoso 4,0",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "uso do grande",
+   "valor": "parafusos 4,5 e 6,5",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "raio",
+   "valor": "o da cabeça do parafuso mais 0,15 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "lote 01"
+  },
+  {
+   "medida": "comprimentos",
+   "valor": "100 e 120 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

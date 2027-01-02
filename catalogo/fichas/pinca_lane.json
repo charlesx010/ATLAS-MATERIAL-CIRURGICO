@@ -1,0 +1,34 @@
+{
+ "id": "pinca_lane",
+ "lote": 15,
+ "nome_pt": "Pinça de Lane",
+ "familia_catalogo": "pinca_de_lane",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "pinca_lane_330"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento",
+   "valor": "33 cm",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14077",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "bocas",
+   "valor": "quadradas, 2 x 2 dentes e serrilha",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14077",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cabos",
+   "valor": "de alicate, cremalheira na ponta e gancho para a mão",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14077",
+   "leitura": "documento aberto e conferido"
+  }
+ ]
+}

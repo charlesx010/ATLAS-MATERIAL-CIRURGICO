@@ -25,6 +25,7 @@ Biblioteca 3D genérica de implantes e instrumentais, compatível com o `open-or
 - Lote 11 aprovado em 02/01/2027. Iliossacral mantido no trajeto com mais osso. Placa mola também montada sob a placa da parede posterior. Lote 12: hastes intramedulares.
 - Lote 12 aprovado em 02/01/2027. Haste umeral reta mantida. Criar fêmur, tíbia e úmero com canal medular neste repositório, sem mexer no atlas. Lote 13: fixador externo.
 - Lote 13 e ossos com canal aprovados em 02/01/2027. Delta do tornozelo mantém o pino do primeiro metatarso. Lote 14: instrumental de haste e quadril.
+- Lote 14 aprovado em 02/01/2027. Guias de inserção em preto fosco. Criar posições cirúrgicas só na cena: quadril em adução e joelho fletido. Lote 15: instrumental geral de trauma.
 - Referências: fontes públicas, inclusive sites de fabricantes e lojas.
 
 ## Regras
@@ -40,7 +41,7 @@ Dois ambientes Python 3.11: geometria (`requirements-geometria.txt`) e Blender 4
 python pipeline/geometria/gerar.py hi|web [id ...]      # malhas em build/
 python pipeline/blender/exportar_glb.py hi|web [id ...] # GLB em modelos/
 python pipeline/blender/estudio.py <id>                 # foto em previews/
-python pipeline/geometria/encaixar.py <pasta npz>; python pipeline/geometria/encaixar_fios.py <pasta npz>; python pipeline/geometria/encaixar_placas.py <pasta npz>; python pipeline/geometria/encaixar_anatomicas.py <pasta npz>; python pipeline/geometria/encaixar_ombro.py <pasta npz>; python pipeline/geometria/encaixar_cotovelo.py <pasta npz>; python pipeline/geometria/encaixar_mao.py <pasta npz>; python pipeline/geometria/encaixar_femur.py <pasta npz>; python pipeline/geometria/encaixar_joelho.py <pasta npz>; python pipeline/geometria/encaixar_pe.py <pasta npz>; python pipeline/geometria/encaixar_pelve.py <pasta npz>; python pipeline/geometria/encaixar_hastes.py <pasta npz>; python pipeline/geometria/encaixar_externo.py <pasta npz>; python pipeline/geometria/encaixar_kit.py <pasta npz>   # grava também catalogo/moldes.json; gerar as placas depois
+python pipeline/geometria/encaixar.py <pasta npz>; python pipeline/geometria/encaixar_fios.py <pasta npz>; python pipeline/geometria/encaixar_placas.py <pasta npz>; python pipeline/geometria/encaixar_anatomicas.py <pasta npz>; python pipeline/geometria/encaixar_ombro.py <pasta npz>; python pipeline/geometria/encaixar_cotovelo.py <pasta npz>; python pipeline/geometria/encaixar_mao.py <pasta npz>; python pipeline/geometria/encaixar_femur.py <pasta npz>; python pipeline/geometria/encaixar_joelho.py <pasta npz>; python pipeline/geometria/encaixar_pe.py <pasta npz>; python pipeline/geometria/encaixar_pelve.py <pasta npz>; python pipeline/geometria/encaixar_hastes.py <pasta npz>; python pipeline/geometria/encaixar_externo.py <pasta npz>; python pipeline/geometria/encaixar_kit.py <pasta npz>; python pipeline/geometria/posicoes.py <pasta npz> --gravar; python pipeline/geometria/encaixar_trauma.py <pasta npz>   # grava também catalogo/moldes.json; gerar as placas depois
 python pipeline/geometria/ossos.py <pasta npz>; python pipeline/blender/exportar_ossos.py   # ossos com canal, CC BY-SA 4.0
 python testes/testar_geometria.py
 python testes/testar_ponte_atlas.py <open-ortho-atlas> <ossos_superior.glb> [<ossos_inferior.glb>]

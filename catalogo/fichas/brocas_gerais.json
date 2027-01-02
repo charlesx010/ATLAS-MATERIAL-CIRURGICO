@@ -1,0 +1,50 @@
+{
+ "id": "brocas_gerais",
+ "lote": 15,
+ "nome_pt": "Brocas com engate rápido: 2,0, 2,5, 2,7, 2,8, 3,2, 3,5, 4,3 e 4,5 mm",
+ "familia_catalogo": "broca_helicoidal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "broca_2p0x125",
+  "broca_2p5x110",
+  "broca_2p7x125",
+  "broca_2p8x165",
+  "broca_3p2x145",
+  "broca_3p5x110",
+  "broca_4p3x180",
+  "broca_4p5x145"
+ ],
+ "medidas": [
+  {
+   "medida": "pequenos fragmentos",
+   "valor": "2,0 x 125, 2,5 x 110 dourada, 2,7 x 125, 2,8 x 165, 3,5 x 110 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "grandes fragmentos",
+   "valor": "3,2 x 145, 4,3 x 180, 4,5 x 145 mm",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "número de lâminas",
+   "valor": "duas em todas",
+   "status": "decisao_de_desenho",
+   "observacao": "a fonte usa três na de 2,7"
+  },
+  {
+   "medida": "comprimento do canal",
+   "valor": "35 a 75 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cauda",
+   "valor": "4,5 e 5,8 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

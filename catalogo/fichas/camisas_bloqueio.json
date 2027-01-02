@@ -3,7 +3,7 @@
  "lote": 14,
  "nome_pt": "Camisas de bloqueio 11/8 e 8/4, trocarte e broca 4,0",
  "familia_catalogo": "camisas_e_trocarte",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "broca_bloqueio_4p0x300",

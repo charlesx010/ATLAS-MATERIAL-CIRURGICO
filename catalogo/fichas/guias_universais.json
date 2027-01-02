@@ -1,0 +1,33 @@
+{
+ "id": "guias_universais",
+ "lote": 15,
+ "nome_pt": "Guias universais com mola 3,5 e 4,5",
+ "familia_catalogo": "guia_universal_com_mola",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "guia_universal_3p5",
+  "guia_universal_4p5"
+ ],
+ "medidas": [
+  {
+   "medida": "pequeno",
+   "valor": "3,5 mm; posição neutra e excêntrica",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Small_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "grande",
+   "valor": "4,5 mm; posição neutra e excêntrica",
+   "status": "confirmada",
+   "fonte": "https://rch.org.au/uploadedFiles/Main/Content/ortho/LCP_Large_Fragment.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "dimensões",
+   "valor": "camisa de 42 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

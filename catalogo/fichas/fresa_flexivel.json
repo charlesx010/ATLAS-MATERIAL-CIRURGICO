@@ -3,7 +3,7 @@
  "lote": 14,
  "nome_pt": "Fresas flexíveis: 9, 10, 11 e 12 mm",
  "familia_catalogo": "fresa_flexivel",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "fresa_flexivel_10p0",
