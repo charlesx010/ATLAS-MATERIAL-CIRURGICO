@@ -1,0 +1,55 @@
+{
+ "id": "fibula_distal_lateral",
+ "lote": 10,
+ "nome_pt": "Placa lateral de fíbula distal 2,7/3,5: 5 furos",
+ "familia_catalogo": "placa_anatomica_de_fibula_distal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_fibula_distal_lateral_5f"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento",
+   "valor": "99 mm com 5 furos; 73 com 3 e 229 com 15",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2010/2735-mm-lcp-lateral-distal-fibula",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos distais",
+   "valor": "cinco bloqueados 2,4/2,7",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2010/2735-mm-lcp-lateral-distal-fibula",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furo a mais no colo",
+   "valor": "um 2,7",
+   "status": "decisao_de_desenho",
+   "observacao": "preenche a passagem para a haste"
+  },
+  {
+   "medida": "espessura",
+   "valor": "2,3 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura",
+   "valor": "16 mm na ponta, 10,6 na haste",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

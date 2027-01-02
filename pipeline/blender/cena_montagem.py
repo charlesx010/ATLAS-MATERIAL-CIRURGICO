@@ -14,6 +14,7 @@ DEMAIS = ("placa_de_colo_no_metacarpo_5", "placa_de_rotacao_no_metacarpo_4", "pl
 # cena: (ossos, montagem, direção da câmera, sobra em z nos dois sentidos)
 COTO = ["humerus", "ulna", "radius"]
 OMBRO = ["clavicle", "scapula"]
+PE = ["tibia", "fibula", "talus", "calcaneus", "navicular", "cuboid", "sesamoid_bones_of_foot"] + [f"{n}_cuneiform" for n in ("medial", "intermediate", "lateral")] + [f"{n}_metatarsal" for n in DEDOS] + [f"{p}_phalanx_of_{n}_finger_of_foot" for p in ("proximal", "middle", "distal") for n in DEDOS]
 LOTE_04 = {
     "volar": (MAO, "placa_volar_no_radio", (-.25, -1, .1), .012), "dorsal": (MAO, "placas_dorsais_no_radio", (-.38, 1, .12), .012), "dorsal_t": (MAO, "placa_dorsal_T_no_radio", (-.2, 1, .12), .014),
     "ponte_punho": (MAO, "placa_ponte_no_punho", (-.12, 1, .1), .004), "artrodese": (MAO, "artrodese_do_punho", (-.3, 1, .1), .006), "ulna": (MAO, "placa_gancho_na_ulna", (1, -.35, -.05), .006),
@@ -50,6 +51,26 @@ LOTE_04 = {
     "tpost": (["femur", "tibia", "fibula"], "placa_posterior_no_plato", (-0.15, 1, 0.08), 0.03),
     "pat_m": (["patella", "femur", "tibia", "fibula"], "placa_em_malha_na_patela", (-0.15, -1, 0.1), 0.02),
     "pat_b": (["patella", "femur", "tibia", "fibula"], "placa_de_borda_na_patela", (-1, -0.3, 0.1), 0.02),
+    "td_al": (PE, "placa_anterolateral_na_tibia_distal", (-0.75, -0.9, 0.1), 0.02),
+    "td_med": (PE, "placa_medial_na_tibia_distal", (1, -0.6, 0.1), 0.02),
+    "td_post": (PE, "placa_posterior_na_tibia_distal", (0.1, 1, 0.1), 0.02),
+    "fi_lat": (PE, "placa_lateral_na_fibula_distal", (-1, -0.1, 0.05), 0.02),
+    "fi_post": (PE, "placa_posterolateral_na_fibula_distal", (-0.5, 1, 0.05), 0.02),
+    "ga_lat": (PE, "placa_gancho_no_maleolo_lateral", (-1, -0.3, 0.05), 0.02),
+    "ga_med": (PE, "placa_gancho_no_maleolo_medial", (1, -0.5, 0.05), 0.02),
+    "cal_p": (PE, "placa_perimetral_no_calcaneo", (-1, 0.1, 0.1), 0.02),
+    "cal_s": (PE, "placa_do_seio_do_tarso_no_calcaneo", (-1, 0.1, 0.1), 0.02),
+    "tal": (PE, "placa_no_colo_do_talus", (-0.9, -0.5, 0.7), 0.02),
+    "nav": (PE, "placa_no_navicular", (0.2, -0.7, 1), 0.02),
+    "cub": (PE, "placa_no_cuboide", (-0.8, -0.5, 0.8), 0.02),
+    "tmt1": (PE, "placa_na_primeira_tarsometatarsal", (0.6, -0.5, 0.9), 0.02),
+    "tmt2": (PE, "placa_na_segunda_tarsometatarsal", (0, -0.5, 1), 0.02),
+    "mtf": (PE, "artrodese_metatarsofalangica_do_halux", (0.2, -0.4, 1), 0.02),
+    "hal": (PE, "osteotomia_proximal_do_primeiro_metatarso", (1, -0.2, 0.5), 0.02),
+    "td_al_rx": (["tibia", "fibula", "talus"], "placa_anterolateral_na_tibia_distal", (0.1, -1, 0.05), 0.016),
+    "fi_rx": (["tibia", "fibula", "talus"], "placa_lateral_na_fibula_distal", (0, -1, 0.05), 0.016),
+    "cal_rx": (["calcaneus"], "placa_perimetral_no_calcaneo", (0.1, -0.1, 1), 0.016),
+    "mtf_rx": (["first_metatarsal", "proximal_phalanx_of_first_finger_of_foot", "distal_phalanx_of_first_finger_of_foot"], "artrodese_metatarsofalangica_do_halux", (1, 0, 0.1), 0.016),
     "pat_rx": (["patella", "femur", "tibia", "fibula"], "placa_em_malha_na_patela", (-1, -0.1, 0.1), 0.01),
     "tuberculo": (["humerus"], "placa_no_tuberculo_maior", (-1, -.35, .12), .014),
 }

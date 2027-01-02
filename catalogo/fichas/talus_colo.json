@@ -1,0 +1,46 @@
+{
+ "id": "talus_colo",
+ "lote": 10,
+ "nome_pt": "Placa de colo do tálus 2,4/2,7: 4 furos",
+ "familia_catalogo": "placa_de_talus_e_navicular",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_talus_colo_4f"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura",
+   "valor": "1,3 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "tamanho",
+   "valor": "21 x 14 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "furos",
+   "valor": "4",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "posição",
+   "valor": "face lateral do colo",
+   "status": "decisao_de_desenho",
+   "observacao": "abaixo da tíbia, sem tocar o navicular"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

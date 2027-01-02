@@ -1,0 +1,50 @@
+{
+ "id": "tibia_distal_anterolateral",
+ "lote": 10,
+ "nome_pt": "Placa anterolateral de tíbia distal 3,5: 7 furos",
+ "familia_catalogo": "placa_anterolateral_de_tibia_distal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_tibia_distal_anterolateral_7f"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento",
+   "valor": "106 mm com 7 furos; 80 a 288 mm com 5 a 21",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2007/lcp-anterolateral-distal-tibia-plate-35",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos da cabeça",
+   "valor": "quatro bloqueados e três de 2,0 mm para fio",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2007/lcp-anterolateral-distal-tibia-plate-35",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura",
+   "valor": "3,0 mm uniforme",
+   "status": "decisao_de_desenho",
+   "observacao": "a fonte dá 3,6 mm na haste e 2,5 na ponta"
+  },
+  {
+   "medida": "largura da cabeça",
+   "valor": "35 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

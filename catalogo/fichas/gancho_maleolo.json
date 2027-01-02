@@ -1,0 +1,48 @@
+{
+ "id": "gancho_maleolo",
+ "lote": 10,
+ "nome_pt": "Placa-gancho de maléolo 3,5: 3 furos (medial) e 4 furos (lateral)",
+ "familia_catalogo": "placa_gancho_de_maleolo",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_gancho_maleolo_lateral_4f",
+  "placa_gancho_maleolo_medial_3f"
+ ],
+ "medidas": [
+  {
+   "medida": "desenho",
+   "valor": "ganchos na ponta e furos alongados para 3,5",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2010/lcp-hook-35-for-distal-tibia-and-fibula",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "número de ganchos",
+   "valor": "2",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura",
+   "valor": "1,6 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "41 e 53 mm, sem os ganchos",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "entrada dos ganchos no osso",
+   "valor": "1,4 a 1,9 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "medida no osso do atlas"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

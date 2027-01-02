@@ -57,7 +57,8 @@ L4.update({"dhs_no_femur": (2.3, 8), "dhs_com_lamina_helicoidal": (2.3, 8), "dhs
            "sistema_de_colo_no_femur": (1.5, 10), "placa_proximal_no_femur": (3.2, 6), "placa_gancho_no_femur": (3.4, 6)})       # placas retas sobre a saliência do trocânter: folga maior que nas moldadas
 L9 = {"placa_lateral_no_femur_distal": (3.4, 2), "placa_medial_no_femur_distal": (3.5, 2), "osteotomia_medial_do_femur": (3, 1.6), "placa_oito_no_femur_distal": (1, 5), "placa_lateral_3p5_no_plato": (2.7, 4), "placa_lateral_4p5_no_plato": (3.1, 3.8), "placa_medial_no_plato": (1.9, 4),
       "osteotomia_de_abertura_da_tibia": (1.9, 2.5), "placa_posteromedial_no_plato": (1.9, 2.5), "placa_posterior_no_plato": (2.1, 5), "placa_em_malha_na_patela": (1.1, 1.9), "placa_de_borda_na_patela": (1.4, 2)}
-L4.update(L9)
+L10 = {"placa_anterolateral_na_tibia_distal": (1.8, 2.9), "placa_medial_na_tibia_distal": (2.1, 2.1), "placa_posterior_na_tibia_distal": (1.4, 3.0), "placa_lateral_na_fibula_distal": (1.9, 1.6), "placa_posterolateral_na_fibula_distal": (1.6, 1.2), "placa_gancho_no_maleolo_lateral": (1.5, 3.4), "placa_gancho_no_maleolo_medial": (1.1, 3.9), "placa_perimetral_no_calcaneo": (1.7, 2.3), "placa_do_seio_do_tarso_no_calcaneo": (1.9, 4.0), "placa_no_colo_do_talus": (1.6, 3.0), "placa_no_navicular": (1.3, 1.5), "placa_no_cuboide": (1.0, 3.7), "placa_na_primeira_tarsometatarsal": (1.5, 3.1), "placa_na_segunda_tarsometatarsal": (1.2, 1.9), "artrodese_metatarsofalangica_do_halux": (1.8, 1.4), "osteotomia_proximal_do_primeiro_metatarso": (1.3, 2.7)}
+L4.update(L9); L4.update(L10)
 sys.path.insert(0, os.path.join(R, 'pipeline/geometria')); import anatomicas as _an, joelho as _jo                                        # cantos das placas do joelho sem dobra: raio de curvatura do molde
 for p_, d_ in _jo.D.items():
     if "patela" in p_: continue
@@ -67,6 +68,14 @@ for p_, d_ in _jo.D.items():
         h_ = lambda s: _an.altura(c_, Q[:, 0] + s * dx * .5, Q[:, 1] + s * dy * .5)[0]; k_ = max(k_, float(np.abs(h_(1) - 2 * h_(0) + h_(-1)).max() / .25))
     ok(1 / max(k_, 1e-6) > (6 if "posterior" in p_ else 13), f"{p_}: canto dobrado, raio {1 / k_:.1f} mm")
     ok(np.abs(Q[:, 1]).max() <= 1.15 * c_["ey"], f"{p_}: cabeça fora da faixa do molde")
+import pe as _pe                                                       # lote 10: placas e parafusos livres dos ossos vizinhos, cantos sem dobra
+for p_, d_ in _pe.D.items():
+    f_ = enc[p_][0]; ok(f_["osso_vizinho_mais_perto"][1] >= .4, f"{p_}: placa encosta em outro osso {f_['osso_vizinho_mais_perto']}"); ok(f_["parafuso_osso_vizinho_mm"][0] >= .5, f"{p_}: parafuso encosta em outro osso {f_['parafuso_osso_vizinho_mm']}")
+    if "gancho" in p_: ok(min(f_["ganchos_dentro_do_osso_mm"]) >= 1.2, f"{p_}: gancho solto do maléolo")
+    Q = np.array([(x + r * np.cos(t), y + r * np.sin(t)) for g in d_["blocos"] for x, y, r in g for t in np.linspace(0, 6.28, 9)]); c_ = _an.molde(p_); k_ = 0
+    for dx, dy in ((1, 0), (0, 1), (.707, .707), (.707, -.707)):
+        h_ = lambda s: _an.altura(c_, Q[:, 0] + s * dx * .5, Q[:, 1] + s * dy * .5)[0]; k_ = max(k_, float(np.abs(h_(1) - 2 * h_(0) + h_(-1)).max() / .25))
+    ok(1 / max(k_, 1e-6) > 5, f"{p_}: canto dobrado, raio {1 / k_:.1f} mm")
 DIAM = lambda p: float(re.search(r"_(\d+(?:p\d+)?)(?:_r\w*?)?x\d+$", p)[1].replace("p", "."))
 PONTA = {"placa_medial_na_escapula": 3.3}                              # a borda do atlas é mais fina que o menor parafuso (8 mm)
 for nome, (fm, mg) in L4.items():

@@ -1,0 +1,46 @@
+{
+ "id": "hallux_osteotomia",
+ "lote": 10,
+ "nome_pt": "Placa de osteotomia proximal do primeiro metatarso: 4 furos",
+ "familia_catalogo": "placa_de_halux_valgo_e_artrodese_mtf",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_hallux_osteotomia_4f"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura",
+   "valor": "1,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "tamanho",
+   "valor": "23 x 16 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "furos",
+   "valor": "4",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cunha",
+   "valor": "sem calço",
+   "status": "decisao_de_desenho",
+   "observacao": "o osso do atlas não foi cortado"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

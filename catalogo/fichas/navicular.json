@@ -1,0 +1,53 @@
+{
+ "id": "navicular",
+ "lote": 10,
+ "nome_pt": "Placa de navicular 2,4/2,7: 8 furos",
+ "familia_catalogo": "placa_de_talus_e_navicular",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_navicular_8f"
+ ],
+ "medidas": [
+  {
+   "medida": "sistema e posição",
+   "valor": "2,4/2,7; de plantar medial a dorsolateral",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2010/va-lcp-forefootmidfoot-set",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "posição no modelo",
+   "valor": "dorsal",
+   "status": "decisao_de_desenho",
+   "observacao": "cabe sem tocar o tálus e os cuneiformes"
+  },
+  {
+   "medida": "espessura",
+   "valor": "1,3 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "tamanho",
+   "valor": "37 x 13 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "furos",
+   "valor": "8",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

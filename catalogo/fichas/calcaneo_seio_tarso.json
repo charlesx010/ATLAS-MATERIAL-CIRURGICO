@@ -1,0 +1,40 @@
+{
+ "id": "calcaneo_seio_tarso",
+ "lote": 10,
+ "nome_pt": "Placa de calcâneo para o seio do tarso 3,5: 8 furos",
+ "familia_catalogo": "placa_de_calcaneo",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_calcaneo_seio_tarso_8f"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura",
+   "valor": "1,35 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "número de furos",
+   "valor": "8",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "tamanho",
+   "valor": "62 x 25 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

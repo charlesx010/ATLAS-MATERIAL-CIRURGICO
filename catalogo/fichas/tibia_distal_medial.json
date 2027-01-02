@@ -1,0 +1,54 @@
+{
+ "id": "tibia_distal_medial",
+ "lote": 10,
+ "nome_pt": "Placa medial de tíbia distal 3,5: 6 furos",
+ "familia_catalogo": "placa_medial_de_tibia_distal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_tibia_distal_medial_6f"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento",
+   "valor": "142 mm com 6 furos; 116 a 246 com 4 a 14",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedfiles/main/content/ortho/lcp_medial_distal_tibia_plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos da cabeça",
+   "valor": "redondos bloqueados, seguidos de dois combinados",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedfiles/main/content/ortho/lcp_medial_distal_tibia_plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "número de furos redondos",
+   "valor": "6",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura",
+   "valor": "3,0 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura da cabeça",
+   "valor": "21 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

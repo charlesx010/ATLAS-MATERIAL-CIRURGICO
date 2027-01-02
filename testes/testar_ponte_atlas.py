@@ -98,6 +98,31 @@ if len(sys.argv) > 3:
                 assert min(livre) > .5, (m, lado, livre); txt = f"; fíbula livre por {min(livre):.1f} mm"
             print(f"PASS {m} lado {lado}: placa a {d:.2f} mm{txt}")
 
+    # tornozelo e pé: placa no osso certo, placa e parafusos livres dos vizinhos, nos dois lados
+    PE = ("tibia", "fibula", "talus", "calcaneus", "navicular", "cuboid", "medial_cuneiform", "intermediate_cuneiform", "lateral_cuneiform", "first_metatarsal", "second_metatarsal", "proximal_phalanx_of_first_finger_of_foot")
+    for lado in "RL":
+        atlas.load_region("02_membro_inferior", side=lado, layers=["L1"], catalog_root=raiz); O = {n: next(o for o in bpy.data.objects if o.name == f"bone.{n}.{lado}") for n in PE}
+        def dist(o, p):                                                   # mm positivos: fora do osso
+            q = o.matrix_world.inverted() @ p; _, c_, n_, _ = o.closest_point_on_mesh(q); d = (q - c_).length * 1000
+            if (q - c_).dot(n_) > 0: return d
+            dentro = 0                                                    # o sinal pela normal erra junto a arestas: confirma contando quantas faces três raios cruzam
+            for r in (Vector((.31, .52, .80)), Vector((-.71, .13, .69)), Vector((.2, -.95, -.24))):
+                r = r.normalized(); k, x = 0, q.copy()
+                while k < 50:
+                    ok_, h, _, _ = o.ray_cast(x, r)
+                    if not ok_: break
+                    k += 1; x = h + r * 1e-6
+                dentro += k % 2
+            return -d if dentro >= 2 else d
+        for m, ns in (("placa_anterolateral_na_tibia_distal", "tibia"), ("placa_medial_na_tibia_distal", "tibia"), ("placa_posterior_na_tibia_distal", "tibia"), ("placa_lateral_na_fibula_distal", "fibula"), ("placa_posterolateral_na_fibula_distal", "fibula"), ("placa_gancho_no_maleolo_lateral", "fibula"), ("placa_gancho_no_maleolo_medial", "tibia"),
+                      ("placa_perimetral_no_calcaneo", "calcaneus"), ("placa_do_seio_do_tarso_no_calcaneo", "calcaneus"), ("placa_no_colo_do_talus", "talus"), ("placa_no_navicular", "navicular"), ("placa_no_cuboide", "cuboid"), ("placa_na_primeira_tarsometatarsal", "medial_cuneiform first_metatarsal"),
+                      ("placa_na_segunda_tarsometatarsal", "intermediate_cuneiform second_metatarsal"), ("artrodese_metatarsofalangica_do_halux", "first_metatarsal proximal_phalanx_of_first_finger_of_foot"), ("osteotomia_proximal_do_primeiro_metatarso", "first_metatarsal")):
+            ims = [o for o in mat.montar(m, side=lado) if o.type == "MESH"]; itens = mat._encaixes()["_montagens"][m]; ns = ns.split(); fora = [o for n, o in O.items() if n not in ns]; V = [ims[0].matrix_world @ v.co for v in list(ims[0].data.vertices)[::31]]
+            d = [min(abs(dist(O[n], p)) for p in V) for n in ns]; assert max(d) < 1, (m, lado, d); fp = min(dist(o, p) for o in fora for p in V[::4]); assert fp > .2, (m, lado, fp); q = []
+            for o, i in zip(ims[1:], itens[1:]):
+                L = int(i["peca"].split("x")[-1]) / 1000; q.append(min(dist(k, o.matrix_world @ Vector((0, 0, -L * u / 20))) for k in fora for u in range(21)) - (1.75 if "3p5" in i["peca"] else 1.35))
+            assert min(q) > .4, (m, lado, q); print(f"PASS {m} lado {lado}: placa a {max(d):.2f} mm do osso, a {fp:.1f} mm dos vizinhos; parafusos a {min(q):.1f} mm")
+
 # função original do atlas apontando para a nossa biblioteca
 for pid in mat.listar():
     obs = atlas.load_implant(pid, cache_dir=R + "/modelos/hi")

@@ -1,0 +1,50 @@
+{
+ "id": "fibula_distal_posterolateral",
+ "lote": 10,
+ "nome_pt": "Placa posterolateral de fíbula distal 2,7: 6 furos",
+ "familia_catalogo": "placa_anatomica_de_fibula_distal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_fibula_distal_posterolateral_6f"
+ ],
+ "medidas": [
+  {
+   "medida": "furos distais",
+   "valor": "seis",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/pangea/resources/fibula/Pangea-Design-Rationale-Distal-Posterior-Fibula-Plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos da haste",
+   "valor": "2,7",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/pangea/resources/fibula/Pangea-Design-Rationale-Distal-Posterior-Fibula-Plate.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura",
+   "valor": "2,15 mm uniforme",
+   "status": "decisao_de_desenho",
+   "observacao": "a fonte dá 2,0 mm na ponta e 2,3 na haste"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "89 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

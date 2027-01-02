@@ -10,6 +10,21 @@ B50, B35, B27, C45, C35 = "bloqueado_5p0", "bloqueado_3p5", "bloqueado_2p7", "co
 NOME = {"femur": "bone.femur.R", "tibia": "bone.tibia.R", "patella": "bone.patella.R"}
 
 
+t = lambda z, a, b: np.clip((z - a) / (b - a), 0, 1)
+
+
+def esse(R, zs, za, zb, ya, yb, yc):
+    """Linha reta na cabeça (y = ya), curva suave entre as alturas za e zb e reta na haste, de yb a yc. Assim o canto da cabeça não dobra."""
+    r = []; zs = (zs[0] + 25 * np.sign(zs[0] - zs[1]), zs[1] - 25 * np.sign(zs[0] - zs[1]))
+    for z in np.linspace(*zs, 160): u = t(z, za, zb); u = u * u * (3 - 2 * u); r.append(R @ [z * R[2, 0], (1 - u) * ya + u * (yb + (yc - yb) * t(z, zb, zs[1])), 0])
+    return r
+
+
+def exato(R, o, pts):
+    """Como `eixo`, mas passa pelos pontos sem ajustar polinômio: não ondula na ponta."""
+    q = ((np.asarray(pts) - o) @ R)[:, :2]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; return np.c_[s - np.interp(0, q[:, 0], s), q]
+
+
 def main():
     pasta = sys.argv[1]; E = os.path.join(RAIZ, "catalogo/encaixes.json"); e = json.load(open(E, encoding="utf-8"))
     fem, tib, pat = (osso(pasta, n) for n in ("femur", "tibia", "patella")); malhas = dict(femur=fem, tibia=tib, patella=pat); pedidos = {}
@@ -27,17 +42,6 @@ def main():
         R, o, v = F0(pid, malhas[nome], NOME[nome], R, o, ei, graus, [(i, tipo[cabeca[i][1]], inc[i][2] if i in inc else "sub") for i in cabeca] + haste, chave, **kw); pedidos.setdefault(nome, []).append((pid, e[pid][0]["matriz_mm"], cabeca))
         if nome == "tibia": e[pid][0]["folga_fibula_mm"] = round(conferir(fib, v, R, o), 1); print("placa-fíbula", pid, e[pid][0]["folga_fibula_mm"])
         return R, o, v
-    t = lambda z, a, b: np.clip((z - a) / (b - a), 0, 1)
-    def esse(R, zs, za, zb, ya, yb, yc):
-        """Linha reta na cabeça (y = ya), curva suave entre as alturas za e zb e reta na haste, de yb a yc. Assim o canto da cabeça não dobra."""
-        r = []; zs = (zs[0] + 25 * np.sign(zs[0] - zs[1]), zs[1] - 25 * np.sign(zs[0] - zs[1]))
-        for z in np.linspace(*zs, 160): u = t(z, za, zb); u = u * u * (3 - 2 * u); r.append(R @ [z * R[2, 0], (1 - u) * ya + u * (yb + (yc - yb) * t(z, zb, zs[1])), 0])
-        return r
-
-    def exato(R, o, pts):
-        """Como `eixo`, mas passa pelos pontos sem ajustar polinômio: não ondula na ponta."""
-        q = ((np.asarray(pts) - o) @ R)[:, :2]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; return np.c_[s - np.interp(0, q[:, 0], s), q]
-
     # fêmur lateral: x proximal, y posterior, z lateral
     R = quadro([0, 0, 1], [-1, 0, 0]); z0 = -412.0
     lat = esse(R, (-418, -190), -402, -325, 19, 3, -4); o = np.array([-35.0, 15.0, z0])

@@ -328,8 +328,9 @@ def obter(pid):
     import functools, re
     if pid in PECAS:
         return PECAS[pid]
-    import anatomicas, cotovelo, femur, fios, joelho, mao, ombro, parafusos, placas
+    import anatomicas, cotovelo, femur, fios, joelho, mao, ombro, parafusos, pe, placas
     if joelho.obter(pid): return joelho.obter(pid)
+    if pe.obter(pid): return pe.obter(pid)
     if femur.obter(pid):
         return femur.obter(pid)
     if mao.obter(pid):

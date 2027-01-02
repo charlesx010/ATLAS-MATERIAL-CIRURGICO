@@ -1,0 +1,49 @@
+{
+ "id": "lisfranc",
+ "lote": 10,
+ "nome_pt": "Placas de Lisfranc: primeira e segunda tarsometatarsal, 6 furos",
+ "familia_catalogo": "placa_de_lisfranc_e_coluna_medial",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_lisfranc_tmt1_6f",
+  "placa_lisfranc_tmt2_6f"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura máxima na fonte",
+   "valor": "1,4 mm; modelo com 1,5 na primeira e 1,4 na segunda",
+   "status": "confirmada",
+   "fonte": "https://www.arthrex.com/resources/LT1-0434-EN/lisfranc-reduction-for-injuries-and-fusions-using-lisfranc-plates",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "2,7",
+   "status": "decisao_de_desenho",
+   "observacao": "a placa da fonte usa 3,5; a linha 2,4/2,7 é a do médio-pé AO"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "50 e 47 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "furos",
+   "valor": "6",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

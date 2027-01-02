@@ -1,0 +1,55 @@
+{
+ "id": "artrodese_mtf1",
+ "lote": 10,
+ "nome_pt": "Placa de artrodese metatarsofalângica do hálux: 8 furos",
+ "familia_catalogo": "placa_de_halux_valgo_e_artrodese_mtf",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_artrodese_mtf1_8f"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura",
+   "valor": "1,5 mm, titânio",
+   "status": "confirmada",
+   "fonte": "https://www.arthrex.com/resources/LT1-0457-EN/low-profile-mtp-plate",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "ângulos à venda",
+   "valor": "8 graus de dorsiflexão e 5 de valgo",
+   "status": "confirmada",
+   "fonte": "https://www.arthrex.com/resources/LT1-0457-EN/low-profile-mtp-plate",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "ângulos no modelo",
+   "valor": "os do atlas em repouso",
+   "status": "decisao_de_desenho",
+   "observacao": "o dedo não foi reposicionado"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "63 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "furos",
+   "valor": "8",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

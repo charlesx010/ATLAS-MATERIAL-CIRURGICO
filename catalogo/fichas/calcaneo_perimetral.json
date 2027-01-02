@@ -1,0 +1,49 @@
+{
+ "id": "calcaneo_perimetral",
+ "lote": 10,
+ "nome_pt": "Placa perimetral de calcâneo 3,5: 13 furos",
+ "familia_catalogo": "placa_de_calcaneo",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_calcaneo_perimetral_13f"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura",
+   "valor": "1,35 mm",
+   "status": "confirmada",
+   "fonte": "https://www.arthrex.com/resources/LT1-0495-EN/calcaneal-fracture-system",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "3,5 bloqueados",
+   "status": "confirmada",
+   "fonte": "https://www.arthrex.com/resources/LT1-0495-EN/calcaneal-fracture-system",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "número de furos",
+   "valor": "13",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "tamanho",
+   "valor": "70 x 36 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

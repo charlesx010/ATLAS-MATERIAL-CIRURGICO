@@ -1,0 +1,47 @@
+{
+ "id": "cuboide",
+ "lote": 10,
+ "nome_pt": "Placa de cuboide 2,4/2,7: 6 furos",
+ "familia_catalogo": "placa_de_talus_e_navicular",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_cuboide_6f"
+ ],
+ "medidas": [
+  {
+   "medida": "sistema",
+   "valor": "2,4/2,7",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2010/va-lcp-forefootmidfoot-set",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura",
+   "valor": "1,3 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "tamanho",
+   "valor": "25 x 16 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "furos",
+   "valor": "6",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}

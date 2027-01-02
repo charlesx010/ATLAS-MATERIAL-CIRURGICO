@@ -1,0 +1,51 @@
+{
+ "id": "tibia_distal_posterior",
+ "lote": 10,
+ "nome_pt": "Placa posterior em T de tíbia distal 3,5: 3 furos",
+ "familia_catalogo": "placa_posterior_de_tibia_distal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "placa_tibia_distal_posterior_T_3f"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento",
+   "valor": "64 mm com 3 furos; 90 com 5",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2010/35-lcp-distal-tibia-t-plate",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura",
+   "valor": "1,5 mm",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2010/35-lcp-distal-tibia-t-plate",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos",
+   "valor": "quatro em fila, um de apoio e um alongado",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2010/35-lcp-distal-tibia-t-plate",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura da cabeça",
+   "valor": "36 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inclinação dos parafusos da cabeça",
+   "valor": "calculada no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "cada parafuso fica dentro do osso, sem cruzar outro"
+  },
+  {
+   "medida": "contorno",
+   "valor": "moldado ao osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "ajuste por cálculo, sem penetrar"
+  }
+ ]
+}
