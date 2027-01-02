@@ -1,0 +1,31 @@
+{
+ "id": "fukuda",
+ "lote": 16,
+ "nome_pt": "Afastador de Fukuda",
+ "familia_catalogo": "afastador_de_fukuda",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "afastador_fukuda"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento, largura e janela",
+   "valor": "184 mm; 32 mm; 25 x 40 mm",
+   "status": "confirmada",
+   "fonte": "https://germedusa.com/c-4888-fukuda-retractor.aspx",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "largura no modelo",
+   "valor": "33 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "deixa 4 mm de metal de cada lado da janela"
+  },
+  {
+   "medida": "ângulo do cabo",
+   "valor": "cerca de 105 graus",
+   "status": "a_confirmar"
+  }
+ ]
+}

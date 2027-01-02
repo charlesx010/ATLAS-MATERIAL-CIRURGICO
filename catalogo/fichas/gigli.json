@@ -1,0 +1,38 @@
+{
+ "id": "gigli",
+ "lote": 16,
+ "nome_pt": "Serra de Gigli 50 cm e cabo",
+ "familia_catalogo": "serra_de_gigli",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "cabo_gigli",
+  "fio_gigli_50"
+ ],
+ "medidas": [
+  {
+   "medida": "fio",
+   "valor": "50 cm",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14251",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cabos",
+   "valor": "par de cabos maciços",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14250",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "diâmetro do fio",
+   "valor": "1,5 mm, três fios torcidos",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cabo",
+   "valor": "76 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

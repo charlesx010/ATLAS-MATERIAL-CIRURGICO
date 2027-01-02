@@ -175,6 +175,14 @@ for l in "RL":
     for m in ("ulna_passo_1_reduzir_com_pontas", "ulna_passo_2_segurar_a_placa"):
         ims = [x for x in mat.montar(m, side=l) if x.get("parte") in ("braco_a", "braco_b")]; dd = [min(dist(u, x.matrix_world @ v.co) for v in list(x.data.vertices)[::3]) for x in ims]; assert len(ims) == 4 and -1 < min(dd) and max(dd) < 6.5, (m, l, dd); print(f"PASS {m} lado {l}: braços a {' / '.join(f'{d:.1f}' for d in dd)} mm da ulna")
 
+# lote 16: úmero afastado para o Fukuda e dupla ação, nos dois lados
+for l in "RL":
+    atlas.load_region("01_membro_superior", side=l, layers=["L1"], catalog_root=raiz); ob = lambda n: next(x for x in bpy.data.objects if x.name == f"bone.{n}.{l}")
+    V = [x.matrix_world @ v.co for x in mat.montar("ombro_fukuda_na_glenoide", side=l) if x.type == "MESH" for v in list(x.data.vertices)[::7]]; antes = min(dist(ob("humerus"), p) for p in V); s0 = ob("scapula").matrix_world.copy(); mat.posar("umero_afastado", side=l)
+    dd = [min(dist(ob(k), p) for p in V) for k in ("humerus", "scapula")]; assert ob("scapula").matrix_world == s0 and antes < 0 < min(dd), (l, antes, dd); print(f"PASS umero_afastado lado {l}: Fukuda a {dd[0]:.1f} mm do úmero e a {dd[1]:.1f} da escápula (sem a posição cruzava {-antes:.1f} mm)")
+    obs = {x["parte"]: x for x in mat.carregar("goiva_dupla_acao_23", side=l)}; pt = lambda p, k: obs[p].matrix_world @ Vector((k * .007, 0, .024)); ini = {k: x.matrix_world.copy() for k, x in obs.items()}; mat.abrir_pinca(list(obs.values()), 16); bpy.context.view_layer.update()
+    df = max((pt("mandibula_" + k, e) - pt("cabo_" + k, e)).length for k, e in (("a", 1), ("b", -1))); mat.abrir_pinca(list(obs.values()), -16); bpy.context.view_layer.update(); volta = max((obs[k].matrix_world.translation - ini[k].translation).length for k in ini); assert df < 1e-5 and volta < 1e-6, (l, df, volta); print(f"PASS goiva de dupla ação lado {l}: cabos e mandíbulas seguem presos nos pinos ao abrir")
+
 # ossos com canal: troca só na cena, fresagem e corte, nos dois lados
 def vol(o):
     import bmesh
@@ -190,5 +198,5 @@ for reg, lado, lista in [(r, l, x) for r, x in (("02_membro_inferior", (("femur"
 # função original do atlas apontando para a nossa biblioteca
 for pid in mat.listar():
     obs = atlas.load_implant(pid, cache_dir=R + "/modelos/hi")
-    d, _ = caixa(obs); assert .004 < max(d) < (1.01 if "fio_guia_oliva" in pid else .49 if "fresa_flexivel" in pid else .46), (pid, d)
+    d, _ = caixa(obs); assert .004 < max(d) < (1.01 if "fio_guia_oliva" in pid else .51 if "fio_gigli" in pid else .49 if "fresa_flexivel" in pid else .46), (pid, d)
 print(f"PASS atlas.load_implant original carregou {len(mat.listar())} peças em metros")

@@ -1,0 +1,32 @@
+{
+ "id": "serra_sagital",
+ "lote": 16,
+ "nome_pt": "Serra sagital a bateria e lâmina 90 x 19 mm",
+ "familia_catalogo": "serra_sagital_e_laminas",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "lamina_serra_90x19",
+  "serra_sagital"
+ ],
+ "medidas": [
+  {
+   "medida": "lâmina",
+   "valor": "90 x 19 x 1,27 mm",
+   "status": "confirmada",
+   "fonte": "https://www.arthrex.com/de/products/AR1-19-90-127-SAG",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "corpo",
+   "valor": "pistola genérica, própria",
+   "status": "decisao_de_desenho",
+   "observacao": "sem copiar modelo comercial"
+  },
+  {
+   "medida": "oscilação",
+   "valor": "não definida",
+   "status": "a_confirmar"
+  }
+ ]
+}

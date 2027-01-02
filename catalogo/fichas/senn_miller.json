@@ -1,0 +1,25 @@
+{
+ "id": "senn_miller",
+ "lote": 16,
+ "nome_pt": "Afastador de Senn-Miller 16 cm",
+ "familia_catalogo": "afastador_de_senn_miller",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "afastador_senn_miller_16"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento e pontas",
+   "valor": "16 cm; três garras agudas e lâmina fina em ângulo",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14221",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "garras",
+   "valor": "12 mm de altura, 7,6 de largura",
+   "status": "a_confirmar"
+  }
+ ]
+}

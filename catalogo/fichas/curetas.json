@@ -1,0 +1,26 @@
+{
+ "id": "curetas",
+ "lote": 16,
+ "nome_pt": "Curetas de Volkmann 4,4 e 8,5 mm",
+ "familia_catalogo": "cureta",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "cureta_4p4",
+  "cureta_8p5"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento e larguras",
+   "valor": "17 cm; 4,4 e 8,5 mm",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/13998",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "profundidade da colher",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

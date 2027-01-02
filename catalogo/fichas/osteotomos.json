@@ -1,0 +1,35 @@
+{
+ "id": "osteotomos",
+ "lote": 16,
+ "nome_pt": "Osteótomos de Stille 10 e 25 mm e formões 10 e 20 mm",
+ "familia_catalogo": "osteotomo_e_formao",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "formao_10",
+  "formao_20",
+  "osteotomo_10",
+  "osteotomo_25"
+ ],
+ "medidas": [
+  {
+   "medida": "osteótomos",
+   "valor": "20 cm, dois biséis, 10 e 25 mm",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14194",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "formões",
+   "valor": "20 cm, um bisel, 10 e 20 mm; cabo maciço com face de impacto",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/13971",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura da lâmina",
+   "valor": "2,7 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

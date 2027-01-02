@@ -1,0 +1,33 @@
+{
+ "id": "weitlaner",
+ "lote": 16,
+ "nome_pt": "Afastador de Weitlaner 16,5 e 20 cm",
+ "familia_catalogo": "afastador_de_weitlaner",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "afastador_weitlaner_16p5",
+  "afastador_weitlaner_20"
+ ],
+ "medidas": [
+  {
+   "medida": "pequeno",
+   "valor": "16,5 cm, 3 x 4 garras agudas de 18 mm",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14236",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "grande",
+   "valor": "20 cm, 3 x 4 garras rombas de 20 mm",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14237",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "abertura",
+   "valor": "até 20 graus sem colisão no modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "pinca_kocher",
+ "lote": 16,
+ "nome_pt": "Pinça de Kocher 14 cm",
+ "familia_catalogo": "pinca_de_kocher",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "pinca_kocher_14"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento e dentes",
+   "valor": "14 cm, reta, 1 x 2 dentes",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14071",
+   "leitura": "documento aberto e conferido"
+  }
+ ]
+}

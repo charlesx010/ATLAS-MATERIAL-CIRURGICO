@@ -120,7 +120,7 @@ for k_, v_ in X13.items():
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import kit_hastes as _kt, hastes as _ht, trimesh as _tm                  # lote 14: instrumento no eixo do furo da haste, camisas que cabem umas nas outras, fio e fresa curvados no canal
 sys.path.insert(0, os.path.join(RAIZ, "pipeline")); from curvar import curvar as _cv
-K14 = {k: v for k, v in enc["_montagens"].items() if "_passo_" in k and k.split("_")[0] not in ("ulna", "femur")}; ok(len(K14) == 14, f"passos: {len(K14)}"); _c = _kt._curta()
+K14 = {k: v for k, v in enc["_montagens"].items() if "_passo_" in k and k.split("_")[0] not in ("ulna", "femur", "crista") and "osteotomia" not in k}; ok(len(K14) == 14, f"passos: {len(K14)}"); _c = _kt._curta()
 for k_, v_ in K14.items():
     for i in v_:
         M = np.array(i["matriz_mm"]); p_ = i["peca"]; ok(p_ in ids["hi"] and p_ in ids["web"], f"{k_}: {p_} sem modelo"); ok(abs(np.linalg.det(M[:3, :3]) - 1) < 1e-3, f"{k_}: {p_} matriz não rígida")
@@ -160,6 +160,34 @@ for p_ in _k5.PINCAS:
     for g_ in (0, 6, 14, 22, 28): x_ = (d_["braco_a"][0].rotate([0, -g_ / 2, 0]) ^ d_["braco_b"][0].rotate([0, g_ / 2, 0])).volume(); ok(x_ < .3, f"{p_}: braços se cruzam com {g_} graus ({x_:.2f} mm3)")
 for p_, L_ in (("pinca_pontas_130", 130), ("pinca_pontas_205", 205), ("pinca_serrilhada_143", 143), ("pinca_verbrugge_240", 240), ("pinca_lane_330", 330), ("gancho_osso_230", 230), ("empurrador_esfera_300", 300), ("entortador_placa_190", 190)):
     z_ = np.concatenate([np.load(a)["v"][:, 2] for a in glob.glob(f"{RAIZ}/build/hi/{p_}/*.npz")]); ok(abs(np.ptp(z_) - L_) < 3, f"{p_}: comprimento {np.ptp(z_):.1f}")
+# lote 16: afastadores e corte
+import kit_corte as _k6, zlib
+ok(len(_k6.PECAS) == 46, f"peças do lote 16: {len(_k6.PECAS)}")
+for p_ in _k6.ARTICULADAS:
+    d_ = _k6.obter(p_)(QUALIDADE["web"])
+    for g_ in (0, 6, 14, 20): x_ = (d_["braco_a"][0].rotate([0, -g_ / 2, 0]) ^ d_["braco_b"][0].rotate([0, g_ / 2, 0])).volume(); ok(x_ < .3, f"{p_}: braços se cruzam com {g_} graus ({x_:.2f} mm3)")
+for p_ in ("goiva_dupla_acao_23", "cortador_osso_dupla_acao_18"):               # dupla ação: as quatro alavancas ligadas pelos pinos, sem cruzar
+    d_ = {a: b[0] for a, b in _k6.obter(p_)(QUALIDADE["web"]).items()}; (X_, Z_), Zp_ = _k6.PQ, _k6.P2Z; gir_ = lambda m, a, c: m.translate([0, 0, -c]).rotate([0, a, 0]).translate([0, 0, c]); lp_ = np.hypot(X_, Zp_ - Z_)
+    for g_ in (0, 6, 12, 20):
+        t_ = np.radians(g_ / 2); x_, z_ = X_ * np.cos(t_) - Z_ * np.sin(t_), X_ * np.sin(t_) + Z_ * np.cos(t_); zp_ = z_ + np.sqrt(lp_ ** 2 - x_ ** 2); da_ = np.degrees(np.arctan2(X_, Zp_ - Z_) - np.arctan2(x_, zp_ - z_)); L_ = [gir_(d_["mandibula_a"], -g_ / 2, 0), gir_(d_["mandibula_b"], g_ / 2, 0), gir_(d_["cabo_a"], da_, Zp_).translate([0, 0, zp_ - Zp_]), gir_(d_["cabo_b"], -da_, Zp_).translate([0, 0, zp_ - Zp_])]
+        for i in range(4):
+            for j in range(i): x_ = (L_[i] ^ L_[j]).volume(); ok(x_ < .3, f"{p_}: partes {j} e {i} se cruzam com {g_} graus ({x_:.2f} mm3)")
+_bx = lambda p: np.ptp(np.concatenate([np.load(a)["v"] for a in glob.glob(f"{RAIZ}/build/hi/{p}/*.npz")]), 0)
+for p_, e_, L_ in (("afastador_farabeuf_12", 0, 120), ("afastador_farabeuf_15", 0, 150), ("afastador_langenbeck_30x7", 0, 210), ("afastador_volkmann_4", 0, 220), ("afastador_senn_miller_16", 0, 160), ("afastador_weitlaner_16p5", 2, 165), ("afastador_weitlaner_20", 2, 200), ("afastador_gelpi_17", 2, 170), ("afastador_bennett_45", 2, 240), ("afastador_bennett_45", 1, 45), ("afastador_bennett_64", 1, 64), ("afastador_fukuda", 1, 33), ("lamina_bisturi_11", 2, 40), ("lamina_bisturi_15", 2, 38), ("lamina_bisturi_22", 2, 57), ("tesoura_mayo_reta_17", 2, 170), ("tesoura_mayo_curva_17", 2, 170), ("tesoura_metzenbaum_18", 2, 180), ("pinca_anatomica_14p5", 2, 145), ("pinca_dente_de_rato_14p5", 2, 145), ("pinca_adson_12", 2, 120), ("pinca_adson_dente_12", 2, 120), ("pinca_mosquito_curva_12p5", 2, 125), ("pinca_kelly_curva_14", 2, 140), ("pinca_kocher_14", 2, 140), ("porta_agulha_mayo_hegar_18", 2, 180), ("osteotomo_10", 2, 200), ("osteotomo_25", 1, 25), ("formao_20", 1, 20), ("cureta_4p4", 2, 170), ("goiva_dupla_acao_23", 2, 230), ("cortador_osso_dupla_acao_18", 2, 180), ("martelo_osseo_540g", 2, 225), ("raspa_ossea_22", 2, 220), ("raspa_ossea_22", 1, 20), ("rugina_lambotte_20", 2, 210), ("rugina_lambotte_20", 1, 20), ("lamina_serra_90x19", 2, 90), ("lamina_serra_90x19", 1, 19), ("fio_gigli_50", 2, 500)):
+    ok(abs(_bx(p_)[e_] - L_) < max(.35, .018 * L_), f"{p_}: mede {_bx(p_)[e_]:.1f}, esperado {L_}")
+m_ = _k6.martelo(QUALIDADE["hi"])["martelo"][0].volume() * .0079; ok(abs(m_ - 540) < 10, f"martelo: {m_:.0f} g")
+for c_, ls_ in ((3, (10, 11, 15)), (4, (22,))):                            # o nariz do cabo passa pela fenda da lâmina
+    for l_ in ls_: x_ = (_k6.cabo_bisturi(QUALIDADE["hi"], c_)["cabo"][0] ^ _k6.lamina_bisturi(QUALIDADE["hi"], l_)["lamina"][0]).volume(); ok(x_ < 3.5, f"cabo {c_} com lâmina {l_}: cruza {x_:.2f} mm3")
+_q6 = QUALIDADE["web"]; _s6 = _k6.serra_sagital(_q6); x_ = sum((m ^ _k6.lamina_serra(_q6)["lamina"][0]).volume() for m, _ in _s6.values()); ok(x_ < .5, f"lâmina cruza a serra ({x_:.2f} mm3)")
+K16 = {k: v for k, v in enc["_montagens"].items() if k.startswith(("tibia_osteotomia_passo", "crista_iliaca_passo", "femur_via_lateral", "femur_serra", "quinto_raio", "ombro_fukuda"))}; ok(len(K16) == 9, f"cenas do lote 16: {len(K16)}")
+for k_, v_ in K16.items():
+    for i in v_:
+        ok(i["peca"] in ids["hi"], f"{k_}: {i['peca']} sem modelo")
+        if "matriz_mm" in i: ok(abs(np.linalg.det(np.array(i["matriz_mm"])[:3, :3]) - 1) < 1e-3, f"{k_}: matriz não rígida")
+        if "ao_osso_mm" in i: ok(0 <= i["ao_osso_mm"] < 12, f"{k_}: {i['peca']} a {i['ao_osso_mm']} mm do osso")
+        if i["peca"].startswith("martelo_osseo"):                             # a face bate no centro da cabeça do osteótomo, sem entrar
+            A, B = np.array(i["matriz_mm"]), next(np.array(j["matriz_mm"]) for j in v_ if j["peca"].startswith("osteotomo")); t_ = B[:3, 3] + B[:3, 2] * 200; ok(abs(A[:3, 0] @ B[:3, 2]) > .9999 and abs(np.linalg.norm(A[:3, 3] - t_) - 26) < .05, f"{k_}: martelo fora do eixo")
+        if "dobradica_mm" in i: ok(8 <= i["dobradica_mm"] <= 15, f"{k_}: dobradiça lateral de {i['dobradica_mm']} mm")
 DIAM = lambda p: float(re.search(r"_(\d+(?:p\d+)?)(?:_r\w*?)?x\d+$", p)[1].replace("p", "."))
 PONTA = {"placa_medial_na_escapula": 3.3}                              # a borda do atlas é mais fina que o menor parafuso (8 mm)
 for nome, (fm, mg) in L4.items():

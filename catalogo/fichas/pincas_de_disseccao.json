@@ -1,0 +1,33 @@
+{
+ "id": "pincas_de_disseccao",
+ "lote": 16,
+ "nome_pt": "Pinça anatômica e dente de rato 14,5 cm",
+ "familia_catalogo": "pinca_anatomica_e_dente_de_rato",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "pinca_anatomica_14p5",
+  "pinca_dente_de_rato_14p5"
+ ],
+ "medidas": [
+  {
+   "medida": "anatômica",
+   "valor": "14,5 cm, serrilhada",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14087",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "dente de rato",
+   "valor": "14,5 cm, 1 x 2 dentes",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14109",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura",
+   "valor": "11 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -119,6 +119,15 @@ LOTE_04 = {
     "k_f1": (["femur"], "femur_passo_1_segurar_com_lane", (-1, -0.7, 0.2), 0.0),
     "k_f2": (["femur"], "femur_passo_2_brocar_para_bloqueado", (-0.3, -1, 0.15), 0.0),
     "k_f3": (["femur"], "femur_passo_3_parafuso_bloqueado", (-0.3, -1, 0.15), 0.0),
+    "x_t1": (["femur", "tibia", "fibula"], "tibia_osteotomia_passo_1_expor", (0.75, -1, 0.25), 0.0),                    # lote 16: afastadores e corte
+    "x_t2": (["femur", "tibia", "fibula"], "tibia_osteotomia_passo_2_serra", (0.35, -1, 0.25), 0.0),
+    "x_t3": (["femur", "tibia", "fibula"], "tibia_osteotomia_passo_3_osteotomo", (0.35, -1, 0.25), 0.0),
+    "x_fb": (["femur", "hip_bone"], "femur_via_lateral_com_bennett", (-1, -0.75, 0.25), 0.0),
+    "x_fg": (["femur"], "femur_serra_de_gigli", (-0.3, -1, 0.7), 0.0),
+    "x_c1": (["hip_bone", "femur", "sacrum"], "crista_iliaca_passo_1_osteotomo", (-0.8, -1, 0.35), 0.0),
+    "x_c2": (["hip_bone", "femur", "sacrum"], "crista_iliaca_passo_2_cureta", (-0.8, -1, 0.35), 0.0),
+    "x_p5": (PE, "quinto_raio_cortador_de_osso", (-0.8, -0.7, 0.9), 0.0),
+    "x_om": (["scapula", "humerus", "clavicle"], "ombro_fukuda_na_glenoide", (-0.3, -1, 0.15), 0.0),
     "h_cefa": (["femur", "hip_bone"], "haste_cefalomedular_longa_no_femur", (0.1, -1, 0.05), 0.01),
     "h_cefa_lat": (["femur"], "haste_cefalomedular_longa_no_femur", (-1, -0.1, 0.05), 0.01),
     "h_retro": (["femur", "tibia", "patella"], "haste_retrograda_no_femur", (0.1, -1, 0.05), 0.01),
@@ -156,7 +165,7 @@ LOTE_04 = {
 }
 
 
-POSICAO = {"k_pc": "quadril_em_aducao", "k_pt": "joelho_fletido"}
+POSICAO = {"x_om": "umero_afastado", "k_pc": "quadril_em_aducao", "k_pt": "joelho_fletido"}
 
 
 def mat_osso(alfa=1.0, borda=.85):
@@ -228,7 +237,7 @@ def main():
         if qb == "k_t2": P = [p for p in P if p.z < -.34] + [Vector((0, 0, -.33)), Vector((.02, 0, -.79))]
         if qb in ("k_c1", "k_c3", "k_c4", "k_c5", "k_d1", "k_d2", "k_d3", "k_d4"): P += [Vector((.03, 0, .03)), Vector((-.03, 0, -.16))]
         if qb in ("k_t1", "k_t3", "k_t4"): P += [Vector((.03, 0, -.52))]
-    PERTO = {"k_u1": 95, "k_u2": 105, "k_u3": 135, "k_u4": 105, "k_u5": 125, "k_u6": 150, "k_u7": 145, "k_f2": 200, "k_f3": 230}                       # raio do quadro, em mm, em volta do ponto de trabalho
+    PERTO = {"k_u1": 95, "k_u2": 105, "k_u3": 135, "k_u4": 105, "k_u5": 125, "k_u6": 150, "k_u7": 145, "k_f2": 200, "k_f3": 230, "x_t1": 190, "x_t2": 210, "x_t3": 340, "x_fb": 200, "x_c1": 250, "x_c2": 160, "x_p5": 130, "x_om": 130}                       # raio do quadro, em mm, em volta do ponto de trabalho
     if q in PERTO:
         alvo_ = next((o for o in ims if o.name.startswith(("broca", "chave", "ponteira", "medidor"))), ims[0]).matrix_world.translation.copy(); P = [p for p in (o.matrix_world @ v.co for o in ims for v in list(o.data.vertices)[::9]) if (p - alvo_).length < PERTO[q] / 1000] + [alvo_ + Vector((0, 0, k * PERTO[q] / 2000)) for k in (-1, 1)]
     c = sum(P, Vector()) / len(P); T = max((p - c).length for p in P)

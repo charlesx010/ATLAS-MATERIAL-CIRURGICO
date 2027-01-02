@@ -1,0 +1,26 @@
+{
+ "id": "tesoura_mayo",
+ "lote": 16,
+ "nome_pt": "Tesoura de Mayo 17 cm, reta e curva",
+ "familia_catalogo": "tesoura_de_mayo",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "tesoura_mayo_curva_17",
+  "tesoura_mayo_reta_17"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento e pontas",
+   "valor": "17 cm, semirrombas",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14273",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento das lâminas",
+   "valor": "62 mm da articulação à ponta",
+   "status": "a_confirmar"
+  }
+ ]
+}

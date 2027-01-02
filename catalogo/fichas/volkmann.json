@@ -1,0 +1,33 @@
+{
+ "id": "volkmann",
+ "lote": 16,
+ "nome_pt": "Afastador de Volkmann: 2 e 4 garras",
+ "familia_catalogo": "afastador_de_volkmann",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "afastador_volkmann_2",
+  "afastador_volkmann_4"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento",
+   "valor": "22 cm com 4 garras",
+   "status": "confirmada",
+   "fonte": "https://itemscatalogue.redcross.int/health--3/surgical-instruments--24/surgical-instruments--111/retractor-general-sharpblunt-prongs-volkmann--XSINMEDI223.aspx",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "garras",
+   "valor": "quatro, agudas; ponta de 20 x 22 mm",
+   "status": "confirmada",
+   "fonte": "https://www.klsmartin.com/shop/en/products/product/15-922-70-07/",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "modelo de 2 garras",
+   "valor": "8 mm de largura",
+   "status": "a_confirmar"
+  }
+ ]
+}

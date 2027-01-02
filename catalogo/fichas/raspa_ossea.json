@@ -1,0 +1,25 @@
+{
+ "id": "raspa_ossea",
+ "lote": 16,
+ "nome_pt": "Raspa óssea plana 22 cm",
+ "familia_catalogo": "raspa_ossea",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "raspa_ossea_22"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento e largura",
+   "valor": "22 cm x 20 mm",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14062",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "passo dos dentes",
+   "valor": "1,6 a 2,4 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

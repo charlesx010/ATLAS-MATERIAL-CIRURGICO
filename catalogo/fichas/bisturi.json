@@ -1,0 +1,49 @@
+{
+ "id": "bisturi",
+ "lote": 16,
+ "nome_pt": "Cabos de bisturi 3 e 4 e lâminas 10, 11, 15 e 22",
+ "familia_catalogo": "cabo_de_bisturi_e_laminas",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "cabo_bisturi_3",
+  "cabo_bisturi_4",
+  "lamina_bisturi_10",
+  "lamina_bisturi_11",
+  "lamina_bisturi_15",
+  "lamina_bisturi_22"
+ ],
+ "medidas": [
+  {
+   "medida": "cabo 3",
+   "valor": "recebe lâminas 10, 11 e 15; encaixe ISO 7740",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14256",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cabo 4",
+   "valor": "recebe a lâmina 22",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14259",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "lâminas",
+   "valor": "11 com 40 mm, 15 com 38, 22 com 57",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14252",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "lâmina 10",
+   "valor": "39 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimento dos cabos",
+   "valor": "124 e 136 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

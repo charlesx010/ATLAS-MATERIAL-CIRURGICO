@@ -1,0 +1,25 @@
+{
+ "id": "porta_agulha",
+ "lote": 16,
+ "nome_pt": "Porta-agulha de Mayo-Hegar 18 cm",
+ "familia_catalogo": "porta_agulha",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "porta_agulha_mayo_hegar_18"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento e boca",
+   "valor": "18 cm; sulco longitudinal e serrilha cruzada",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14170",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento da boca",
+   "valor": "31 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

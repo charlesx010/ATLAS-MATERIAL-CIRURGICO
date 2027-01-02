@@ -1,0 +1,26 @@
+{
+ "id": "martelo_osseo",
+ "lote": 16,
+ "nome_pt": "Martelo ósseo 540 g",
+ "familia_catalogo": "martelo_ortopedico",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "martelo_osseo_540g"
+ ],
+ "medidas": [
+  {
+   "medida": "massa, face e comprimento",
+   "valor": "540 g; duas faces planas de 40 mm; 22,5 cm; cabo quadrado estriado",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14123",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "massa do modelo",
+   "valor": "542 g",
+   "status": "decisao_de_desenho",
+   "observacao": "volume da malha em aço de 7,9 g/cm3"
+  }
+ ]
+}

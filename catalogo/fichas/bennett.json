@@ -1,0 +1,26 @@
+{
+ "id": "bennett",
+ "lote": 16,
+ "nome_pt": "Afastador de Bennett 45 e 64 mm",
+ "familia_catalogo": "afastador_de_bennett",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "afastador_bennett_45",
+  "afastador_bennett_64"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento e larguras",
+   "valor": "24 cm; 45 e 63 a 65 mm",
+   "status": "confirmada",
+   "fonte": "https://unitedcanadainc.com/products/retractors-17",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "concavidade e bico",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

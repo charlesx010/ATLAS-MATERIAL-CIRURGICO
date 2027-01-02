@@ -1,0 +1,25 @@
+{
+ "id": "tesoura_metzenbaum",
+ "lote": 16,
+ "nome_pt": "Tesoura de Metzenbaum 18 cm, curva",
+ "familia_catalogo": "tesoura_de_metzenbaum",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "tesoura_metzenbaum_18"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento e forma",
+   "valor": "18 cm, curva, fina e romba",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14269",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento das lâminas",
+   "valor": "52 mm da articulação à ponta",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "rugina_lambotte",
+ "lote": 16,
+ "nome_pt": "Rugina de Lambotte 10 e 20 mm",
+ "familia_catalogo": "rugina_e_elevador_de_periosteo",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "rugina_lambotte_10",
+  "rugina_lambotte_20"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento e larguras",
+   "valor": "21 cm; 10 e 20 mm; pouco curva, com apoio para o polegar",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14203",
+   "leitura": "documento aberto e conferido"
+  }
+ ]
+}

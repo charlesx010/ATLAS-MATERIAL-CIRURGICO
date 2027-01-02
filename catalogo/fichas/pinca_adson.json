@@ -1,0 +1,33 @@
+{
+ "id": "pinca_adson",
+ "lote": 16,
+ "nome_pt": "Pinça de Adson 12 cm, com e sem dente",
+ "familia_catalogo": "pinca_de_adson",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "pinca_adson_12",
+  "pinca_adson_dente_12"
+ ],
+ "medidas": [
+  {
+   "medida": "sem dente",
+   "valor": "12 cm, serrilhada",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14111",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "com dente",
+   "valor": "12 cm, 1 x 2 dentes",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14112",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura da pega",
+   "valor": "15 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

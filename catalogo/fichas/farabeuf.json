@@ -1,0 +1,38 @@
+{
+ "id": "farabeuf",
+ "lote": 16,
+ "nome_pt": "Afastador de Farabeuf 12 e 15 cm",
+ "familia_catalogo": "afastador_de_farabeuf",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "afastador_farabeuf_12",
+  "afastador_farabeuf_15"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimentos",
+   "valor": "12 e 15 cm",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14231",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "forma",
+   "valor": "duas pontas de tamanhos diferentes, lâmina pouco curva e aba",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14232",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura",
+   "valor": "10 e 15 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "altura das lâminas",
+   "valor": "18/23 e 27/33 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

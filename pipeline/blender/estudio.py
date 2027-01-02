@@ -71,19 +71,24 @@ def main():
     res = op("--res", 1400); preparar((res, int(res * .66)), op("--am", 64))
     grupo = op("--grupo", "").split(",") if "--grupo" in a else []
     foco = op("--foco", 0.0) / 1000          # mostra só os últimos N mm, com as pontas alinhadas
-    DEITADAS = ("pinca_pontas", "pinca_serr", "pinca_auto", "pinca_verb", "pinca_lane", "pinca_low", "gancho_osso", "perfurador", "cabo_T"); PLANAS = ("placa", "arruela", "cerclagem", "cabo_cerc", "guia_duplo", "guia_universal"); y = 0
+    DEITADAS = ("pinca_pontas", "pinca_serr", "pinca_auto", "pinca_verb", "pinca_lane", "pinca_low", "gancho_osso", "perfurador", "cabo_T", "tesoura", "porta_agulha", "pinca_kelly", "pinca_kocher", "pinca_mosq", "pinca_anat", "pinca_dente", "pinca_adson", "afastador_weit", "afastador_gelpi", "goiva", "cortador_osso", "martelo_osseo", "serra_sagital", "cabo_bisturi", "lamina_bisturi", "cabo_gigli"); TOMBADAS = ("afastador_fara", "afastador_lang", "afastador_volk", "afastador_senn", "afastador_fuku"); ABRE = ("pinca", "tesoura", "porta_agulha", "afastador_weit", "afastador_gelpi", "goiva", "cortador_osso"); PLANAS = ("placa", "arruela", "cerclagem", "cabo_cerc", "guia_duplo", "guia_universal"); y = 0
     for i in grupo:                          # peças deitadas lado a lado, cabeças alinhadas à esquerda
-        antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{RAIZ}/modelos/hi/{i}.glb")
+        antes = set(bpy.data.objects)
+        for k in i.split("+"): bpy.ops.import_scene.gltf(filepath=f"{RAIZ}/modelos/hi/{k}.glb")          # "cabo+lamina": peças que usam o mesmo quadro
         novos = [o for o in bpy.data.objects if o not in antes and o.type == "MESH"]
         grampo, plana = i.startswith("grampo"), i.startswith(PLANAS)
-        if "--abrir" in a and i.startswith("pinca"):
+        if "--abrir" in a and i.startswith(ABRE):
             import materiais_loader; materiais_loader.abrir_pinca(novos, op("--abrir", 0.0)); bpy.context.view_layer.update()
-        if i.startswith(DEITADAS):           # plano de abertura na mesa, pontas à direita
+        if i.startswith("fio_gigli"):        # enrolado, como vem na embalagem
+            for o in novos:
+                for v in o.data.vertices: R_ = .050 + .020 * v.co.z + v.co.x; t_ = v.co.z / .058; v.co = (R_ * math.cos(t_), R_ * math.sin(t_) - .05, v.co.y + .0015)
+            continue
+        if i.startswith(DEITADAS + TOMBADAS):           # plano de abertura na mesa, pontas à direita
             from mathutils import Matrix
-            D = Matrix(((0, 0, -1, 0), (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1))); V = [D @ o.matrix_world @ v.co for o in novos for v in o.data.vertices]; x1, ys, zm = max(p.x for p in V), [p.y for p in V], min(p.z for p in V); L_ = max(ys) - min(ys); y -= L_ * .5 if y else 0
+            D = Matrix(((0, 0, -1, 0), (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1))) if i.startswith(DEITADAS) else Matrix.Rotation(math.radians(-38), 4, "X") @ Matrix(((-1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1))); V = [D @ o.matrix_world @ v.co for o in novos for v in o.data.vertices]; x1, ys, zm = max(p.x for p in V), [p.y for p in V], min(p.z for p in V); L_ = max(ys) - min(ys); y -= L_ * .5 if y else 0
             for o in novos: o.rotation_mode = "QUATERNION"; o.matrix_world = Matrix.Translation((-x1, y - (max(ys) + min(ys)) / 2, -zm)) @ D @ o.matrix_world
-            y -= L_ * .62; continue
-        larg = max(o.dimensions.z if grampo else o.dimensions.y if plana else o.dimensions.x for o in novos); y -= larg * (.5 if y else 0)
+            y -= L_ * .62 + .004; continue
+        larg = max(o.dimensions.z if grampo else o.dimensions.y if plana or i.startswith(("afastador_bennett", "osteotomo", "formao", "rugina_lam", "raspa", "cureta")) else o.dimensions.x for o in novos); y -= larg * (.5 if y else 0)
         for o in novos:
             o.rotation_mode = "XYZ"; o.rotation_euler = (math.radians(90), 0, 0) if grampo else (0, 0, 0) if plana else (0, math.radians(-90), 0)
             o.location = (larg / 2, y, 0) if plana or grampo else (-max(o.dimensions.z for o in novos) if foco else 0, y, larg / 2)

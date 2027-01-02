@@ -1,0 +1,26 @@
+{
+ "id": "langenbeck",
+ "lote": 16,
+ "nome_pt": "Afastador de Langenbeck 30 x 7 e 50 x 11",
+ "familia_catalogo": "afastador_de_langenbeck",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "afastador_langenbeck_30x7",
+  "afastador_langenbeck_50x11"
+ ],
+ "medidas": [
+  {
+   "medida": "menor",
+   "valor": "lâmina de 7 x 30 mm, 21 cm, cabo fenestrado",
+   "status": "confirmada",
+   "fonte": "https://unicat.msf.org/cat/product/14225",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "maior",
+   "valor": "lâmina de 11 x 50 mm, 22 cm",
+   "status": "a_confirmar"
+  }
+ ]
+}

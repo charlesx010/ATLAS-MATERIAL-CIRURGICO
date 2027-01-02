@@ -98,10 +98,25 @@ def _parte(o): return o.name.split(".")[1] if "." in o.name else o.get("parte", 
 def abrir_pinca(objetos, graus):
     """Abre a pinça em torno do pino, a partir da posição fechada. Para animar, chame com abrir_pinca(objs, novo - atual)."""
     from math import radians, sin
+    if any((o.get("parte") or _parte(o)) == "mandibula_a" for o in objetos): return _abrir_dupla(objetos, graus)
     for o in objetos:
         p = o.get("parte") or _parte(o); s = {"braco_a": -1, "braco_b": 1}.get(p, 0); dx = {"fuso": -1, "porca": 1}.get(p, 0)
         if s: o.matrix_world = o.matrix_world @ Matrix.Rotation(s * radians(graus) / 2, 4, "Y")
         if dx and "braco_a" in "".join(k.name + str(k.get("parte", "")) for k in objetos): o.matrix_world = o.matrix_world @ Matrix.Translation((dx * .062 * sin(radians(graus) / 2), 0, 0))     # autocentrante: fuso e porca acompanham os braços
+    return objetos
+
+
+def _abrir_dupla(objetos, graus, X=7.0, Z=24.0, Zp=38.0):
+    """Dupla ação (goiva e cortador de osso): abre as mandíbulas em torno do pino 1 e leva os cabos junto pelos pinos laterais. Até 20 graus. Mesmas medidas de kit_corte.PQ e P2Z."""
+    from math import atan2, cos, hypot, radians, sin, sqrt
+    def pos(g): t = radians(g / 2); x, z = X * cos(t) - Z * sin(t), X * sin(t) + Z * cos(t); zp = z + sqrt(hypot(X, Zp - Z) ** 2 - x * x); return t, atan2(x, zp - z), zp
+    def local(p, g):
+        t, f, zp = pos(g); s = -1 if p.endswith("_a") else 1; G = lambda a, z0, z1: Matrix.Translation((0, 0, z1 * .001)) @ Matrix.Rotation(a, 4, "Y") @ Matrix.Translation((0, 0, -z0 * .001))
+        if p in ("mandibula_a", "mandibula_b", "pino_a", "pino_b"): return G(s * t, 0, 0)
+        if p in ("cabo_a", "cabo_b"): return G(-s * (pos(0)[1] - f), Zp, zp)
+        return G(0, Zp, zp) if p == "pino_2" else Matrix.Identity(4)
+    for o in objetos:
+        p = o.get("parte") or _parte(o); g = o.get("abertura_graus", 0.0); o.matrix_world = o.matrix_world @ local(p, g).inverted() @ local(p, g + graus); o["abertura_graus"] = g + graus
     return objetos
 
 
