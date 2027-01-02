@@ -3,7 +3,7 @@
  "lote": 10,
  "nome_pt": "Placa medial de tíbia distal 3,5: 6 furos",
  "familia_catalogo": "placa_medial_de_tibia_distal",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_tibia_distal_medial_6f"

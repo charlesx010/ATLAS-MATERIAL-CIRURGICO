@@ -3,7 +3,7 @@
  "lote": 10,
  "nome_pt": "Placa de navicular 2,4/2,7: 8 furos",
  "familia_catalogo": "placa_de_talus_e_navicular",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_navicular_8f"

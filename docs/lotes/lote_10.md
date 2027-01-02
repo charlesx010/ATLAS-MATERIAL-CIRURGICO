@@ -1,6 +1,6 @@
 # Lote 10: tornozelo e pé (Fase 3)
 
-**Situação:** em aprovação. Folha de imagens: `previews/folha_lote_10.jpg`.
+**Situação:** aprovado em 01/01/2027. Folha de imagens: `previews/folha_lote_10.jpg`.
 
 - 16 placas: anterolateral, medial e posterior em T de tíbia distal; lateral e posterolateral de fíbula distal; ganchos de maléolo lateral e medial; perimetral e de seio do tarso do calcâneo; colo do tálus; navicular; cuboide; primeira e segunda tarsometatarsal (Lisfranc); artrodese metatarsofalângica e osteotomia proximal do primeiro metatarso.
 - Cinco comprimentos novos de parafuso cortical, usados nas montagens: 2,7 x 12 e 3,5 x 12, 14, 30 e 34 mm.
@@ -12,9 +12,10 @@
 - Parafuso que passaria perto de outro osso é encurtado de 2 em 2 mm.
 - Os ganchos entram 1,4 a 1,9 mm na ponta do maléolo.
 
+- Artrodese do hálux: placa dobrada em 8 graus e 5 graus de valgo entre os ossos. Na cena, chamar antes `mat.posar("halux_em_artrodese")`; o arquivo do atlas não muda. Entre os eixos do metatarso e da falange ficam cerca de 19 graus de dorsiflexão.
+
 ## Limites
 - Os ossos estão inteiros: fratura, corte, cunha e retirada de cartilagem precisam ser feitos na cena do vídeo.
-- Na artrodese do hálux, o dedo está na posição de repouso do atlas. A dorsiflexão e o valgo da artrodese não foram aplicados.
 - Na fíbula, parte dos parafusos da haste para antes da segunda cortical, para não encostar na tíbia.
 - A placa do tálus tem quatro furos: com cinco, ela tocava o navicular.
 - O furo central da placa perimetral do calcâneo fica vazio na montagem.

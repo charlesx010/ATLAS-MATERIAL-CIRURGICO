@@ -3,7 +3,7 @@
  "lote": 10,
  "nome_pt": "Placa de artrodese metatarsofalângica do hálux: 8 furos",
  "familia_catalogo": "placa_de_halux_valgo_e_artrodese_mtf",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_artrodese_mtf1_8f"
@@ -25,9 +25,9 @@
   },
   {
    "medida": "ângulos no modelo",
-   "valor": "os do atlas em repouso",
+   "valor": "placa dobrada em 8 graus; 5 graus de valgo entre os ossos",
    "status": "decisao_de_desenho",
-   "observacao": "o dedo não foi reposicionado"
+   "observacao": "pose halux_em_artrodese; cerca de 19 graus de dorsiflexão entre os eixos do metatarso e da falange"
   },
   {
    "medida": "comprimento",

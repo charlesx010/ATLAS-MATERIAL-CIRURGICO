@@ -9,6 +9,7 @@ from encaixar_ombro import eixo, encaixe, secao
 from encaixar_joelho import esse, exato
 B35, B27, C35, C27 = "bloqueado_3p5", "bloqueado_2p7", "cortical_3p5", "cortical_2p7"
 F1, C1, C2, M1, M2 = "proximal_phalanx_of_first_finger_of_foot", "medial_cuneiform", "intermediate_cuneiform", "first_metatarsal", "second_metatarsal"
+DORSAL = 0.6                                                            # graus a mais de dorsiflexão no hálux, para a placa dobrar os 8 da fonte
 VIZINHOS = {"tibia": ["fibula", "talus"], "fibula": ["tibia", "talus", "calcaneus"], "calcaneus": ["talus", "cuboid", "fibula"], "talus": ["tibia", "fibula", "calcaneus", "navicular"], "navicular": ["talus", C1, C2, "lateral_cuneiform", "cuboid"],
             "cuboid": ["calcaneus", "navicular", "lateral_cuneiform", "fourth_metatarsal", "fifth_metatarsal"], (C1, M1): ["navicular", C2, M2], (C2, M2): ["navicular", C1, "lateral_cuneiform", M1, "third_metatarsal"], (M1, F1): ["distal_phalanx_of_first_finger_of_foot", M2], M1: [C1, M2, F1]}
 
@@ -18,12 +19,26 @@ def gira(R, graus):
     c, s = np.cos(np.radians(graus)), np.sin(np.radians(graus)); return R @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
 
 
+def eixo_osso(m):
+    """Direção do osso para os dedos, pelos centros das fatias do meio."""
+    v = m.vertices; c = v.mean(0); a = np.linalg.svd(v - c, full_matrices=False)[2][0]
+    for _ in range(4): s = (v - c) @ a; p = np.array([m.section(a, c + a * (s.min() + f * np.ptp(s))).centroid for f in np.linspace(.2, .8, 13)]); a = np.linalg.svd(p - p.mean(0))[2][0]
+    return a * -np.sign(a[1])
+
+
+def artrodese(met, fal, dorsal, valgo):
+    """Pose do hálux: gira a falange em torno do centro da cabeça do metatarso. dorsal: graus a mais que no repouso; valgo: ângulo final entre os eixos."""
+    a, b = eixo_osso(met), eixo_osso(fal); lat = np.cross(a, [0, 0, 1.0]); lat /= np.linalg.norm(lat); cima = np.cross(lat, a); s = (met.vertices - met.centroid) @ a; c = met.centroid + a * (s.max() - 9)
+    hoje = np.degrees(np.arctan2(-b[0], b @ a)) - np.degrees(np.arctan2(-a[0], a @ a)); rot = trimesh.transformations.rotation_matrix; v = np.radians(hoje - valgo); V = min((rot(t, cima, c) for t in (v, -v)), key=lambda T: abs((T[:3, :3] @ b)[0] + np.sin(np.radians(valgo)) - a[0]))
+    d = np.radians(dorsal); J = max((rot(t, lat, c) for t in (d, -d)), key=lambda T: (T[:3, :3] @ b)[2] * np.sign(dorsal or 1)) @ V; J[:3, 3] += a * .7; return J                        # 0,7 mm para os ossos só encostarem
+
+
 def main():
     pasta = sys.argv[1]; E = os.path.join(RAIZ, "catalogo/encaixes.json"); e = json.load(open(E, encoding="utf-8")); pedidos = []
     F0 = functools.partial(encaixe, e, pe.PECAS, lisa=True, pares=range(8, 97, 2), regiao="02_membro_inferior")
-    def F(pid, ossos, R, o, ei, graus, cabeca, haste, chave, minimo=8, raio=10, **kw):
+    def F(pid, ossos, R, o, ei, graus, cabeca, haste, chave, minimo=8, raio=10, pose=None, **kw):
         """cabeca: {furo: (comprimento desejado, diâmetro)}; a inclinação vem de pe.INCL."""
-        nomes = (ossos,) if isinstance(ossos, str) else ossos; m = osso(pasta, *nomes); inc = pe.INCL.get(pid, {}); tipo = {3.5: B35, 2.7: B27}
+        nomes = (ossos,) if isinstance(ossos, str) else ossos; m = osso(pasta, *nomes) if pose is None else pose; inc = pe.INCL.get(pid, {}); tipo = {3.5: B35, 2.7: B27}
         R, o, v = F0(pid, m, f"bone.{nomes[0]}.R", R, np.array(o, float), ei, graus, [(i, tipo[cabeca[i][1]], inc[i][2] if i in inc else "sub") for i in cabeca] + haste, chave, raio=raio, **kw)
         if "gancho" in pid:
             k = v[v[:, 0] < 4]; d = trimesh.proximity.signed_distance(m, k @ R.T + o); e[pid][0]["ganchos_dentro_do_osso_mm"] = [round(float(np.sort(d[q])[-12:].mean()), 1) for q in (k[:, 1] < 0, k[:, 1] > 0)]; print("   ganchos", e[pid][0]["ganchos_dentro_do_osso_mm"])
@@ -65,7 +80,9 @@ def main():
     # mediopé e antepé: x distal
     F("placa_lisfranc_tmt1_6f", (C1, M1), quadro([.04, -.88, -.48], [.6, -.4, .7]), [17, -35, -803], None, (4, 2), {0: (18, 2.7), 1: (18, 2.7), 2: (18, 2.7), 4: (16, 2.7), 5: (16, 2.7)}, [(3, C27, "sub")], "placa_na_primeira_tarsometatarsal", raio=8, raso=4)
     F("placa_lisfranc_tmt2_6f", (C2, M2), quadro([-.06, -.87, -.49], [0, -.49, .87]), [-4.2, -23.9, -796.0], None, (4, 2), {0: (16, 2.7), 1: (16, 2.7), 2: (12, 2.7), 3: (12, 2.7), 4: (12, 2.7), 5: (12, 2.7)}, [], "placa_na_segunda_tarsometatarsal", raio=8, raso=4)
-    F("placa_artrodese_mtf1_8f", (M1, F1), quadro([.02, -.94, -.33], [0, -.33, .94]), [12, -87, -832], None, (4, 2), {0: (14, 2.7), 1: (14, 2.7), 2: (12, 2.7), 3: (12, 2.7), 4: (12, 2.7), 5: (12, 2.7), 6: (10, 2.7)}, [(7, C27, "sub")], "artrodese_metatarsofalangica_do_halux", raio=8, raso=4)
+    met, fal = osso(pasta, M1), osso(pasta, F1); T = artrodese(met, fal, DORSAL, 5); fal.apply_transform(T); e.setdefault("_poses", {})["halux_em_artrodese"] = [dict(ossos=[F1, "distal_phalanx_of_first_finger_of_foot"], matriz_mm=T.round(5).tolist())]
+    a, b = eixo_osso(met), eixo_osso(fal); g = lambda v: (np.degrees(np.arctan2(-v[2], -v[1])), np.degrees(np.arctan2(-v[0], -v[1]))); d = trimesh.proximity.signed_distance(met, fal.vertices); print("   hálux: dorsiflexão", round(g(a)[0] - g(b)[0], 1), "valgo", round(g(b)[1] - g(a)[1], 1), "| falange-metatarso", round(-d.max(), 1))
+    F("placa_artrodese_mtf1_8f", (M1, F1), quadro([.02, -.94, -.33], [0, -.33, .94]), [12, -87, -832], None, (4, 2), {0: (14, 2.7), 1: (14, 2.7), 2: (12, 2.7), 3: (12, 2.7), 4: (12, 2.7), 5: (12, 2.7), 6: (10, 2.7)}, [(7, C27, "sub")], "artrodese_metatarsofalangica_do_halux", pose=trimesh.util.concatenate([met, fal]), raio=8, raso=4)
     F("placa_hallux_osteotomia_4f", M1, quadro([.04, -.88, -.48], [1, 0, 0]), [20, -45, -814], None, (3, 2), {i: (16, 2.7) for i in range(4)}, [], "osteotomia_proximal_do_primeiro_metatarso", raio=8, raso=4)
 
     json.dump(e, open(E, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

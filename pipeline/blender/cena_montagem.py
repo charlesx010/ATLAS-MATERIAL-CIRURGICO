@@ -115,6 +115,7 @@ def main():
     if q == "escapula": ims += mat.montar("placa_medial_na_escapula")
     if q == "mao": ims += [o for m in DEMAIS for o in mat.montar(m)]
     if q == "artrodese": mat.posar("punho_em_extensao")
+    if q in ("mtf", "mtf_rx"): mat.posar("halux_em_artrodese")
     bpy.context.view_layer.update()
     P = [o.matrix_world @ Vector(c) for o in ims for c in o.bound_box]
     if q == "umero": P += [Vector((.024, -.02, .024)), Vector((-.03, .02, -.11))]; d = (-.80, -.85, .18)
