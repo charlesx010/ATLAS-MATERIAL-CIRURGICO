@@ -3,7 +3,7 @@
  "lote": 9,
  "nome_pt": "Placa em malha para patela: 13 furos",
  "familia_catalogo": "placa_de_patela",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_patela_malha_13f"

@@ -75,9 +75,9 @@ def tibia_medial_35(n):
 
 
 def tibia_posteromedial(n):
-    """Três redondos e um oval longo na metáfise; 72 mm com 1 furo e 12,7 a mais por furo."""
+    """Quatro redondos (o quarto fica vazio na montagem) e um oval longo na metáfise; 72 mm com 1 furo e 12,7 a mais por furo."""
     xs, b, f = _haste(60.0, n, 12.7, K35, 5.2, 4.5); h = [(0, -5.0), (0, 5.0), (11.5, 0)]
-    return dict(esp=3.0, blocos=[[(0, -5, 4.9), (0, 5, 4.9), (11.5, 0, 6.2)], [(11.5, 0, 6.2), (30, 0, 5.2)], [(30, 0, 5.2), (60, 0, 5.2)]] + b, furos=[(x, y, "B", K35, 0, 0) for x, y in h] + [(32.0, 0, "O", K35, 5.0, 0)] + f, filete=7, material="aco")
+    return dict(esp=3.0, blocos=[[(0, -5, 4.9), (0, 5, 4.9), (11.5, 0, 6.2)], [(11.5, 0, 6.2), (30, 0, 5.2)], [(30, 0, 5.2), (60, 0, 5.2)]] + b, furos=[(x, y, "B", K35, 0, 0) for x, y in h] + [(32.0, 0, "O", K35, 5.0, 0)] + f + [(21.0, 0, "B", K35, 0, 0)], filete=7, material="aco")
 
 
 def tibia_posterior(n):

@@ -3,7 +3,7 @@
  "lote": 9,
  "nome_pt": "Placa de osteotomia tibial de abertura: padrão e pequena",
  "familia_catalogo": "placa_de_osteotomia_tibial_de_abertura",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_osteotomia_tibia_padrao",

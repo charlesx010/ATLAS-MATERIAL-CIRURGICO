@@ -3,7 +3,7 @@
  "lote": 9,
  "nome_pt": "Placa de osteotomia medial do fêmur distal",
  "familia_catalogo": "placa_de_osteotomia_femoral_distal",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_osteotomia_femur_medial"

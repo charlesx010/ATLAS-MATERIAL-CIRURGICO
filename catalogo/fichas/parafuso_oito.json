@@ -3,7 +3,7 @@
  "lote": 9,
  "nome_pt": "Parafuso canulado 4,5 de rosca total: 16, 24 e 32 mm",
  "familia_catalogo": "placa_de_crescimento_guiado_oito",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "parafuso_canulado_4p5_rtx16",

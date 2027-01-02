@@ -68,15 +68,15 @@ parafuso_condilar_dinamico_dcs;Parafuso condilar dinâmico (DCS);dynamic condyla
 placa_lamina_angulada;Placa-lâmina angulada;angled blade plate;trauma;placas_pelve_membro_inferior;fêmur;95, 110, 130 graus;aço;B;4;aprovado
 sistema_de_colo_femoral_com_placa_curta;Sistema de colo femoral com placa curta;femoral neck system;trauma;placas_pelve_membro_inferior;colo do fêmur;1 e 2 furos;titânio;B;4;aprovado
 placa_bloqueada_de_femur_proximal;Placa bloqueada de fêmur proximal;proximal femur locking plate;trauma;placas_pelve_membro_inferior;fêmur proximal;4-16 furos, com gancho;aço, titânio;B;4;aprovado
-placa_bloqueada_lateral_de_femur_distal;Placa bloqueada lateral de fêmur distal;lateral distal femur locking plate;trauma;placas_pelve_membro_inferior;fêmur distal;5-15 furos, D/E;aço, titânio;C;4;em_aprovacao
-placa_medial_de_femur_distal;Placa medial de fêmur distal;medial distal femur plate;trauma;placas_pelve_membro_inferior;fêmur distal;D/E;aço, titânio;B;4;em_aprovacao
-placa_de_osteotomia_femoral_distal;Placa de osteotomia femoral distal;distal femoral osteotomy plate;trauma;placas_pelve_membro_inferior;fêmur distal;medial e lateral;aço, titânio;B;4;em_aprovacao
-placa_de_patela;Placa de patela;patella plate;trauma;placas_pelve_membro_inferior;patela;estrela, periférica;titânio;B;4;em_aprovacao
-placa_lateral_de_plato_tibial_3p5_mm;Placa lateral de platô tibial 3,5 mm;3.5 mm lateral proximal tibia plate;trauma;placas_pelve_membro_inferior;tíbia proximal;4-16 furos, D/E;aço, titânio;C;4;em_aprovacao
-placa_lateral_de_tibia_proximal_4p5_5p0_mm;Placa lateral de tíbia proximal 4,5/5,0 mm;large fragment proximal tibia plate;trauma;placas_pelve_membro_inferior;tíbia proximal;5-13 furos, D/E;aço, titânio;C;4;em_aprovacao
-placa_posteromedial_e_medial_de_plato;Placa posteromedial e medial de platô;medial and posteromedial tibia plate;trauma;placas_pelve_membro_inferior;tíbia proximal;T, L;aço, titânio;B;4;em_aprovacao
-placa_posterior_de_plato;Placa posterior de platô;posterior tibial plateau plate;trauma;placas_pelve_membro_inferior;tíbia proximal;T, L invertido;aço, titânio;B;4;em_aprovacao
-placa_de_osteotomia_tibial_de_abertura;Placa de osteotomia tibial de abertura;opening wedge HTO plate;trauma;placas_pelve_membro_inferior;tíbia proximal;padrão e pequena;titânio;B;4;em_aprovacao
+placa_bloqueada_lateral_de_femur_distal;Placa bloqueada lateral de fêmur distal;lateral distal femur locking plate;trauma;placas_pelve_membro_inferior;fêmur distal;5-15 furos, D/E;aço, titânio;C;4;aprovado
+placa_medial_de_femur_distal;Placa medial de fêmur distal;medial distal femur plate;trauma;placas_pelve_membro_inferior;fêmur distal;D/E;aço, titânio;B;4;aprovado
+placa_de_osteotomia_femoral_distal;Placa de osteotomia femoral distal;distal femoral osteotomy plate;trauma;placas_pelve_membro_inferior;fêmur distal;medial e lateral;aço, titânio;B;4;aprovado
+placa_de_patela;Placa de patela;patella plate;trauma;placas_pelve_membro_inferior;patela;estrela, periférica;titânio;B;4;aprovado
+placa_lateral_de_plato_tibial_3p5_mm;Placa lateral de platô tibial 3,5 mm;3.5 mm lateral proximal tibia plate;trauma;placas_pelve_membro_inferior;tíbia proximal;4-16 furos, D/E;aço, titânio;C;4;aprovado
+placa_lateral_de_tibia_proximal_4p5_5p0_mm;Placa lateral de tíbia proximal 4,5/5,0 mm;large fragment proximal tibia plate;trauma;placas_pelve_membro_inferior;tíbia proximal;5-13 furos, D/E;aço, titânio;C;4;aprovado
+placa_posteromedial_e_medial_de_plato;Placa posteromedial e medial de platô;medial and posteromedial tibia plate;trauma;placas_pelve_membro_inferior;tíbia proximal;T, L;aço, titânio;B;4;aprovado
+placa_posterior_de_plato;Placa posterior de platô;posterior tibial plateau plate;trauma;placas_pelve_membro_inferior;tíbia proximal;T, L invertido;aço, titânio;B;4;aprovado
+placa_de_osteotomia_tibial_de_abertura;Placa de osteotomia tibial de abertura;opening wedge HTO plate;trauma;placas_pelve_membro_inferior;tíbia proximal;padrão e pequena;titânio;B;4;aprovado
 placa_anterolateral_de_tibia_distal;Placa anterolateral de tíbia distal;anterolateral distal tibia plate;trauma;placas_pelve_membro_inferior;tíbia distal;5-21 furos, D/E;aço, titânio;B;4;planejado
 placa_medial_de_tibia_distal;Placa medial de tíbia distal;medial distal tibia plate;trauma;placas_pelve_membro_inferior;tíbia distal;4-14 furos, D/E;aço, titânio;B;4;planejado
 placa_posterior_de_tibia_distal;Placa posterior de tíbia distal;posterior distal tibia plate;trauma;placas_pelve_membro_inferior;maléolo posterior;T, L;aço, titânio;B;4;planejado
@@ -86,7 +86,7 @@ placa_de_calcaneo;Placa de calcâneo;calcaneal plate;trauma;placas_pelve_membro_
 placa_de_talus_e_navicular;Placa de tálus e navicular;talar and navicular plate;trauma;placas_pelve_membro_inferior;tarso;mini;titânio, aço;B;4;planejado
 placa_de_lisfranc_e_coluna_medial;Placa de Lisfranc e coluna medial;Lisfranc and medial column plate;trauma;placas_pelve_membro_inferior;médio pé;2-6 furos;titânio, aço;B;4;planejado
 placa_de_halux_valgo_e_artrodese_mtf;Placa de hálux valgo e artrodese MTF;MTP fusion and bunion plate;trauma;placas_pelve_membro_inferior;antepé;0-10 graus, D/E;titânio, aço;B;4;planejado
-placa_de_crescimento_guiado_oito;Placa de crescimento guiado (oito);guided growth plate;trauma;placas_pelve_membro_inferior;joelho pediátrico;12 e 16 mm;titânio;A;4;em_aprovacao
+placa_de_crescimento_guiado_oito;Placa de crescimento guiado (oito);guided growth plate;trauma;placas_pelve_membro_inferior;joelho pediátrico;12 e 16 mm;titânio;A;4;aprovado
 placa_de_osteotomia_pediatrica_de_quadril;Placa de osteotomia pediátrica de quadril;paediatric hip plate;trauma;placas_pelve_membro_inferior;quadril pediátrico;100-150 graus;aço;B;4;planejado
 haste_cefalomedular_curta;Haste cefalomedular curta;short cephalomedullary nail;trauma;hastes;fêmur proximal;"170-240 mm; lâmina, 1 ou 2 parafusos";titânio;C;5;aprovado
 haste_cefalomedular_longa;Haste cefalomedular longa;long cephalomedullary nail;trauma;hastes;fêmur;300-480 mm, D/E;titânio;C;5;planejado

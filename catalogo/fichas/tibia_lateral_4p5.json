@@ -3,7 +3,7 @@
  "lote": 9,
  "nome_pt": "Placa lateral de tíbia proximal 4,5/5,0: 6 furos",
  "familia_catalogo": "placa_lateral_de_tibia_proximal_4p5_5p0_mm",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_tibia_proximal_lateral_4p5_6f"

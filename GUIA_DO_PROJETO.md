@@ -17,9 +17,9 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 | Lote 06 (cotovelo) | Aprovado, 7 famílias e 16 peças |
 | Lote 07 (metacarpo e falange) | Aprovado, 14 placas |
 | Lote 08 (fêmur proximal) | Aprovado, 12 placas e 9 montagens |
-| Lote 09 (fêmur distal e joelho) | Em aprovação, 15 placas e 12 montagens |
+| Lote 09 (fêmur distal e joelho) | Aprovado, 15 placas e 12 montagens |
 | Montagens no osso | Placa de úmero proximal com 12 parafusos, a 8 mm do topo do tubérculo maior; haste cefalomedular no fêmur, toda dentro do osso |
-| Próximo passo | Aprovação do lote 09. Depois: tornozelo e pé, pelve e acetábulo |
+| Próximo passo | Lote 10: tornozelo e pé. Depois: pelve e acetábulo |
 
 Peças-piloto: parafuso cortical 3,5, parafuso bloqueado 3,5, placa reta bloqueada 3,5 de 7 furos, placa de úmero proximal (tipo PHILOS), haste cefalomedular curta (tipo PFNA) e afastador de Hohmann.
 
@@ -112,7 +112,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 8. Pendências que dependem de você
 
-1. Aprovar o lote 09 (fêmur distal e joelho) e escolher o lote 10.
+1. Nenhuma no momento. O lote 10 (tornozelo e pé) está em produção.
 
 ## 9. Estrutura do repositório
 

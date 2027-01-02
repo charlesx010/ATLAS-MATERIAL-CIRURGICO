@@ -3,7 +3,7 @@
  "lote": 9,
  "nome_pt": "Placa em oito de crescimento guiado: 12 e 16 mm",
  "familia_catalogo": "placa_de_crescimento_guiado_oito",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_oito_12",

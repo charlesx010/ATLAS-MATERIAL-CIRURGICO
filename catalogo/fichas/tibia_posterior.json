@@ -3,7 +3,7 @@
  "lote": 9,
  "nome_pt": "Placa posterior em T de tíbia proximal 3,5: 4 furos",
  "familia_catalogo": "placa_posterior_de_plato",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_tibia_proximal_posterior_4f"

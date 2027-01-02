@@ -1,6 +1,6 @@
 # Lote 09: fêmur distal e joelho (Fase 3)
 
-**Situação:** em aprovação. Folha de imagens: `previews/folha_lote_09.jpg`.
+**Situação:** aprovado em 01/01/2027. Folha de imagens: `previews/folha_lote_09.jpg`.
 
 - 15 placas: lateral de fêmur distal (5 e 9 furos), medial de fêmur distal, osteotomia medial do fêmur, malha e borda lateral de patela, laterais de tíbia proximal 3,5 e 4,5, medial, posteromedial e posterior de tíbia proximal, osteotomia de abertura da tíbia (padrão e pequena), placa em oito de 12 e 16 mm.
 - Parafuso canulado 4,5 de rosca total: 16, 24 e 32 mm.
@@ -15,7 +15,7 @@
 ## Limites
 - Os ossos estão inteiros: fratura, corte e abertura da cunha precisam ser feitos na cena do vídeo.
 - A placa em oito está em fêmur adulto, sem fise. O atlas ainda não tem osso de criança.
-- A posteromedial tem três furos na cabeça; a fonte descreve quatro.
+- Na posteromedial, o quarto furo da cabeça fica vazio: um parafuso nele cruzaria os outros neste osso.
 - Placa pequena de osteotomia e lateral de fêmur de 5 furos têm posição gravada, mas não têm montagem com parafusos.
 - Não foram feitas: placa lateral de osteotomia do fêmur e versões maiores da malha de patela.
 - Folga média de 1,6 a 3,5 mm nas placas de fêmur e tíbia, contando as bordas que passam da face do osso.
