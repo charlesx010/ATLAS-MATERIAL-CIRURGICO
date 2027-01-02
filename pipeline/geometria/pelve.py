@@ -144,6 +144,8 @@ INCL = {                                                                # furo: 
     "placa_rebordo_posterior_estreita_2f": {2: (6, -6, 40), 3: (12, -12, 40)},
     "placa_rebordo_posterior_larga_2f": {4: (0, -12, 40), 5: (12, -6, 40)},
 }
+SM = "placa_pelvica_curva_r88_7f_sobre_mola"                             # a mesma placa, dobrada por cima da placa mola
+D[SM] = D["placa_pelvica_curva_r88_7f"]; INCL.setdefault(SM, INCL.get("placa_pelvica_curva_r88_7f", {}))
 for _p, _i in INCL.items():
     D[_p] = {**D[_p], "furos": [(*h[:4], *_i[n][:2]) if n in _i and h[2] == "P" else h for n, h in enumerate(D[_p]["furos"])]}
 PECAS = {i: _P(placa, pid=i, **d) for i, d in D.items()}

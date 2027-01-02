@@ -3,7 +3,7 @@
  "lote": 11,
  "nome_pt": "Placa anterior de sacroilíaca 3,5: 5 furos",
  "familia_catalogo": "placa_anterior_de_sacroiliaca",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_sacroiliaca_anterior_5f"

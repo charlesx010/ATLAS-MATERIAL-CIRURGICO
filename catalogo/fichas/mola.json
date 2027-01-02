@@ -3,7 +3,7 @@
  "lote": 11,
  "nome_pt": "Placa mola de parede posterior: 2 e 3 furos",
  "familia_catalogo": "placa_mola_de_parede_posterior",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "placa_mola_2f",

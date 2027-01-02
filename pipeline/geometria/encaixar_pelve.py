@@ -57,6 +57,9 @@ def main():
             if x is None: tx.append((i, None)); continue
             k = int(x["peca"].split("x")[-1]); k2 = max(c for c in COMPS if c <= k); X = np.array(x["matriz_mm"]); livre = lambda K: [(round(-float(trimesh.proximity.signed_distance(z, X[:3, 3] - np.linspace(0, K, 50)[:, None] * X[:3, 2]).max()) - d / 2, 1), n) for n, z in viz.items() if z is not q]
             while k2 > 10 and min(livre(k2), default=(9, ""))[0] < 1: k2 = max(c for c in COMPS if c < k2)        # pelo menos 1 mm da cabeça do fêmur e dos outros ossos
+            if pid == pelve.SM:                                                   # direção herdada da placa isolada: o parafuso para antes de sair do osso
+                s = trimesh.proximity.signed_distance(q, X[:3, 3] - np.arange(0, k2 + 1)[:, None] * X[:3, 2]); a = int(np.argmax(s > .5)); fora = np.where(s[a:] < .5)[0]
+                if len(fora): k2 = max(c for c in COMPS if c < a + fora[0])
             x.update(peca=f"parafuso_{C27 if d < 3 else C35}x{k2}", sobra_ponta_mm=round(x["sobra_ponta_mm"] - (k - k2), 1), local="subcondral"); l = livre(k2)
             x["osso"] = "sacrum" if q is sac else "hip_bone"; it.append((x, min(l) if l else (99, "-"))); tx.append((i, k2, x["sobra_ponta_mm"], x["margem_lateral_mm"]))
         dv = min((round(conferir(z, v, R, o), 1), n) for n, z in viz.items()); e[pid][0]["osso_vizinho_mais_perto"] = [dv[1], dv[0]]
@@ -86,12 +89,20 @@ def main():
     F("placa_sacroiliaca_anterior_5f", uniao, R, o, None, (3, 3), n((0, 1, 2, 3, 4), 40), "placa_sacroiliaca_anterior", {"femur": fem, "hip_contra": con}, raso=5, de={0: hip, 1: sac, 2: hip, 3: hip, 4: sac})
     # coluna e parede posteriores: x proximal
     N = [-.35, .93, .05]; R = quadro([0, 0, 1], N); o = R[:, 2] * 30; viz = {"femur": fem, "sacrum": sac}
-    F("placa_pelvica_curva_r88_7f", hip, R, o, caminho([(-42, 35), (-30, 30), (-18, 24), (-6, 18.5), (6, 14.5), (18, 12), (30, 10.5), (42, 10), (54, 10), (66, 11)]), (6, 2), n((0, 1, 2, 4, 5, 6), 50), "placa_na_parede_posterior", viz, raso=5, raio=13)
+    F("placa_pelvica_curva_r88_7f", hip, R, o, PAREDE := caminho([(-42, 35), (-30, 30), (-18, 24), (-6, 18.5), (6, 14.5), (18, 12), (30, 10.5), (42, 10), (54, 10), (66, 11)]), (6, 2), n((0, 1, 2, 4, 5, 6), 50), "placa_na_parede_posterior", viz, raso=5, raio=13)
     sai = lambda v: v[:, 0] > 4
     for pid, x, y, fu, ch in (("placa_mola_3f", 12, 6.5, (0, 1, 2), "placa_mola_na_parede_posterior"), ("placa_mola_2f", 20, 4.5, (0, 1), "placa_mola_de_2_furos_na_parede_posterior"), ("placa_rebordo_posterior_estreita_2f", 14, 6, (2, 3), "placa_de_rebordo_posterior"), ("placa_rebordo_posterior_larga_2f", 13, 6, (4, 5), "placa_larga_de_rebordo_posterior")):
         R1 = quadro(R @ [.12, 1, 0], N); ori = R @ [x, y, 30]
         F(pid, hip, R1, ori, None, (3, 2), n(fu, 18 if "mola" in pid else 40), ch, viz, raso=4, livre=sai)
 
+    # placa da parede posterior por cima da mola de 3 furos: o primeiro furo da mola fica coberto e sem parafuso
+    from nucleo import QUALIDADE
+    IM = e["_montagens"]["placa_mola_na_parede_posterior"]; mola = [IM[0], *IM[2:]]; mo = pelve.PECAS["placa_mola_3f"](QUALIDADE["web"])["placa"][0].to_mesh(); mo = trimesh.Trimesh(np.asarray(mo.vert_properties[:, :3], float), mo.tri_verts); mo.apply_transform(np.array(mola[0]["matriz_mm"]))
+    def pino(i):
+        k = int(i["peca"].split("x")[-1]); c = trimesh.util.concatenate([trimesh.creation.cylinder(1.75, k, sections=16, transform=trimesh.transformations.translation_matrix([0, 0, -k / 2])), trimesh.creation.cylinder(3, 2.4, sections=16, transform=trimesh.transformations.translation_matrix([0, 0, -1.2]))]); c.apply_transform(np.array(i["matriz_mm"])); return c
+    par = trimesh.util.concatenate([pino(i) for i in mola[1:]]); ch = "placa_da_parede_posterior_sobre_mola"; todo = (0, 1, 2, 4, 5, 6)
+    F(pelve.SM, trimesh.boolean.union([hip, mo], engine="manifold"), R, o, PAREDE, (6, 2), n(todo, 50), ch, {**viz, "parafusos_da_mola": par}, raso=5, raio=13, de={i: hip for i in todo})
+    print("   rosca da placa até a mola", min(round(-float(trimesh.proximity.signed_distance(mo, np.array(i["matriz_mm"])[:3, 3] - np.linspace(0, 50, 101)[:, None] * np.array(i["matriz_mm"])[:3, 2]).max()) - 1.75, 1) for i in e["_montagens"][ch][1:])); e["_montagens"][ch] += mola
     iliossacral(e, hip, sac)
 
     json.dump(e, open(E, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

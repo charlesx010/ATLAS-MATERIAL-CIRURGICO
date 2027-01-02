@@ -19,9 +19,9 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 | Lote 08 (fêmur proximal) | Aprovado, 12 placas e 9 montagens |
 | Lote 09 (fêmur distal e joelho) | Aprovado, 15 placas e 12 montagens |
 | Lote 10 (tornozelo e pé) | Aprovado, 16 placas e 16 montagens |
-| Lote 11 (pelve e acetábulo) | Em aprovação, 13 placas e 14 montagens |
+| Lote 11 (pelve e acetábulo) | Aprovado, 13 placas e 15 montagens |
 | Montagens no osso | Placa de úmero proximal com 12 parafusos, a 8 mm do topo do tubérculo maior; haste cefalomedular no fêmur, toda dentro do osso |
-| Próximo passo | Aprovação do lote 11 |
+| Próximo passo | Lote 12: hastes intramedulares |
 
 Peças-piloto: parafuso cortical 3,5, parafuso bloqueado 3,5, placa reta bloqueada 3,5 de 7 furos, placa de úmero proximal (tipo PHILOS), haste cefalomedular curta (tipo PFNA) e afastador de Hohmann.
 
@@ -114,7 +114,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 8. Pendências que dependem de você
 
-1. Aprovar o lote 11 (pelve e acetábulo).
+1. Nenhuma no momento. O lote 12 (hastes intramedulares) está em produção.
 
 ## 9. Estrutura do repositório
 

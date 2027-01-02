@@ -84,6 +84,7 @@ LOTE_04 = {
     "parede": (["hip_bone", "femur"], "placa_na_parede_posterior", (-0.6, 1, 0.1), 0.02),
     "mola3": (["hip_bone", "femur"], "placa_mola_na_parede_posterior", (-0.6, 1, 0.1), 0.02),
     "mola2": (["hip_bone", "femur"], "placa_mola_de_2_furos_na_parede_posterior", (-0.6, 1, 0.1), 0.02),
+    "sobre": (["hip_bone", "femur"], "placa_da_parede_posterior_sobre_mola", (-0.6, 1, 0.1), 0.02),
     "reb_e": (["hip_bone", "femur"], "placa_de_rebordo_posterior", (-0.6, 1, 0.1), 0.02),
     "reb_l": (["hip_bone", "femur"], "placa_larga_de_rebordo_posterior", (-0.6, 1, 0.1), 0.02),
     "iliossacral": (["hip_bone", "sacrum", "contra"], "parafuso_iliossacral", (-0.75, 1, 0.25), 0.05),

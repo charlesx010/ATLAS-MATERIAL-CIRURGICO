@@ -22,6 +22,7 @@ Biblioteca 3D genérica de implantes e instrumentais, compatível com o `open-or
 - Lote 08 aprovado em 01/01/2027. DCS e placa-lâmina de 95 graus ficam retas, como o implante real. Lote 09: fêmur distal e joelho.
 - Lote 09 aprovado em 01/01/2027. Placa posteromedial com quatro furos na cabeça, o quarto vazio na montagem. Lote 10: tornozelo e pé.
 - Lote 10 aprovado em 01/01/2027. Artrodese do hálux em posição de artrodese: placa dobrada 8 graus, 5 de valgo. Lote 11: pelve e acetábulo.
+- Lote 11 aprovado em 02/01/2027. Iliossacral mantido no trajeto com mais osso. Placa mola também montada sob a placa da parede posterior. Lote 12: hastes intramedulares.
 - Referências: fontes públicas, inclusive sites de fabricantes e lojas.
 
 ## Regras

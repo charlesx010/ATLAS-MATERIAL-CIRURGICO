@@ -127,10 +127,11 @@ if len(sys.argv) > 3:
 # pelve e acetábulo: placa no osso, longe do fêmur; parafuso não sai do osso depois de entrar, então não passa pela articulação
 for lado in "RL":
     atlas.load_region("02_membro_inferior", side=lado, layers=["L1"], catalog_root=raiz)
-    for m in ('placa_na_sinfise', 'placa_de_6_furos_na_sinfise', 'placa_na_borda_pelvica', 'placa_na_coluna_anterior', 'placa_suprapectinea_flexivel_no_acetabulo', 'placa_suprapectinea_no_acetabulo', 'placa_infrapectinea_no_acetabulo', 'placa_sacroiliaca_anterior', 'placa_na_parede_posterior', 'placa_mola_na_parede_posterior', 'placa_mola_de_2_furos_na_parede_posterior', 'placa_de_rebordo_posterior', 'placa_larga_de_rebordo_posterior'):
+    for m in ('placa_na_sinfise', 'placa_de_6_furos_na_sinfise', 'placa_na_borda_pelvica', 'placa_na_coluna_anterior', 'placa_suprapectinea_flexivel_no_acetabulo', 'placa_suprapectinea_no_acetabulo', 'placa_infrapectinea_no_acetabulo', 'placa_sacroiliaca_anterior', 'placa_na_parede_posterior', 'placa_mola_na_parede_posterior', 'placa_mola_de_2_furos_na_parede_posterior', 'placa_de_rebordo_posterior', 'placa_larga_de_rebordo_posterior', 'placa_da_parede_posterior_sobre_mola'):
         H, FE = (next(o for o in bpy.data.objects if o.name == f"bone.{n}.{lado}") for n in ("hip_bone", "femur")); ims = [o for o in mat.montar(m, side=lado) if o.type == "MESH"]; itens = mat._encaixes()["_montagens"][m]; meio = "sinfise" in m
         V = [ims[0].matrix_world @ v.co for v in list(ims[0].data.vertices)[::31]]; V = [p for p in V if not meio or abs(p.x) < .070]; d = min(abs(dist(H, p)) for p in V); fp = min(dist(FE, p) for p in V[::4]); assert d < 1 and fp > 2, (m, lado, d, fp); q, n_ = [], 0
         for o, i in zip(ims[1:], itens[1:]):
+            if i["peca"].startswith("placa"): continue
             L = int(i["peca"].split("x")[-1]); X = [o.matrix_world @ Vector((0, 0, -u / 1000)) for u in range(0, L + 1)]; q.append(min(dist(FE, p) for p in X) - 1.75)
             if i["osso"] != "hip_bone" or (meio and abs(X[0].x) > .08238): continue
             s = [dist(H, p) for p in X]; k = next(j for j, v in enumerate(s) if v < -.5); assert max(s[k:]) < 0, (m, lado, i["peca"], s); n_ += 1

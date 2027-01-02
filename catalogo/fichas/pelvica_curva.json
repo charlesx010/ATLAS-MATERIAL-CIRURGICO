@@ -3,10 +3,11 @@
  "lote": 11,
  "nome_pt": "Placa curva de reconstrução pélvica 3,5: 7 furos",
  "familia_catalogo": "placa_pre_curvada_de_pelve_e_acetabulo",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
-  "placa_pelvica_curva_r88_7f"
+  "placa_pelvica_curva_r88_7f",
+  "placa_pelvica_curva_r88_7f_sobre_mola"
  ],
  "medidas": [
   {
