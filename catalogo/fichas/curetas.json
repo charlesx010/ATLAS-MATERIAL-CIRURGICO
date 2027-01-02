@@ -3,7 +3,7 @@
  "lote": 16,
  "nome_pt": "Curetas de Volkmann 4,4 e 8,5 mm",
  "familia_catalogo": "cureta",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "cureta_4p4",

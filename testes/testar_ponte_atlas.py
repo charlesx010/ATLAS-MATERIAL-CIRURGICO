@@ -195,6 +195,19 @@ for reg, lado, lista in [(r, l, x) for r, x in (("02_membro_inferior", (("femur"
         v0 = [vol(x) for x in ps]; T = mat._encaixes()["_trajetos"][m]; mat.fresar(ps, m, side=lado); bpy.context.view_layer.update(); v1 = [vol(x) for x in ps]; mat.abrir(ps, [[(-1 if lado == "L" else 1) * p[0], *p[1:]] for p in T[3:]]); bpy.context.view_layer.update(); v2 = [vol(x) for x in ps]
         assert all(a > b > c_ > 0 for a, b, c_ in zip(v0, v1, v2)) and .2 < sum(v2) / sum(v1) < .8, (n, lado, v0, v1, v2); print(f"PASS osso com canal {n} lado {lado}: cortical {v0[0]:.0f} cm3, esponjoso {v0[1]:.0f}; fresado {v1[0]:.0f} e {v1[1]:.0f}; aberto {v2[0]:.0f} e {v2[1]:.0f}")
 
+# corte da tíbia e abertura da cunha: dobradiça lateral íntegra, parte distal parada, nos dois lados
+for l in "RL":
+    atlas.load_region("02_membro_inferior", side=l, layers=["L1"], catalog_root=raiz); fe = next(x for x in bpy.data.objects if x.name == f"bone.femur.{l}"); f0 = fe.matrix_world.copy()
+    ps = mat.osso_com_canal("tibia", side=l); v0 = [vol(x) for x in ps]; mat.serrar("osteotomia_medial_da_tibia", side=l); v1 = [vol(x) for x in ps]; assert all(0 < a - b < 6 for a, b in zip(v0, v1)), (l, v0, v1)
+    obs, viz, G = mat.abrir_cunha("osteotomia_medial_da_tibia", 10.0, side=l); c, H, d, a, n = mat._corte("osteotomia_medial_da_tibia", l); mov, par, lat = 0, 0, 0
+    for o in obs:
+        for b_, k_ in zip(o.data.shape_keys.key_blocks["Basis"].data, o.data.shape_keys.key_blocks["cunha"].data):
+            r = o.matrix_world @ b_.co - H; dz = ((o.matrix_world @ k_.co) - (o.matrix_world @ b_.co)).length * 1000; x, h = r.dot(d) * 1000, r.dot(n) * 1000
+            if h < -8: par = max(par, dz)
+            if x > c["profundidade_mm"] - 6 and .3 < h < 2: mov = max(mov, dz)
+            if x < 0 and abs(h) < 1: lat = max(lat, dz)
+    assert par < 1e-3 and 7 < mov < 11 and lat < 2.5 and len(viz) == 2 and fe.matrix_world != f0, (l, par, mov, lat, len(viz)); print(f"PASS corte e cunha da tíbia lado {l}: abre {mov:.1f} mm na entrada com 10 graus; dobradiça se move {lat:.1f} mm; distal parada")
+
 # função original do atlas apontando para a nossa biblioteca
 for pid in mat.listar():
     obs = atlas.load_implant(pid, cache_dir=R + "/modelos/hi")

@@ -3,7 +3,7 @@
  "lote": 16,
  "nome_pt": "Cabos de bisturi 3 e 4 e lâminas 10, 11, 15 e 22",
  "familia_catalogo": "cabo_de_bisturi_e_laminas",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "cabo_bisturi_3",

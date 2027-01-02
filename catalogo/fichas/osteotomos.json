@@ -3,7 +3,7 @@
  "lote": 16,
  "nome_pt": "Osteótomos de Stille 10 e 25 mm e formões 10 e 20 mm",
  "familia_catalogo": "osteotomo_e_formao",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "formao_10",

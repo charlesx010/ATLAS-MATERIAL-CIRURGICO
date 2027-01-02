@@ -198,6 +198,38 @@ def abrir(ossos, trajeto_mm, direcao=(0, -1, 0), lado=.3):
     b = bmesh.new(); b.from_mesh(me); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(me); b.free(); return _retirar(ossos, o, "janela")
 
 
+def _corte(nome, side):
+    """Quadro do corte em metros: dobradiça H, direção d (da dobradiça para a entrada), eixo a (da dobradiça) e normal n (para proximal)."""
+    c = _encaixes()["_cortes"][nome]; F = Vector((-1 if side.upper() == "L" else 1, 1, 1)); v = lambda k: Vector(c[k]) * F
+    H, d, a = v("dobradica_mm") * .001, v("direcao").normalized(), v("eixo").normalized(); n = d.cross(a).normalized(); n = n if n.z > 0 else -n; return c, H, d, n.cross(d).normalized(), n
+
+
+def serrar(nome, ate=1.0, side="R", ossos=None):
+    """Abre no osso o traço de serra de `_cortes`, só na cena. ate: fração da profundidade, para animar com a lâmina. Devolve os ossos cortados.
+    Usa a versão com canal quando existe, para mostrar cortical e esponjoso na face do corte."""
+    c, H, d, a, n = _corte(nome, side); S = side.upper(); ossos = ossos or [o for o in bpy.data.objects if o.name.startswith(f"bone.{c['osso']}.{S}.") and "parte" in o] or osso_com_canal(c["osso"], side=side)
+    L = c["profundidade_mm"] * .001; x0, x1, h, w = L * (1 - ate), L + .03, c["espessura_mm"] * .0005, .09; V = [H + d * x + a * y + n * z for x in (x0, x1) for y in (-w, w) for z in (-h, h)]
+    me = bpy.data.meshes.new(f"serra.{nome}"); me.from_pydata(V, [], [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]); import bmesh
+    b = bmesh.new(); b.from_mesh(me); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(me); b.free(); k = bpy.data.objects.new(me.name, me); bpy.context.scene.collection.objects.link(k); _retirar(ossos, k, "serra"); bpy.context.view_layer.update(); return ossos
+
+
+def abrir_cunha(nome, graus, side="R", ossos=None):
+    """Abre a cunha depois de `serrar(nome)`: a parte distal fica parada e a proximal gira em torno da dobradiça óssea, com os ossos de `acompanham`. Grava um shape key "cunha" (1 = aberta), pronto para animar.
+    Devolve (ossos, vizinhos, matriz): a matriz é o giro completo da parte proximal."""
+    from math import radians
+    c, H, d, a, n = _corte(nome, side); S = side.upper(); ossos = ossos or [o for o in bpy.data.objects if o.name.startswith(f"bone.{c['osso']}.{S}.") and "parte" in o]; dg = bpy.context.evaluated_depsgraph_get(); t = radians(graus)
+    if (Matrix.Rotation(t, 3, a) @ d).dot(n) < 0: t = -t                      # sentido que afasta a parte proximal da distal do lado da entrada
+    for o in ossos:
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg); o.modifiers.clear(); o.data = me; W, Wi = o.matrix_world.copy(), o.matrix_world.inverted(); o.shape_key_add(name="Basis"); k = o.shape_key_add(name="cunha")
+        for i, v in enumerate(me.vertices):
+            p = W @ v.co; r = p - H; x, h = r.dot(d), r.dot(n); m = max(1e-5, .007 * min(1, -x / .004)) if x < 0 else 1e-5; f = min(1, max(0, .5 + h / (2 * m))); f = f * f * (3 - 2 * f)
+            if f: k.data[i].co = Wi @ (H + Matrix.Rotation(t * f, 3, a) @ r)
+        k.value = 1.0
+    G = Matrix.Translation(H) @ Matrix.Rotation(t, 4, a) @ Matrix.Translation(-H); viz = [o for o in bpy.data.objects if o.name.split(".")[0] == "bone" and len(o.name.split(".")) > 2 and o.name.split(".")[2] == S and o.name.split(".")[1] in c["acompanham"]]
+    for o in viz: o.matrix_world = G @ o.matrix_world
+    bpy.context.view_layer.update(); return ossos, viz, G
+
+
 def posar(pose, side="R"):
     """Move os ossos do atlas já carregados na cena (só na cena; o arquivo do atlas não muda). Ex.: posar("punho_em_extensao")."""
     F = Matrix.Scale(-1, 4, (1, 0, 0)) if side.upper() == "L" else Matrix.Identity(4); n = 0

@@ -3,7 +3,7 @@
  "lote": 16,
  "nome_pt": "Serra de Gigli 50 cm e cabo",
  "familia_catalogo": "serra_de_gigli",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "cabo_gigli",

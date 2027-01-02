@@ -3,7 +3,7 @@
  "lote": 16,
  "nome_pt": "Afastador de Volkmann: 2 e 4 garras",
  "familia_catalogo": "afastador_de_volkmann",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "afastador_volkmann_2",

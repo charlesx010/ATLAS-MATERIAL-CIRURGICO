@@ -27,6 +27,7 @@ Biblioteca 3D genérica de implantes e instrumentais, compatível com o `open-or
 - Lote 13 e ossos com canal aprovados em 02/01/2027. Delta do tornozelo mantém o pino do primeiro metatarso. Lote 14: instrumental de haste e quadril.
 - Lote 14 aprovado em 02/01/2027. Guias de inserção em preto fosco. Criar posições cirúrgicas só na cena: quadril em adução e joelho fletido. Lote 15: instrumental geral de trauma.
 - Lote 15 aprovado em 02/01/2027. Quadril com 15 graus de adução e 15 de flexão; joelho com 100 de flexão. Placa reta moldada na ulna. Lote 16: afastadores e corte.
+- Lote 16 aprovado em 02/01/2027. Úmero afastado 21 mm para o Fukuda, só na cena. Criar o corte no osso só na cena, com abertura da cunha medial da tíbia. Lote 17: fixadores especiais (Ilizarov, hexápode, grampo em C, minifixador).
 - Referências: fontes públicas, inclusive sites de fabricantes e lojas.
 
 ## Regras

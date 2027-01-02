@@ -3,7 +3,7 @@
  "lote": 16,
  "nome_pt": "Afastador de Bennett 45 e 64 mm",
  "familia_catalogo": "afastador_de_bennett",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "afastador_bennett_45",

@@ -50247,5 +50247,31 @@
    "folga_max_mm": 1.21,
    "folga_min_mm": 0.11
   }
- ]
+ ],
+ "_cortes": {
+  "osteotomia_medial_da_tibia": {
+   "osso": "tibia",
+   "dobradica_mm": [
+    -19.0,
+    21.531,
+    -446.0
+   ],
+   "direcao": [
+    0.94516,
+    0.13466,
+    -0.29755
+   ],
+   "eixo": [
+    -0.14105,
+    0.99,
+    0.0
+   ],
+   "espessura_mm": 1.3,
+   "profundidade_mm": 56.3,
+   "acompanham": [
+    "femur",
+    "patella"
+   ]
+  }
+ }
 }

@@ -3,7 +3,7 @@
  "lote": 16,
  "nome_pt": "Afastador de Senn-Miller 16 cm",
  "familia_catalogo": "afastador_de_senn_miller",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "afastador_senn_miller_16"

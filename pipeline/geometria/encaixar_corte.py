@@ -47,6 +47,7 @@ def main():
     dr = un([.80, -.35, -.75]); pr = np.array([0, 0, -474.0]); v = TB.section([0, 0, 1], pr).vertices; pr = v[(v @ un([1, -.45, 0])).argmax()]; nr = un([1, -.45, 0]); dr = un(nr * .55 + np.array([0, 0, -.85])); Rg = quadro(pr, nr, dr); Rg, fr = chegar("rugina_lambotte_20", Rg, nr, (TB,), .1, 40)
     gravar("tibia_osteotomia_passo_1_expor", [ben, item("rugina_lambotte_20", Rg, ao_osso_mm=fr)])
     Ms = quadro(dob, -up, d); gravar("tibia_osteotomia_passo_2_serra", [ben, item("serra_sagital", Ms, ao_osso_mm=round(float(sd(TB, por(Ms, malha("serra_sagital"))[::4]).min()), 1)), item("lamina_serra_90x19", Ms, **info)])
+    e["_cortes"] = {"osteotomia_medial_da_tibia": dict(osso="tibia", dobradica_mm=dob.round(3).tolist(), direcao=d.round(5).tolist(), eixo=AP.round(5).tolist(), espessura_mm=1.3, profundidade_mm=round(prof, 1), acompanham=["femur", "patella"])}
     def bater(pid, M, cabo, L=200.0): d_ = M[:3, 2]; cabo = un(cabo - d_ * (cabo @ d_)); return item("martelo_osseo_540g", quadro(M[:3, 3] + d_ * (L + 26), d_, cabo), contato_mm=0.0)
     Mo = quadro(dob, up, d); gravar("tibia_osteotomia_passo_3_osteotomo", [ben, item("osteotomo_25", Mo, **info), bater("osteotomo_25", Mo, un(up * .9 - AP * .45))])
     # ------------------------------------------------------------ fêmur: via lateral com Bennett e serra de Gigli

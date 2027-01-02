@@ -122,6 +122,7 @@ LOTE_04 = {
     "x_t1": (["femur", "tibia", "fibula"], "tibia_osteotomia_passo_1_expor", (0.75, -1, 0.25), 0.0),                    # lote 16: afastadores e corte
     "x_t2": (["femur", "tibia", "fibula"], "tibia_osteotomia_passo_2_serra", (0.35, -1, 0.25), 0.0),
     "x_t3": (["femur", "tibia", "fibula"], "tibia_osteotomia_passo_3_osteotomo", (0.35, -1, 0.25), 0.0),
+    "x_t4": (["femur", "tibia", "fibula"], "tibia_osteotomia_passo_1_expor", (0.55, -1, 0.3), 0.0),                       # cunha aberta
     "x_fb": (["femur", "hip_bone"], "femur_via_lateral_com_bennett", (-1, -0.75, 0.25), 0.0),
     "x_fg": (["femur"], "femur_serra_de_gigli", (-0.3, -1, 0.7), 0.0),
     "x_c1": (["hip_bone", "femur", "sacrum"], "crista_iliaca_passo_1_osteotomo", (-0.8, -1, 0.35), 0.0),
@@ -210,6 +211,10 @@ def main():
     if q == "artrodese": mat.posar("punho_em_extensao")
     if q in ("mtf", "mtf_rx"): mat.posar("halux_em_artrodese")
     if q[:4] in POSICAO: mat.posar(POSICAO[q[:4]])
+    if q in ("x_t2", "x_t3", "x_t4"): mat.serrar("osteotomia_medial_da_tibia", ate=op("--ate", 1.0))
+    if q == "x_t4":
+        mat.abrir_cunha("osteotomia_medial_da_tibia", op("--cunha", 10.0))
+        for o in ims: o.hide_render = True
     if "--canal" in a:                                                    # osso com canal, aberto de frente para a câmera; --vazio sem implante, --fresa F só fresado até F
         M_ = LOTE_04[q][1]; n_ = LOTE_04[q][0][0]; T_ = json.load(open(f"{mat.RAIZ}/catalogo/encaixes.json"))["_trajetos"][M_]; novos = mat.osso_com_canal(n_); fr = op("--fresa", 1.0 if "--vazio" not in a else 0.0)
         for o in list(bpy.data.objects):
@@ -237,8 +242,9 @@ def main():
         if qb == "k_t2": P = [p for p in P if p.z < -.34] + [Vector((0, 0, -.33)), Vector((.02, 0, -.79))]
         if qb in ("k_c1", "k_c3", "k_c4", "k_c5", "k_d1", "k_d2", "k_d3", "k_d4"): P += [Vector((.03, 0, .03)), Vector((-.03, 0, -.16))]
         if qb in ("k_t1", "k_t3", "k_t4"): P += [Vector((.03, 0, -.52))]
-    PERTO = {"k_u1": 95, "k_u2": 105, "k_u3": 135, "k_u4": 105, "k_u5": 125, "k_u6": 150, "k_u7": 145, "k_f2": 200, "k_f3": 230, "x_t1": 190, "x_t2": 210, "x_t3": 340, "x_fb": 200, "x_c1": 250, "x_c2": 160, "x_p5": 130, "x_om": 130}                       # raio do quadro, em mm, em volta do ponto de trabalho
-    if q in PERTO:
+    PERTO = {"k_u1": 95, "k_u2": 105, "k_u3": 135, "k_u4": 105, "k_u5": 125, "k_u6": 150, "k_u7": 145, "k_f2": 200, "k_f3": 230, "x_t1": 190, "x_t2": 210, "x_t3": 340, "x_t4": 95, "x_fb": 200, "x_c1": 250, "x_c2": 160, "x_p5": 130, "x_om": 130}                       # raio do quadro, em mm, em volta do ponto de trabalho
+    if q == "x_t4": C_ = mat._corte("osteotomia_medial_da_tibia", "R"); P = [C_[1] + C_[2] * .03 + Vector(v) * .075 for v in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1))]
+    elif q in PERTO:
         alvo_ = next((o for o in ims if o.name.startswith(("broca", "chave", "ponteira", "medidor"))), ims[0]).matrix_world.translation.copy(); P = [p for p in (o.matrix_world @ v.co for o in ims for v in list(o.data.vertices)[::9]) if (p - alvo_).length < PERTO[q] / 1000] + [alvo_ + Vector((0, 0, k * PERTO[q] / 2000)) for k in (-1, 1)]
     c = sum(P, Vector()) / len(P); T = max((p - c).length for p in P)
     estudio.enquadrar(P, d, 1.14)
