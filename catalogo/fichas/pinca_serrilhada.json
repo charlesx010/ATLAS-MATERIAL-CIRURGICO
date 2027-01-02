@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Pinça de redução com boca serrilhada",
  "familia_catalogo": "pinca_de_reducao_serrilhada_com_cremalheira",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "pinca_serrilhada_143"

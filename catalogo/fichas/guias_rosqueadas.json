@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Guias rosqueadas 2,8 e 4,3 para furo bloqueado",
  "familia_catalogo": "guia_de_broca_bloqueada",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "guia_rosqueada_2p8",

@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Escareadores 3,5 e 4,5 mm",
  "familia_catalogo": "escareador",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "escareador_3p5",

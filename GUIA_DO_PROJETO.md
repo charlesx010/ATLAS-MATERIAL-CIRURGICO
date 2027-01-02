@@ -24,10 +24,10 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 | Ossos com canal medular | Fêmur, tíbia e úmero aprovados |
 | Lote 13 (fixador externo) | Aprovado, 9 montagens |
 | Lote 14 (instrumental de haste e quadril) | Aprovado, 34 peças e 14 passos de cirurgia |
-| Posições cirúrgicas | Quadril em adução e joelho fletido, em aprovação |
-| Lote 15 (instrumental geral de trauma) | Em aprovação, 43 peças e 10 passos de cirurgia |
+| Posições cirúrgicas | Quadril em adução e joelho fletido, aprovadas |
+| Lote 15 (instrumental geral de trauma) | Aprovado, 43 peças e 10 passos de cirurgia |
 | Montagens no osso | Placa de úmero proximal com 12 parafusos, a 8 mm do topo do tubérculo maior; haste cefalomedular no fêmur, toda dentro do osso |
-| Próximo passo | Aprovação do lote 15 e escolha do lote 16 |
+| Próximo passo | Lote 16: afastadores e corte |
 
 Peças-piloto: parafuso cortical 3,5, parafuso bloqueado 3,5, placa reta bloqueada 3,5 de 7 furos, placa de úmero proximal (tipo PHILOS), haste cefalomedular curta (tipo PFNA) e afastador de Hohmann.
 
@@ -120,8 +120,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 8. Pendências que dependem de você
 
-1. Aprovar o lote 15 (instrumental geral de trauma) e as duas posições cirúrgicas.
-2. Escolher o lote 16.
+1. Nenhuma no momento. O lote 16 (afastadores e corte) está em produção.
 
 ## 9. Estrutura do repositório
 

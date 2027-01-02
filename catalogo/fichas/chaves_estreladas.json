@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Chaves estreladas T15 e T25: inteiras e ponteiras",
  "familia_catalogo": "chave_estrelada",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "chave_estrelada_T15",

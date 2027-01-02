@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Guias universais com mola 3,5 e 4,5",
  "familia_catalogo": "guia_universal_com_mola",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "guia_universal_3p5",

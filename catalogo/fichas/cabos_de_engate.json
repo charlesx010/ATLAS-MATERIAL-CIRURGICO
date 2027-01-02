@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Cabos com engate rápido: reto e em T",
  "familia_catalogo": "chave_estrelada",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "cabo_T_engate_rapido",

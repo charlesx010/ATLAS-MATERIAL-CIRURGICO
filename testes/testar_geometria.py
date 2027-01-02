@@ -41,7 +41,7 @@ b = enc["banda_tensao_patela"][0]
 ok(b["fio_osso_dentro_mm"] <= 0, "cerclagem entra na patela"); ok(b["fio_cruzamento_mm"] >= 1.25, "cerclagem atravessa a si mesma"); ok(min(b["fio_k_dentro_mm"]) >= 25, "fio de Kirschner fora da patela")
 bt = trimesh.load(R + "/modelos/hi/botao_sindesmose.glb"); za = [g.bounds[:, 1] * 1000 for k, g in bt.geometry.items() if "medial" in k][0]
 ok(abs(-za[1] - enc["botao_sindesmose"][0]["vao_mm"]) < .2, f"vão do botão {za} difere do osso {enc['botao_sindesmose'][0]['vao_mm']}")
-for nome, pid, mg in (("terco_de_tubo_na_fibula", "placa_terco_tubo_3p5_6f_fibula", 3), ("placa_ponte_no_femur", "placa_bloqueada_4p5_larga_14f", 6)):
+for nome, pid, mg in (("terco_de_tubo_na_fibula", "placa_terco_tubo_3p5_6f_fibula", 3), ("placa_ponte_no_femur", "placa_bloqueada_4p5_larga_14f", 6), ("placa_reta_na_ulna", "placa_reta_bloqueada_3p5_7f_ulna", 3)):
     ok(enc[pid][0]["folga_min_mm"] >= 0, f"{pid} penetra no osso"); ok(enc[pid][0]["folga_media_mm"] <= 3.5, f"{pid} longe do osso")
     for i in enc["_montagens"][nome][1:]:
         ok(i["peca"] in ids["hi"], f"montagem usa peça inexistente {i['peca']}"); ok(i["margem_lateral_mm"] >= mg, f"{nome}: {i['peca']} passa fora do centro do osso")

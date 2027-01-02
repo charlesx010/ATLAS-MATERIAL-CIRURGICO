@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Perfurador ortopédico a bateria",
  "familia_catalogo": "perfurador_ortopedico",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "perfurador_a_bateria"

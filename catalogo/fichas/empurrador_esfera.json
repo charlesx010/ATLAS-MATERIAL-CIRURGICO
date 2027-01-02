@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Empurrador com esfera",
  "familia_catalogo": "empurrador_com_esfera",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "empurrador_esfera_300"

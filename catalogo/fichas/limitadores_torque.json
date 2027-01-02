@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Limitadores de torque 1,5 e 4,0 Nm",
  "familia_catalogo": "limitador_de_torque",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "limitador_torque_1p5",

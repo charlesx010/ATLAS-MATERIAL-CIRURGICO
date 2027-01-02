@@ -114,6 +114,12 @@ def terco_tubo(q, furos, comp, molde=None, passo=12.0, larg=9.0, esp=1.0, R=5.5,
     return {"placa": (m, material)}
 
 
+def reta_ulna(q, pid="placa_reta_bloqueada_3p5_7f_ulna"):
+    """Placa reta 3,5 de 7 furos, a mesma do piloto, dobrada e torcida no contorno da ulna (catalogo/moldes.json, feito por encaixar_trauma.py)."""
+    import anatomicas as an
+    m, mat = trauma.placa_reta_bloqueada(q)["placa"]; return {"placa": (an.moldar(m, an.molde(pid), .9 if _f(q) else 2.6), mat)}
+
+
 # ---------------------------------------------------------------- minifragmentos
 MINI = {   # raio da cabeça, passagem, raio da aba em volta do furo, meia-largura da ponte, espessura, passo
     1.5: dict(rc=1.55, rp=.80, ra=2.15, rb=1.15, esp=.8, p=5.0), 2.0: dict(rc=2.05, rp=1.06, ra=2.75, rb=1.55, esp=1.2, p=6.5),
@@ -147,6 +153,7 @@ K = 1.32                                                                # sistem
 PLACAS = {
     "placa_terco_tubo_3p5_6f": _P(terco_tubo, furos=6, comp=73), "placa_terco_tubo_3p5_8f": _P(terco_tubo, furos=8, comp=97),
     "placa_terco_tubo_3p5_6f_fibula": _P(terco_tubo, furos=6, comp=73, molde="placa_terco_tubo_3p5_6f_fibula"),
+    "placa_reta_bloqueada_3p5_7f_ulna": reta_ulna,
     "placa_terco_tubo_bloqueada_3p5_7f": _P(terco_tubo, furos=7, comp=81, bloqueada=True, material="titanio"),
     "placa_dcp_3p5_6f": _P(reta, furos=6, larg=10, esp=3.0, passo=12, comp=73, tipo="dcp", vao_central=4, curso=.9),
     "placa_dcp_3p5_8f": _P(reta, furos=8, larg=10, esp=3.0, passo=12, comp=97, tipo="dcp", vao_central=4, curso=.9),

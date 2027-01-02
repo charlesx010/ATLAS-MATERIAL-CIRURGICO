@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Brocas com engate rápido: 2,0, 2,5, 2,7, 2,8, 3,2, 3,5, 4,3 e 4,5 mm",
  "familia_catalogo": "broca_helicoidal",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "broca_2p0x125",

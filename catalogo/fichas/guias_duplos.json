@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Guias duplos de broca 2,5/3,5 e 3,2/4,5",
  "familia_catalogo": "guia_duplo_de_broca",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "guia_duplo_2p5_3p5",

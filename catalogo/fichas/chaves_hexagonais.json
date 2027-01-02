@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Chaves hexagonais 2,5 e 3,5 mm",
  "familia_catalogo": "chave_hexagonal",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "chave_hexagonal_2p5",

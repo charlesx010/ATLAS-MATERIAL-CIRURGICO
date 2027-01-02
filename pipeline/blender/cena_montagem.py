@@ -108,6 +108,7 @@ LOTE_04 = {
     "k_pt1": (["tibia", "fibula", "femur", "patella"], "tibia_passo_1_iniciador", (0.9, -0.8, 0.2), 0.0),
     "k_pt4": (["tibia", "fibula", "femur", "patella"], "tibia_passo_4_martelo_fenestrado", (0.9, -0.8, 0.15), 0.0),
     "k_u0": (ANTE, "placa_reta_na_ulna", (-1, 1, 0.2), 0.02),
+    "k_u8": (ANTE, "placa_reta_na_ulna", (-0.35, -1, 0.05), 0.02),
     "k_u1": (ANTE, "ulna_passo_1_reduzir_com_pontas", (-0.95, 0.35, 0.2), 0.0),
     "k_u2": (ANTE, "ulna_passo_2_segurar_a_placa", (-0.95, 0.35, 0.2), 0.0),
     "k_u3": (ANTE, "ulna_passo_3_brocar_com_guia_universal", (-1, -0.25, 0.3), 0.0),

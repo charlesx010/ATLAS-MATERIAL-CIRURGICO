@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Machos 3,5, 4,5 e 6,5 mm",
  "familia_catalogo": "macho",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "macho_3p5x110",

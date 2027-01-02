@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Barra de entortar placas",
  "familia_catalogo": "entortador_de_placas",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "entortador_placa_190"

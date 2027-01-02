@@ -3,7 +3,7 @@
  "lote": 15,
  "nome_pt": "Pinça de Verbrugge",
  "familia_catalogo": "pinca_de_verbrugge",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "pinca_verbrugge_240"
