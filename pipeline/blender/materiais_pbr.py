@@ -27,6 +27,12 @@ MATERIAIS = {
     "composito_preto": ("#25282C", 0.0, 0.46, "liso"),
     "fenolite_marrom": ("#5B3524", 0.0, 0.34, "liso"),
     "silicone_preto": ("#17181A", 0.0, 0.50, "liso"),
+    "revestimento_poroso": ("#9A958E", 1.0, 0.60, "graos"),
+    "hidroxiapatita": ("#DCDAD3", 0.0, 0.85, "graos"),
+    "polimero_verde": ("#3E8F5A", 0.0, 0.40, "liso"),
+    "polimero_azul":  ("#2F6DB3", 0.0, 0.40, "liso"),
+    "polimero_laranja": ("#D9772B", 0.0, 0.40, "liso"),
+    "polimero_translucido": ("#DCE6EA", 0.0, 0.18, "liso"),
 }
 
 
@@ -48,6 +54,7 @@ def material(nome):
     b.inputs["Metallic"].default_value = met
     b.inputs["Roughness"].default_value = rug
     m["acabamento"] = acab
+    if nome == "polimero_translucido": b.inputs["Transmission Weight"].default_value = .75; b.inputs["IOR"].default_value = 1.2
     return m
 
 
@@ -63,6 +70,10 @@ def aplicar_microdetalhe(m, escala=1.0):
         for w, e in ((w1, (1, 1, 1)), (w2, (1, 1, -1))): mp = n.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = e; w.bands_direction = "DIAGONAL"; w.inputs["Scale"].default_value = 75; nt.links.new(tc.outputs["Object"], mp.inputs[0]); nt.links.new(mp.outputs[0], w.inputs["Vector"])
         nt.links.new(w1.outputs["Fac"], mm.inputs[0]); nt.links.new(w2.outputs["Fac"], mm.inputs[1]); nt.links.new(mm.outputs[0], rp.inputs[0]); rp.color_ramp.elements[0].color = (.010, .011, .013, 1); rp.color_ramp.elements[1].color = (.075, .080, .088, 1)
         nt.links.new(rp.outputs[0], b.inputs["Base Color"]); b.inputs["Coat Weight"].default_value = .6; b.inputs["Coat Roughness"].default_value = .12; m["micro"] = True
+        return
+    if acab == "graos":                                                  # camada porosa ou de hidroxiapatita: grãos de cerca de 0,5 mm
+        tc, tx, bp = (n.new(t) for t in ("ShaderNodeTexCoord", "ShaderNodeTexVoronoi", "ShaderNodeBump")); fina = b.inputs["Metallic"].default_value < .5; tx.inputs["Scale"].default_value = 4200 if fina else 1500
+        bp.inputs["Strength"].default_value = .35 if fina else .9; bp.inputs["Distance"].default_value = .0001 if fina else .0004; bp.invert = True; nt.links.new(tc.outputs["Object"], tx.inputs["Vector"]); nt.links.new(tx.outputs["Distance"], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"]); m["micro"] = True
         return
     if acab in ("osso", "esponja"):                                      # cor e relevo próprios do osso; no esponjoso, poros de trabécula
         tc, tx, rp, bp = (n.new(t) for t in ("ShaderNodeTexCoord", "ShaderNodeTexNoise" if acab == "osso" else "ShaderNodeTexVoronoi", "ShaderNodeValToRGB", "ShaderNodeBump")); tx.inputs["Scale"].default_value = 240 if acab == "osso" else 720; sai = tx.outputs["Fac" if acab == "osso" else "Distance"]

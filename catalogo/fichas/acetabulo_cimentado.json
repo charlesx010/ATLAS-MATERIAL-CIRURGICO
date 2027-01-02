@@ -1,0 +1,31 @@
+{
+ "id": "acetabulo_cimentado",
+ "lote": 18,
+ "nome_pt": "Acetábulo cimentado de polietileno 40, 44, 48 e 52",
+ "familia_catalogo": "acetabulo_cimentado",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "acetabulo_cimentado_40x28",
+  "acetabulo_cimentado_44x28",
+  "acetabulo_cimentado_48x28",
+  "acetabulo_cimentado_52x32"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetros",
+   "valor": "40, 44, 48 e 52 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espaçadores",
+   "valor": "2,7 mm de altura",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "fio marcador",
+   "valor": "1 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

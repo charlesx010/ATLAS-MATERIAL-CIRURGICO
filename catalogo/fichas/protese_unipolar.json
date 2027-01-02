@@ -1,0 +1,46 @@
+{
+ "id": "protese_unipolar",
+ "lote": 18,
+ "nome_pt": "Próteses de Thompson e de Moore 44 e 48",
+ "familia_catalogo": "protese_unipolar",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "protese_moore_44",
+  "protese_moore_48",
+  "protese_thompson_44",
+  "protese_thompson_48"
+ ],
+ "medidas": [
+  {
+   "medida": "cabeça, Thompson",
+   "valor": "37 a 55 mm, de 1 em 1 mm",
+   "status": "confirmada",
+   "fonte": "https://www.indianorthopaedic.com/THP/thompson-hip-prosthesis-sterile-non-sterile.htm",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cabeça, Moore",
+   "valor": "37 a 55 mm, de 1 em 1 mm",
+   "status": "confirmada",
+   "fonte": "https://www.indianorthopaedic.com/AMS/austin-moore-hip-prosthesis-sterile-non-sterile.htm",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "haste de Moore",
+   "valor": "encurtada no modelo",
+   "status": "decisao_de_desenho",
+   "observacao": "para caber no canal do atlas"
+  },
+  {
+   "medida": "desvio",
+   "valor": "33 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "ângulo do colo",
+   "valor": "130 e 133 graus",
+   "status": "a_confirmar"
+  }
+ ]
+}

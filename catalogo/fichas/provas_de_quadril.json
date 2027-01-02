@@ -1,0 +1,30 @@
+{
+ "id": "provas_de_quadril",
+ "lote": 18,
+ "nome_pt": "Provas: cabeças 28, 32 e 36, insertos 54x32 e 54x36, colos 11 e 14",
+ "familia_catalogo": "provas_de_componentes",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "prova_cabeca_28",
+  "prova_cabeca_32",
+  "prova_cabeca_36",
+  "prova_colo_11",
+  "prova_colo_14",
+  "prova_inserto_54x32",
+  "prova_inserto_54x36"
+ ],
+ "medidas": [
+  {
+   "medida": "cores",
+   "valor": "verde, azul e laranja por diâmetro",
+   "status": "decisao_de_desenho",
+   "observacao": "não seguem código de fabricante"
+  },
+  {
+   "medida": "dimensões",
+   "valor": "iguais às do implante",
+   "status": "a_confirmar"
+  }
+ ]
+}

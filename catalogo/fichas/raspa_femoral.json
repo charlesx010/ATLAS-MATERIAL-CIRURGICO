@@ -1,0 +1,31 @@
+{
+ "id": "raspa_femoral",
+ "lote": 18,
+ "nome_pt": "Raspas femorais 11 e 14 e cabo",
+ "familia_catalogo": "raspa_femoral",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "cabo_de_raspa",
+  "raspa_femoral_11",
+  "raspa_femoral_14"
+ ],
+ "medidas": [
+  {
+   "medida": "forma",
+   "valor": "a mesma da haste",
+   "status": "decisao_de_desenho",
+   "observacao": "a raspa abre o lugar da haste"
+  },
+  {
+   "medida": "passo dos dentes",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cabo",
+   "valor": "com desvio lateral",
+   "status": "a_confirmar"
+  }
+ ]
+}

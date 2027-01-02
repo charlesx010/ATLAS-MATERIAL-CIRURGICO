@@ -1,0 +1,31 @@
+{
+ "id": "fresa_acetabular",
+ "lote": 18,
+ "nome_pt": "Fresas acetabulares 46, 50 e 54 e cabo",
+ "familia_catalogo": "fresa_acetabular",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "cabo_de_fresa_acetabular",
+  "fresa_acetabular_46",
+  "fresa_acetabular_50",
+  "fresa_acetabular_54"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetros",
+   "valor": "46, 50 e 54 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "dentes",
+   "valor": "64 no modelo",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cabo",
+   "valor": "294 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

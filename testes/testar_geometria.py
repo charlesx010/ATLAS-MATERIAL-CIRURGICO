@@ -120,7 +120,7 @@ for k_, v_ in X13.items():
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import kit_hastes as _kt, hastes as _ht, trimesh as _tm                  # lote 14: instrumento no eixo do furo da haste, camisas que cabem umas nas outras, fio e fresa curvados no canal
 sys.path.insert(0, os.path.join(RAIZ, "pipeline")); from curvar import curvar as _cv
-K14 = {k: v for k, v in enc["_montagens"].items() if "_passo_" in k and k.split("_")[0] not in ("ulna", "femur", "crista") and "osteotomia" not in k}; ok(len(K14) == 14, f"passos: {len(K14)}"); _c = _kt._curta()
+K14 = {k: v for k, v in enc["_montagens"].items() if "_passo_" in k and k.split("_")[0] not in ("ulna", "femur", "crista") and "osteotomia" not in k and not k.startswith("quadril_artro")}; ok(len(K14) == 14, f"passos: {len(K14)}"); _c = _kt._curta()
 for k_, v_ in K14.items():
     for i in v_:
         M = np.array(i["matriz_mm"]); p_ = i["peca"]; ok(p_ in ids["hi"] and p_ in ids["web"], f"{k_}: {p_} sem modelo"); ok(abs(np.linalg.det(M[:3, :3]) - 1) < 1e-3, f"{k_}: {p_} matriz não rígida")
@@ -212,6 +212,25 @@ for k_, v_ in K17.items():                                                # cada
         sol_.append(_e7.soma(m.translate([0, 0, ds_.get(a, 0)]) for a, m in _s7(i["peca"]).items()).transform(M)); ok(i.get("dentro_mm", 9) > 5, f"{k_}: {i['peca']} com só {i.get('dentro_mm')} mm de osso")
         if "haste" in ds_: L_, lo_, hi_ = _e7.HASTES_HEX[i["peca"].split("_")[-1]]; ok(lo_ <= L_ + ds_["haste"] <= hi_, f"{k_}: haste fora do curso")
     x_ = max((sol_[a] ^ sol_[b]).volume() for a in range(len(sol_)) for b in range(a)); ok(x_ < .5, f"{k_}: peças se cruzam ({x_:.2f} mm3)"); ok(v_[0]["quadro_ao_osso_mm"] >= 15, f"{k_}: quadro a {v_[0]['quadro_ao_osso_mm']} mm do osso")
+import quadril_artro as _q8, encaixar_quadril as _eq8                          # lote 18: artroplastia de quadril
+_a8 = enc["_artroplastia"]; K18 = {k: v for k, v in enc["_montagens"].items() if k.startswith("quadril_artro_")}; ok(len(K18) == 19 and set(K18) <= set(_a8), f"montagens do lote 18: {len(K18)}"); _c8 = {}
+def _s8(p):
+    if p not in _c8: _c8[p] = {a: b[0] for a, b in _q8.obter(p)(_q7).items()}
+    return _c8[p]
+for p_ in _q8.PECAS:                                                       # partes da mesma peça não se cruzam
+    d_ = list(_s8(p_).items())
+    for i in range(len(d_)):
+        for j in range(i): x_ = (d_[i][1] ^ d_[j][1]).volume(); ok(x_ < .5, f"{p_}: {d_[j][0]} e {d_[i][0]} se cruzam ({x_:.2f} mm3)")
+for k_, v_ in K18.items():
+    L_ = []
+    for i in v_:
+        ok(i["peca"] in ids["hi"] and i["peca"] in ids["web"], f"{k_}: {i['peca']} sem modelo"); M = np.array(i["matriz_mm"])[:3]; ok(abs(np.linalg.det(M[:, :3]) - 1) < 1e-3, f"{k_}: matriz não rígida"); L_.append((i["peca"], _e7.soma(_s8(i["peca"]).values()).transform(M)))
+        if "saida_mm" in i: ok(i["saida_mm"] - int(i["peca"].split("x")[-1]) >= 2, f"{k_}: {i['peca']} perto da saída do osso ({i['saida_mm']})")
+        if i["peca"].startswith("cabeca_"): ok(np.linalg.norm(M[:, 3] - _a8["centro_mm"]) < .05, f"{k_}: cabeça fora do centro anatômico")
+    for a in range(len(L_)):
+        for b in range(a): x_ = (L_[a][1] ^ L_[b][1]).volume(); ok(x_ < 2.1, f"{k_}: {L_[b][0]} e {L_[a][0]} se cruzam ({x_:.2f} mm3)")
+ok(_a8["copa"]["parede_restante_mm"] >= .9 and _a8["copa"]["cobertura"] >= .7, f"copa: {_a8['copa']}")
+for k_, i in _a8["hastes"].items(): ok(i["invade_cortical_mm"] < (2.2 if "revisao" in k_ else .8), f"{k_}: entra {i['invade_cortical_mm']} mm na cortical interna"); ok(10 <= i["giro_graus"] <= 32, f"{k_}: giro {i['giro_graus']}")
 DIAM = lambda p: float(re.search(r"_(\d+(?:p\d+)?)(?:_r\w*?)?x\d+$", p)[1].replace("p", "."))
 PONTA = {"placa_medial_na_escapula": 3.3}                              # a borda do atlas é mais fina que o menor parafuso (8 mm)
 for nome, (fm, mg) in L4.items():

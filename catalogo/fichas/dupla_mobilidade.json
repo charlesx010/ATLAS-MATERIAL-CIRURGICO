@@ -1,0 +1,44 @@
+{
+ "id": "dupla_mobilidade",
+ "lote": 18,
+ "nome_pt": "Dupla mobilidade: copa 49, 53 e 57 e inserto móvel com cabeça 28",
+ "familia_catalogo": "dupla_mobilidade",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "copa_dupla_mobilidade_49",
+  "copa_dupla_mobilidade_53",
+  "copa_dupla_mobilidade_57",
+  "inserto_movel_49x28",
+  "inserto_movel_53x28",
+  "inserto_movel_57x28"
+ ],
+ "medidas": [
+  {
+   "medida": "copas",
+   "valor": "41 a 69 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/no-index/training-and-education/jr45/season-3/july/resources/NOVAE%20Dual%20Mobility%20Cups%20surgical%20technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura do inserto, cabeça 28",
+   "valor": "copa 49: 7 mm; 53: 9 mm; 57: 10,9 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/no-index/training-and-education/jr45/season-3/july/resources/NOVAE%20Dual%20Mobility%20Cups%20surgical%20technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "outro sistema",
+   "valor": "insertos 36 a 58 mm, espessura de 6,7 a 14,8 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/no-index/training-and-education/jr45/season-3/july/resources/MDM%20X3%20surgical%20protocol.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessura da copa",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

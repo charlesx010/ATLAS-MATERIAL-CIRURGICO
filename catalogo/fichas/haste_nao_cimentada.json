@@ -1,0 +1,74 @@
+{
+ "id": "haste_nao_cimentada",
+ "lote": 18,
+ "nome_pt": "Haste não cimentada em cunha 11, 14 e 17, com versão lateralizada e versão com colar",
+ "familia_catalogo": "haste_femoral_nao_cimentada",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "haste_nao_cimentada_11",
+  "haste_nao_cimentada_14",
+  "haste_nao_cimentada_14_offset_alto",
+  "haste_nao_cimentada_17",
+  "haste_nao_cimentada_colar_11",
+  "haste_nao_cimentada_colar_14"
+ ],
+ "medidas": [
+  {
+   "medida": "colo e cunha",
+   "valor": "133 graus; cunha de 3 graus nos dois planos",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/products/specialties/hip/taperloc-complete-femoral-hip-stem/1459.1-GLBL-en%20Taperloc%20Complete%20Hip%20System%20Design%20Rationale-digital.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "tamanhos",
+   "valor": "4 a 24 mm; modelados 11, 14 e 17",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/products/specialties/hip/taperloc-complete-femoral-hip-stem/1459.1-GLBL-en%20Taperloc%20Complete%20Hip%20System%20Design%20Rationale-digital.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "lateralizada",
+   "valor": "desvio 7,8 mm maior",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/products/specialties/hip/taperloc-complete-femoral-hip-stem/1459.1-GLBL-en%20Taperloc%20Complete%20Hip%20System%20Design%20Rationale-digital.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "colar",
+   "valor": "5 a 7 mm, conforme o tamanho",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/joint-replacement/products/insignia/resources/Insignia%20Design%20Rationale.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "hidroxiapatita",
+   "valor": "50 micrômetros",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/joint-replacement/products/insignia/resources/Insignia%20Design%20Rationale.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "camada no modelo",
+   "valor": "mais grossa que a real",
+   "status": "decisao_de_desenho",
+   "observacao": "para aparecer no vídeo"
+  },
+  {
+   "medida": "desvio de cada tamanho",
+   "valor": "34 a 37 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimento abaixo do centro da cabeça",
+   "valor": "163 mm no tamanho 11",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cone",
+   "valor": "12/14",
+   "status": "a_confirmar"
+  }
+ ]
+}

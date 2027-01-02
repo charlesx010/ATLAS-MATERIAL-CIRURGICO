@@ -1,0 +1,44 @@
+{
+ "id": "inserto_acetabular",
+ "lote": 18,
+ "nome_pt": "Inserto de polietileno, com rebordo e de cerâmica",
+ "familia_catalogo": "inserto_acetabular",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "inserto_ceramica_54x36",
+  "inserto_polietileno_48x28",
+  "inserto_polietileno_50x32",
+  "inserto_polietileno_54x32",
+  "inserto_polietileno_54x36",
+  "inserto_polietileno_58x36",
+  "inserto_polietileno_62x36",
+  "inserto_rebordo_54x32"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura no fundo, copa 54",
+   "valor": "8,7 mm com cabeça 32; 6,7 mm com 36",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/hip/g7-acetabular-system/ST-6713-01-EN_Rev.1_G7_Revision_ST.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "tipos",
+   "valor": "neutro, 10 graus e parede alta",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/products/specialties/hip/g7-acetabular-system/0562.3-US-en%20G7%20Surg%20Tech-Ordering%20Information.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "altura do rebordo",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "inserto de cerâmica",
+   "valor": "espessura conforme o modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

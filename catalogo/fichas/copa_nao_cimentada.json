@@ -1,0 +1,36 @@
+{
+ "id": "copa_nao_cimentada",
+ "lote": 18,
+ "nome_pt": "Copa não cimentada 48, 50, 54 e 58 e multifuros 54 e 62",
+ "familia_catalogo": "componente_acetabular_nao_cimentado",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "copa_multifuros_54",
+  "copa_multifuros_62",
+  "copa_nao_cimentada_48",
+  "copa_nao_cimentada_50",
+  "copa_nao_cimentada_54",
+  "copa_nao_cimentada_58"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetros",
+   "valor": "42 a 68 mm; multifuros até 80 mm",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/products/specialties/hip/g7-acetabular-system/0562.3-US-en%20G7%20Surg%20Tech-Ordering%20Information.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos",
+   "valor": "cinco na copa comum e 19 na multifuros",
+   "status": "decisao_de_desenho",
+   "observacao": "desenho próprio"
+  },
+  {
+   "medida": "espessura da casca e da camada porosa",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "saca_cabeca",
+ "lote": 18,
+ "nome_pt": "Saca-cabeça femoral com cabo em T",
+ "familia_catalogo": "extrator_de_cabeca_femoral",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "saca_cabeca_femoral"
+ ],
+ "medidas": [
+  {
+   "medida": "forma",
+   "valor": "rosca cônica e cabo em T",
+   "status": "decisao_de_desenho",
+   "observacao": "genérica"
+  },
+  {
+   "medida": "dimensões",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -29,8 +29,9 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 | Lote 16 (afastadores e corte) | Aprovado, 46 peças e 9 cenas no osso |
 | Corte ósseo na cena | Feito na tíbia: traço da serra e cunha medial que abre, com placa moldada nela |
 | Lote 17 (fixadores especiais) | Aprovado, 55 peças e 6 cenas no osso |
+| Lote 18 (artroplastia de quadril) | Aguardando aprovação, 89 peças, 11 montagens e 8 passos no osso |
 | Montagens no osso | Placa de úmero proximal com 12 parafusos, a 8 mm do topo do tubérculo maior; haste cefalomedular no fêmur, toda dentro do osso |
-| Próximo passo | Lote 18: artroplastia de quadril |
+| Próximo passo | Aprovar o lote 18 e escolher o lote 19 |
 
 Peças-piloto: parafuso cortical 3,5, parafuso bloqueado 3,5, placa reta bloqueada 3,5 de 7 furos, placa de úmero proximal (tipo PHILOS), haste cefalomedular curta (tipo PFNA) e afastador de Hohmann.
 
@@ -114,7 +115,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 7. Limites conhecidos
 
-- **Medidas:** 192 têm fonte, 174 estão `a_confirmar` e 39 são decisões de desenho. Cada ficha diz se o documento foi aberto ou se a fonte veio de trecho de busca.
+- **Medidas:** 489 têm fonte, 395 estão `a_confirmar` e 188 são decisões de desenho. Cada ficha diz se o documento foi aberto ou se a fonte veio de trecho de busca.
 - **Atlas completo:** os testes usaram os ossos públicos do atlas. O arquivo principal do Blender ainda não foi testado, por passar do limite do Drive.
 - **Um só esqueleto:** o encaixe vale para os ossos do atlas, não para qualquer paciente.
 - **Conferência de malha:** a placa reta ainda tem 20 triângulos sobrepostos microscópicos, sem efeito visível esperado. O verificador da skill do Blender pode acusar "z-fighting".
@@ -123,7 +124,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 8. Pendências que dependem de você
 
-1. Nenhuma no momento. O lote 18 (artroplastia de quadril) está em produção.
+1. Aprovar o lote 18 (artroplastia de quadril) e escolher o lote 19.
 
 ## 9. Estrutura do repositório
 

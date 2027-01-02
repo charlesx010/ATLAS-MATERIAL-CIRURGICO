@@ -1,0 +1,25 @@
+{
+ "id": "impactores_de_quadril",
+ "lote": 18,
+ "nome_pt": "Impactor de acetábulo e impactor de cabeça",
+ "familia_catalogo": "impactor_de_acetabulo",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "impactor_de_acetabulo_54",
+  "impactor_de_cabeca"
+ ],
+ "medidas": [
+  {
+   "medida": "forma",
+   "valor": "retos, genéricos",
+   "status": "decisao_de_desenho",
+   "observacao": "próprias"
+  },
+  {
+   "medida": "dimensões",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

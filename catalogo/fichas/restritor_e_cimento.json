@@ -1,0 +1,43 @@
+{
+ "id": "restritor_e_cimento",
+ "lote": 18,
+ "nome_pt": "Restritor de cimento 12, 14 e 16 e camadas de cimento para a cena",
+ "familia_catalogo": "restritor_de_cimento",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "manto_cimento_acetabulo_40x45",
+  "manto_cimento_acetabulo_44x50",
+  "manto_cimento_acetabulo_48x54",
+  "manto_cimento_haste_37",
+  "restritor_cimento_12",
+  "restritor_cimento_14",
+  "restritor_cimento_16"
+ ],
+ "medidas": [
+  {
+   "medida": "camada de cimento da haste",
+   "valor": "recomendada de 2 a 4 mm",
+   "status": "confirmada",
+   "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11619722/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cimento da haste",
+   "valor": "moldado no canal do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "fica mais fino onde o canal é estreito"
+  },
+  {
+   "medida": "cimento do acetábulo",
+   "valor": "espessura de 2,7 a 3 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "igual à altura dos espaçadores"
+  },
+  {
+   "medida": "restritor",
+   "valor": "12, 14 e 16 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

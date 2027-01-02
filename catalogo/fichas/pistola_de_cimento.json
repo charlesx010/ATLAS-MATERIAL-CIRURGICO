@@ -1,0 +1,24 @@
+{
+ "id": "pistola_de_cimento",
+ "lote": 18,
+ "nome_pt": "Pistola de cimento com seringa",
+ "familia_catalogo": "misturador_e_pistola_de_cimento",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "pistola_de_cimento"
+ ],
+ "medidas": [
+  {
+   "medida": "forma",
+   "valor": "pistola, seringa e bico longo",
+   "status": "decisao_de_desenho",
+   "observacao": "genérica"
+  },
+  {
+   "medida": "dimensões",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

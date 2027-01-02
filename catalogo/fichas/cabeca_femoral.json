@@ -1,0 +1,47 @@
+{
+ "id": "cabeca_femoral",
+ "lote": 18,
+ "nome_pt": "Cabeça femoral metálica 22 a 36 e cerâmica 28 a 36",
+ "familia_catalogo": "cabeca_femoral",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "cabeca_ceramica_28",
+  "cabeca_ceramica_32",
+  "cabeca_ceramica_36",
+  "cabeca_ceramica_36_m3",
+  "cabeca_metalica_22",
+  "cabeca_metalica_28",
+  "cabeca_metalica_28_m3",
+  "cabeca_metalica_32",
+  "cabeca_metalica_32_m3",
+  "cabeca_metalica_32_p3",
+  "cabeca_metalica_32_p6",
+  "cabeca_metalica_36"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetros e colos",
+   "valor": "28 a 44 mm, colo de -6 a +12; modelados 28, 32 e 36, de -3 a +6",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/products/specialties/hip/g7-acetabular-system/0562.3-US-en%20G7%20Surg%20Tech-Ordering%20Information.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cabeça de 22 mm",
+   "valor": "22,2 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cone",
+   "valor": "12/14",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cor da cerâmica",
+   "valor": "rosa",
+   "status": "decisao_de_desenho",
+   "observacao": "tipo alumina com zircônia"
+  }
+ ]
+}

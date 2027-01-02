@@ -1,0 +1,37 @@
+{
+ "id": "haste_cimentada",
+ "lote": 18,
+ "nome_pt": "Haste cimentada polida cônica: desvio 30, 37 e 44",
+ "familia_catalogo": "haste_femoral_cimentada",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "haste_cimentada_polida_30",
+  "haste_cimentada_polida_37",
+  "haste_cimentada_polida_44"
+ ],
+ "medidas": [
+  {
+   "medida": "desvios",
+   "valor": "30, 33, 35,5, 37,5, 44, 50 e 56 mm; modelados 30, 37,5 e 44",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/joint-replacement/products/exeter/resources/EXETER-CG-4_32026_clinical-compendium.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "ângulo do colo",
+   "valor": "126 graus",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "150 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura e espessura",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

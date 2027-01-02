@@ -1,0 +1,37 @@
+{
+ "id": "haste_revisao",
+ "lote": 18,
+ "nome_pt": "Haste de revisão modular estriada 16x170 e 20x230",
+ "familia_catalogo": "haste_femoral_de_revisao",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "haste_revisao_modular_16x170",
+  "haste_revisao_modular_20x230"
+ ],
+ "medidas": [
+  {
+   "medida": "tamanho mais usado no estudo",
+   "valor": "mediana de 240 mm por 17 mm",
+   "status": "confirmada",
+   "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10390262/",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "partes",
+   "valor": "corpo proximal, colo, haste estriada e parafuso de trava",
+   "status": "decisao_de_desenho",
+   "observacao": "genérica"
+  },
+  {
+   "medida": "conicidade e número de estrias",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimento 170 mm",
+   "valor": "escolhido para o canal do atlas",
+   "status": "a_confirmar"
+  }
+ ]
+}

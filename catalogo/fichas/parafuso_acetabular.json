@@ -1,0 +1,42 @@
+{
+ "id": "parafuso_acetabular",
+ "lote": 18,
+ "nome_pt": "Parafuso acetabular 6,5 x 15 a 40",
+ "familia_catalogo": "parafuso_acetabular",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_acetabular_6p5x15",
+  "parafuso_acetabular_6p5x20",
+  "parafuso_acetabular_6p5x25",
+  "parafuso_acetabular_6p5x30",
+  "parafuso_acetabular_6p5x35",
+  "parafuso_acetabular_6p5x40"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro e comprimentos",
+   "valor": "6,5 mm; 15 a 70 mm",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/products/specialties/hip/g7-acetabular-system/0562.3-US-en%20G7%20Surg%20Tech-Ordering%20Information.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "broca",
+   "valor": "3,2 mm",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/hip/g7-acetabular-system/ST-6713-01-EN_Rev.1_G7_Revision_ST.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "núcleo e passo",
+   "valor": "3,6 e 2,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "8,8 mm, chave 3,5",
+   "status": "a_confirmar"
+  }
+ ]
+}

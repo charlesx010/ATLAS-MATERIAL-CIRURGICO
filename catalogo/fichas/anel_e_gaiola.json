@@ -1,0 +1,35 @@
+{
+ "id": "anel_e_gaiola",
+ "lote": 18,
+ "nome_pt": "Anel de reforço 54 e gaiola antiprotrusão 50",
+ "familia_catalogo": "anel_de_reforco_e_gaiola",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "anel_de_reforco_54",
+  "gaiola_antiprotrusao_50"
+ ],
+ "medidas": [
+  {
+   "medida": "anel",
+   "valor": "54 mm, aba superior com cinco furos",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "gaiola",
+   "valor": "50 mm, abas no ílio e no ísquio",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "abas da gaiola",
+   "valor": "moldadas no osso do atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "na cirurgia a aba é dobrada"
+  },
+  {
+   "medida": "espessura",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 """Integração com o open-ortho-atlas SEM modificá-lo.
 Uso: python testes/testar_ponte_atlas.py <clone do open-ortho-atlas> <ossos_membro_superior_descompactado.glb> [ossos_membro_inferior_descompactado.glb]
 Monta uma região mínima (só ossos públicos) porque os .blend mestres ficam no Drive."""
-import os, sys, tempfile
+import json, os, sys, tempfile
 import bpy
 from mathutils import Vector
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -195,6 +195,21 @@ for reg, n_, cenas in (("02_membro_inferior", "tibia", ("ilizarov_na_tibia", "il
             print(f"PASS {m} lado {l}: {len(ims)} malhas, quadro a {resto:.1f} mm do osso")
             for x in ims: bpy.data.objects.remove(x)
 
+# lote 18: artroplastia de quadril nos dois lados: corte do colo, fresagem e haste dentro do osso
+def _medir(o):
+    dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg); return [o.matrix_world @ v.co for v in e.data.vertices]
+for l in "RL":
+    g = -1 if l == "L" else 1
+    for m in ("quadril_artro_nao_cimentada", "quadril_artro_cimentada", "quadril_artro_cunha"):
+        atlas.load_region("02_membro_inferior", side=l, layers=["L1"], catalog_root=raiz); ims = [x for x in mat.montar(m, side=l) if x.type == "MESH"]; hb = next(x for x in bpy.data.objects if x.name == f"bone.hip_bone.{l}"); n0 = len(hb.data.vertices); mat.preparar_quadril(m, side=l); D = json.load(open(R + "/catalogo/encaixes.json", encoding="utf-8"))["_artroplastia"]; C = Vector([x * .001 for x in D["centro_mm"]]); C.x *= g
+        P_ = _medir(hb); r = min((p - C).length for p in P_) * 1000; alvo = D[m]["fresa"]["raio_mm"]; eixo = Vector(D[m]["fresa"]["eixo"]); eixo.x *= g; fundo = [abs((p - C).length * 1000 - alvo) for p in P_ if (p - C).normalized().dot(eixo) > .5]; assert abs(r - alvo) < .2 and sum(x < .2 for x in fundo) > 200, (m, l, r, alvo)
+        if "corte" in D[m]:
+            F_ = [x for x in bpy.data.objects if x.name.startswith(f"bone.femur.{l}.") and "parte" in x and not x.hide_render]; topo = min((p - C).length for o in F_ for p in _medir(o)) * 1000; assert topo > 20, (m, l, topo)   # a cabeça saiu
+        else: topo = 99
+        for x in ims: assert x.get("material_side", l) and (x.matrix_world.to_translation().x * g < .2)
+        print(f"PASS {m} lado {l}: acetábulo fresado a {r:.1f} mm; fêmur a {topo:.0f} mm do centro")
+        for x in [x for x in bpy.data.objects if x.type == "MESH"]: bpy.data.objects.remove(x)
+
 # ossos com canal: troca só na cena, fresagem e corte, nos dois lados
 def vol(o):
     import bmesh
@@ -226,5 +241,5 @@ for l in "RL":
 # função original do atlas apontando para a nossa biblioteca
 for pid in mat.listar():
     obs = atlas.load_implant(pid, cache_dir=R + "/modelos/hi")
-    d, _ = caixa(obs); assert .004 < max(d) < (1.01 if "fio_guia_oliva" in pid else .62 if pid == "grampo_pelvico_em_c" else .51 if "fio_gigli" in pid else .49 if "fresa_flexivel" in pid else .46), (pid, d)
+    d, _ = caixa(obs); assert .004 < max(d) < (1.01 if "fio_guia_oliva" in pid else .62 if pid in ("grampo_pelvico_em_c", "pistola_de_cimento") else .51 if "fio_gigli" in pid else .49 if "fresa_flexivel" in pid else .46), (pid, d)
 print(f"PASS atlas.load_implant original carregou {len(mat.listar())} peças em metros")

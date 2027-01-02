@@ -164,6 +164,29 @@ LOTE_04 = {
     "parede_rx": (["hip_bone", "femur"], "placa_na_parede_posterior", (1, 0.1, 0.05), 0.03),
     "x_t5": (["femur", "tibia", "fibula", "patella"], "osteotomia_da_tibia_com_cunha_aberta", (1, -.75, .12), 0.02),
     "x_t6": (["tibia", "fibula"], "osteotomia_da_tibia_com_cunha_aberta", (.15, -1, .12), 0.02),
+    "a_nc": (['femur', 'hip_bone', 'contra', 'sacrum'], "quadril_artro_nao_cimentada", (-0.45, -1, 0.12), 0.02),
+    "a_ncs": (['femur'], "quadril_artro_nao_cimentada", (-0.2, -1, 0.05), 0.01),
+    "a_co": (['femur', 'hip_bone', 'contra', 'sacrum'], "quadril_artro_com_colar", (-0.45, -1, 0.12), 0.02),
+    "a_ci": (['femur', 'hip_bone', 'contra', 'sacrum'], "quadril_artro_cimentada", (-0.45, -1, 0.12), 0.02),
+    "a_cis": (['femur'], "quadril_artro_cimentada", (-0.2, -1, 0.05), 0.01),
+    "a_bi": (['femur', 'hip_bone', 'contra', 'sacrum'], "quadril_artro_bipolar", (-0.45, -1, 0.12), 0.02),
+    "a_th": (['femur', 'hip_bone', 'contra', 'sacrum'], "quadril_artro_thompson", (-0.45, -1, 0.12), 0.02),
+    "a_mo": (['femur', 'hip_bone', 'contra', 'sacrum'], "quadril_artro_moore", (-0.45, -1, 0.12), 0.02),
+    "a_mos": (['femur'], "quadril_artro_moore", (-0.2, -1, 0.05), 0.01),
+    "a_dm": (['femur', 'hip_bone', 'contra', 'sacrum'], "quadril_artro_dupla_mobilidade", (-0.45, -1, 0.12), 0.02),
+    "a_rv": (['femur', 'hip_bone', 'contra', 'sacrum'], "quadril_artro_revisao", (-0.45, -1, 0.12), 0.02),
+    "a_rvs": (['femur'], "quadril_artro_revisao", (-0.2, -1, 0.05), 0.01),
+    "a_an": (['hip_bone', 'contra', 'sacrum'], "quadril_artro_anel_de_reforco", (-1, -0.55, -0.1), 0.02),
+    "a_ga": (['hip_bone', 'contra', 'sacrum'], "quadril_artro_gaiola", (-1, -0.35, 0.0), 0.02),
+    "a_cu": (['hip_bone', 'contra', 'sacrum'], "quadril_artro_cunha", (-1, -0.55, -0.1), 0.02),
+    "a_cp": (['hip_bone', 'contra', 'sacrum'], "quadril_artro_passo_4_inserto", (-1, -0.6, -0.35), 0.02),
+    "a_p1": (['femur', 'hip_bone', 'contra', 'sacrum'], "quadril_artro_passo_1_retirar_a_cabeca", (-0.5, -1, 0.1), 0.01),
+    "a_p2": (['femur', 'hip_bone', 'contra', 'sacrum'], "quadril_artro_passo_2_fresar", (-0.5, -1, 0.15), 0.01),
+    "a_p3": (['femur', 'hip_bone', 'contra', 'sacrum'], "quadril_artro_passo_3_impactar_a_copa", (-0.5, -1, 0.15), 0.01),
+    "a_p5": (['femur'], "quadril_artro_passo_5_raspar", (-0.3, -1, 0.1), 0.01),
+    "a_p6": (['femur', 'hip_bone', 'contra', 'sacrum'], "quadril_artro_passo_6_provas", (-0.45, -1, 0.12), 0.02),
+    "a_p7": (['femur'], "quadril_artro_passo_7_impactar_a_cabeca", (-0.3, -1, 0.1), 0.01),
+    "a_p8": (['femur'], "quadril_artro_passo_8_cimentar", (-0.3, -1, 0.1), 0.01),
     "z_il": (["tibia", "fibula"], "ilizarov_na_tibia", (.45, -1, .35), 0.0),
     "z_il_l": (["tibia", "fibula"], "ilizarov_na_tibia", (1, .1, .2), 0.0),
     "z_te": (["tibia", "fibula"], "ilizarov_tensionar_fio", (.55, -1, .6), 0.0),
@@ -227,6 +250,17 @@ def main():
         mat.abrir_cunha("osteotomia_medial_da_tibia", op("--cunha", 10.0))
         for o in ims: o.hide_render = True
     if q in ("x_t5", "x_t6"): mat.abrir_cunha("osteotomia_medial_da_tibia", 10.0)
+    if q.startswith("a_") and "--inteiro" not in a:                      # artroplastia: osso preparado só na cena; final "s" abre o fêmur em corte
+        M_ = LOTE_04[q][1]
+        if q == "a_p1": mat.cortar_colo(M_, ficar="cabeca")
+        elif "femur" in alvo: mat.preparar_quadril(M_)
+        else:
+            b_ = mat.fresar_acetabulo(M_)
+            if "cunha" in M_: mat.abrir_cavidade(M_, "R", b_)
+        if "femur" in alvo and q[-1] == "s" or q == "a_p8":
+            c_ = json.load(open(f"{mat.RAIZ}/catalogo/encaixes.json"))["_artroplastia"][M_]["corte"]["matriz_mm"]; M0 = mat._matriz(c_); E_ = [list((M0 @ Vector((-.034, 0, z))) * 1000) for z in (.08, -.03, -.19, -.30)]; mat.abrir([o for o in bpy.data.objects if o.name.startswith("bone.femur.R.")], E_, (0, -1, 0))
+            for o in ims:
+                if o.name.startswith(("manto", "restr")) or "cimento" in o.name: mat.abrir([o], E_, (0, -1, 0))
     if "--canal" in a:                                                    # osso com canal, aberto de frente para a câmera; --vazio sem implante, --fresa F só fresado até F
         M_ = LOTE_04[q][1]; n_ = LOTE_04[q][0][0]; T_ = json.load(open(f"{mat.RAIZ}/catalogo/encaixes.json"))["_trajetos"][M_]; novos = mat.osso_com_canal(n_); fr = op("--fresa", 1.0 if "--vazio" not in a else 0.0)
         for o in list(bpy.data.objects):

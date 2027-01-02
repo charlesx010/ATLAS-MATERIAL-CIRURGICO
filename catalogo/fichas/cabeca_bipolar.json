@@ -1,0 +1,26 @@
+{
+ "id": "cabeca_bipolar",
+ "lote": 18,
+ "nome_pt": "Cabeça bipolar 42, 46, 48 e 52",
+ "familia_catalogo": "cabeca_bipolar",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "cabeca_bipolar_42",
+  "cabeca_bipolar_46",
+  "cabeca_bipolar_48",
+  "cabeca_bipolar_52"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetros",
+   "valor": "42, 46, 48 e 52 mm, com cabeça de 28",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura da casca",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

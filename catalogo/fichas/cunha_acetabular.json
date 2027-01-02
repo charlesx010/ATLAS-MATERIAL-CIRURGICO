@@ -1,0 +1,30 @@
+{
+ "id": "cunha_acetabular",
+ "lote": 18,
+ "nome_pt": "Cunha acetabular porosa 54 x 15",
+ "familia_catalogo": "cunha_acetabular_porosa",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "cunha_acetabular_54x15"
+ ],
+ "medidas": [
+  {
+   "medida": "espessuras",
+   "valor": "10, 15, 20 e 30 mm; modelada 15",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/hip/g7-acetabular-system/ST-6713-01-EN_Rev.1_G7_Revision_ST.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura",
+   "valor": "46 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "furos",
+   "valor": "dois, para parafuso de 6,5",
+   "status": "a_confirmar"
+  }
+ ]
+}

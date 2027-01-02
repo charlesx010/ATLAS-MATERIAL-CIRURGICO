@@ -13,7 +13,7 @@ _AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [_AQUI, os.path.join(_AQUI, "..")]
 from materiais_pbr import aplicar_microdetalhe
 RAIZ = os.path.abspath(os.path.join(_AQUI, "..", ".."))
-LATERALIZADAS = {"guia_insercao_tibial", "braco_mira_tibial", "braco_mira_130", "haste_femoral_trocanterica_10x380", "haste_femoral_piriforme_10x380", "haste_femoral_retrograda_10x340", "haste_femoral_retrograda_curta_10x200", "haste_cefalomedular_longa_10x380", "haste_tibial_10x315", "haste_umeral_curta_8x150", "haste_umeral_longa_8x255", "haste_fibula_3p0x145", "haste_ulna_3p6x230", "haste_artrodese_tornozelo_10x200",
+LATERALIZADAS = {"gaiola_antiprotrusao_50", "manto_cimento_haste_37", "cabo_de_raspa", "guia_insercao_tibial", "braco_mira_tibial", "braco_mira_130", "haste_femoral_trocanterica_10x380", "haste_femoral_piriforme_10x380", "haste_femoral_retrograda_10x340", "haste_femoral_retrograda_curta_10x200", "haste_cefalomedular_longa_10x380", "haste_tibial_10x315", "haste_umeral_curta_8x150", "haste_umeral_longa_8x255", "haste_fibula_3p0x145", "haste_ulna_3p6x230", "haste_artrodese_tornozelo_10x200",
                  "placa_borda_pelvica_12f", "placa_coluna_anterior_14f", "placa_suprapectinea_flexivel_12f", "placa_suprapectinea_16f", "placa_infrapectinea_14f", "placa_sacroiliaca_anterior_5f", "placa_pelvica_curva_r88_7f", "placa_pelvica_curva_r88_7f_sobre_mola",
                  "placa_reta_bloqueada_3p5_7f_ulna", "placa_mola_2f", "placa_mola_3f", "placa_rebordo_posterior_estreita_2f", "placa_rebordo_posterior_larga_2f",
                  "placa_umero_proximal_3f", "placa_volar_radio_5x3", "placa_volar_radio_4x3", "placa_volar_radio_longa_4x8", "placa_dorsal_radio_L_3x4", "placa_dorsal_radio_reta_6f", "placa_dorsal_radio_T_3x3",
@@ -240,3 +240,54 @@ def posar(pose, side="R"):
             k = o.name.split(".")
             if len(k) > 2 and k[0] == "bone" and k[2] == side.upper() and any(a == k[1] or (a in ("metacarpal", "phalanx") and a in k[1]) for a in g["ossos"]): o.matrix_world = M @ o.matrix_world; n += 1
     bpy.context.view_layer.update(); return n
+
+
+# ------------------------------------------------------------------ artroplastia de quadril
+def _solido(nome, V, L, material=None):
+    import bmesh
+    me = bpy.data.meshes.new(nome); me.from_pydata(V, [], L); me.update(); b = bmesh.new(); b.from_mesh(me); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(me); b.free()
+    if material:
+        from materiais_pbr import material as novo; m = novo(material); aplicar_microdetalhe(m); me.materials.append(m)
+    o = bpy.data.objects.new(nome, me); bpy.context.scene.collection.objects.link(o); return o
+
+
+def _femur(side):
+    S = side.upper(); return [o for o in bpy.data.objects if o.name.startswith(f"bone.femur.{S}.") and "parte" in o] or osso_com_canal("femur", side=side)
+
+
+def cortar_colo(montagem, side="R", ficar="femur"):
+    """Osteotomia do colo no plano da haste de `montagem`. ficar: "femur" (sem a cabeça) ou "cabeca" (só o fragmento retirado)."""
+    c = _encaixes()["_artroplastia"][montagem]["corte"]; F = Matrix.Scale(-1, 4, (1, 0, 0)) if side.upper() == "L" else Matrix.Identity(4); M = F @ _matriz(c["matriz_mm"]); P = c["contorno_xz_mm"]; n = len(P)
+    V = [M @ Vector((x * .001, y, z * .001)) for y in (-.07, .07) for x, z in P]; k = _solido(f"colo.{montagem}", V, [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]); ossos = _femur(side); _retirar(ossos, k, "colo")
+    if ficar == "cabeca":
+        for o in ossos: o.modifiers["colo"].operation = "INTERSECT"
+    return ossos
+
+
+def abrir_cavidade(montagem, side="R", ossos=None):
+    """Retira do osso o lugar das peças gravadas em `cavidade` (haste, cimento ou cunha), só na cena."""
+    novos = []
+    for i in _encaixes()["_artroplastia"][montagem]["cavidade"]:
+        for o in carregar(i["peca"], matriz=_matriz(i["matriz_mm"]), side=side, lod="web", nome="cavidade." + i["peca"]): novos.append(_retirar(ossos or _femur(side), o, "cavidade." + o.name))
+    return novos
+
+
+def fresar_acetabulo(montagem, side="R", ate=1.0):
+    """Fresa o acetábulo com o raio da copa. O fundo mostra osso esponjoso. ate: fração do avanço, para animar."""
+    from math import cos, pi, sin
+    f = _encaixes()["_artroplastia"][montagem]["fresa"]; s = Vector((-1 if side.upper() == "L" else 1, 1, 1)); e = (Vector(f["eixo"]) * s).normalized(); r = f["raio_mm"] * .001; c = Vector(f["centro_mm"]) * s * .001 - e * .02 * (1 - ate); u = e.orthogonal().normalized(); w = e.cross(u); K, N = 96, 36
+    an = [(r * sin(pi / 2 * i / N), r * cos(pi / 2 * i / N)) for i in range(1, N + 1)] + [(r, -.045)]; V = [c + e * r] + [c + (u * cos(2 * pi * k / K) + w * sin(2 * pi * k / K)) * a + e * b for a, b in an for k in range(K)]
+    L = [(0, 1 + k, 1 + (k + 1) % K) for k in range(K)] + [(1 + i * K + k, 1 + (i + 1) * K + k, 1 + (i + 1) * K + (k + 1) % K, 1 + i * K + (k + 1) % K) for i in range(len(an) - 1) for k in range(K)] + [tuple(1 + (len(an) - 1) * K + k for k in range(K))]
+    o = _solido(f"fresa.{montagem}", V, L, "osso_esponjoso"); ossos = [b for b in bpy.data.objects if b.name == f"bone.hip_bone.{side.upper()}"]; _retirar(ossos, o, "fresa")
+    for b in ossos: b.modifiers["fresa"].material_mode = "TRANSFER"
+    return ossos
+
+
+def preparar_quadril(montagem, side="R"):
+    """Corte do colo, cavidade da haste e acetábulo fresado de uma vez, conforme a montagem."""
+    d = _encaixes()["_artroplastia"][montagem]; r = []
+    if "corte" in d: r += cortar_colo(montagem, side); abrir_cavidade(montagem, side)
+    if "fresa" in d:
+        b = fresar_acetabulo(montagem, side); r += b
+        if "corte" not in d and d["cavidade"]: abrir_cavidade(montagem, side, b)
+    bpy.context.view_layer.update(); return r
