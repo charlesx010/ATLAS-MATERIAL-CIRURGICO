@@ -1,6 +1,6 @@
 # Lote 13: fixador externo (Fase 5)
 
-**Situação:** em aprovação. Folha de imagens: `previews/folha_lote_13.jpg`.
+**Situação:** aprovado em 02/01/2027, com os ossos com canal. Pino do primeiro metatarso mantido no delta. Folha de imagens: `previews/folha_lote_13.jpg`.
 
 - Pinos de Schanz de 3, 4, 5 e 6 mm e híbrido 3/5; pino transfixante de calcâneo; barras de carbono de 5, 8 e 11 mm e semicircular; conectores pino-barra e barra-barra em três tamanhos; pinça multipino.
 - 9 montagens: `fixador_uniplanar_na_tibia`, `fixador_modular_na_tibia`, `fixador_com_pinca_multipino_na_tibia`, `fixador_no_femur`, `fixador_de_joelho_em_ponte`, `fixador_de_tornozelo_em_delta`, `fixador_pelvico_supra_acetabular`, `fixador_pelvico_na_crista`, `fixador_de_punho_em_ponte`.

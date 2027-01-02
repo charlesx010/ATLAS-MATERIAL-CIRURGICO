@@ -3,7 +3,7 @@
  "lote": 13,
  "nome_pt": "Pinça multipino de 5 furos com postes de 30 graus",
  "familia_catalogo": "conector_multipino",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "pinca_multipino_5f"

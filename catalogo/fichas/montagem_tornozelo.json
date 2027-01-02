@@ -3,7 +3,7 @@
  "lote": 13,
  "nome_pt": "Fixador de tornozelo em delta",
  "familia_catalogo": "montagem_de_tornozelo_em_delta",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "barra_carbono_11x200",

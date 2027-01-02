@@ -3,7 +3,7 @@
  "lote": 13,
  "nome_pt": "Pinos de Schanz autoperfurantes: 3,0, 4,0, 5,0, 6,0 e híbrido 3,0/5,0",
  "familia_catalogo": "pino_de_schanz",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "pino_schanz_3p0x100",

@@ -21,10 +21,10 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 | Lote 10 (tornozelo e pé) | Aprovado, 16 placas e 16 montagens |
 | Lote 11 (pelve e acetábulo) | Aprovado, 13 placas e 15 montagens |
 | Lote 12 (hastes intramedulares) | Aprovado, 11 hastes e 12 montagens |
-| Ossos com canal medular | Fêmur, tíbia e úmero prontos, em aprovação |
-| Lote 13 (fixador externo) | Em aprovação, 9 montagens |
+| Ossos com canal medular | Fêmur, tíbia e úmero aprovados |
+| Lote 13 (fixador externo) | Aprovado, 9 montagens |
 | Montagens no osso | Placa de úmero proximal com 12 parafusos, a 8 mm do topo do tubérculo maior; haste cefalomedular no fêmur, toda dentro do osso |
-| Próximo passo | Aprovação do lote 13 e dos ossos com canal |
+| Próximo passo | Lote 14: instrumental de haste e quadril |
 
 Peças-piloto: parafuso cortical 3,5, parafuso bloqueado 3,5, placa reta bloqueada 3,5 de 7 furos, placa de úmero proximal (tipo PHILOS), haste cefalomedular curta (tipo PFNA) e afastador de Hohmann.
 
@@ -117,7 +117,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 8. Pendências que dependem de você
 
-1. Aprovar o lote 13 (fixador externo) e os ossos com canal.
+1. Nenhuma no momento. O lote 14 (instrumental de haste e quadril) está em produção.
 
 ## 9. Estrutura do repositório
 
