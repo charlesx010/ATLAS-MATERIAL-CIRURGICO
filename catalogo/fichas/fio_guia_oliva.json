@@ -1,0 +1,31 @@
+{
+ "id": "fio_guia_oliva",
+ "lote": 14,
+ "nome_pt": "Fio guia com oliva 3,0 x 1000",
+ "familia_catalogo": "fio_guia_com_oliva_para_haste",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "fio_guia_oliva_3p0x1000"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro e comprimento",
+   "valor": "3 x 1000 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2recon/resources/eu/EN-T2-Recon-R1.5-Op-Tech.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "oliva",
+   "valor": "4,0 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "uso em vídeo",
+   "valor": "curva no trajeto da haste",
+   "status": "decisao_de_desenho",
+   "observacao": "função no_trajeto do carregador"
+  }
+ ]
+}

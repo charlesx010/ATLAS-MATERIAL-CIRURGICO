@@ -10,10 +10,10 @@ import json, os, sys
 import bpy
 from mathutils import Matrix, Vector
 _AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, _AQUI)
+sys.path[:0] = [_AQUI, os.path.join(_AQUI, "..")]
 from materiais_pbr import aplicar_microdetalhe
 RAIZ = os.path.abspath(os.path.join(_AQUI, "..", ".."))
-LATERALIZADAS = {"haste_femoral_trocanterica_10x380", "haste_femoral_piriforme_10x380", "haste_femoral_retrograda_10x340", "haste_femoral_retrograda_curta_10x200", "haste_cefalomedular_longa_10x380", "haste_tibial_10x315", "haste_umeral_curta_8x150", "haste_umeral_longa_8x255", "haste_fibula_3p0x145", "haste_ulna_3p6x230", "haste_artrodese_tornozelo_10x200",
+LATERALIZADAS = {"guia_insercao_tibial", "braco_mira_tibial", "braco_mira_130", "haste_femoral_trocanterica_10x380", "haste_femoral_piriforme_10x380", "haste_femoral_retrograda_10x340", "haste_femoral_retrograda_curta_10x200", "haste_cefalomedular_longa_10x380", "haste_tibial_10x315", "haste_umeral_curta_8x150", "haste_umeral_longa_8x255", "haste_fibula_3p0x145", "haste_ulna_3p6x230", "haste_artrodese_tornozelo_10x200",
                  "placa_borda_pelvica_12f", "placa_coluna_anterior_14f", "placa_suprapectinea_flexivel_12f", "placa_suprapectinea_16f", "placa_infrapectinea_14f", "placa_sacroiliaca_anterior_5f", "placa_pelvica_curva_r88_7f", "placa_pelvica_curva_r88_7f_sobre_mola",
                  "placa_mola_2f", "placa_mola_3f", "placa_rebordo_posterior_estreita_2f", "placa_rebordo_posterior_larga_2f",
                  "placa_umero_proximal_3f", "placa_volar_radio_5x3", "placa_volar_radio_4x3", "placa_volar_radio_longa_4x8", "placa_dorsal_radio_L_3x4", "placa_dorsal_radio_reta_6f", "placa_dorsal_radio_T_3x3",
@@ -42,7 +42,7 @@ def _matriz(mm):
     return M
 
 
-def carregar(pid, matriz=None, location=(0, 0, 0), rotation_deg=(0, 0, 0), side="R", parent_to=None, lod="hi", nome=None):
+def carregar(pid, matriz=None, location=(0, 0, 0), rotation_deg=(0, 0, 0), side="R", parent_to=None, lod="hi", nome=None, partes=None):
     """Carrega uma peça em metros, preservando partes, materiais e `atlas_id`. Devolve a lista de objetos."""
     from math import radians
     from mathutils import Euler
@@ -55,6 +55,8 @@ def carregar(pid, matriz=None, location=(0, 0, 0), rotation_deg=(0, 0, 0), side=
     antes = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=glb)
     novos = [o for o in bpy.data.objects if o not in antes]
+    if partes:                             # só algumas partes do conjunto, ex.: a haste sem a lâmina
+        for o in [o for o in novos if o.name.split(".")[1 if "." in o.name else 0] not in partes]: novos.remove(o); bpy.data.objects.remove(o)
     M = matriz or (Matrix.Translation(Vector(location)) @ Euler([radians(a) for a in rotation_deg]).to_matrix().to_4x4())
     if side.upper() == "L":               # espelha a posição; parafusos mantêm a rosca à direita
         Sy = Matrix.Scale(-1, 4, (0, 1, 0)); M = Matrix.Scale(-1, 4, (1, 0, 0)) @ M @ Sy
@@ -78,8 +80,31 @@ def encaixar(pid, side="R", **k):
 
 
 def montar(montagem, side="R", **k):
-    return [o for n, i in enumerate(_encaixes()["_montagens"][montagem])
-            for o in carregar(i["peca"], matriz=_matriz(i["matriz_mm"]), side=side, nome=i["peca"] if n == 0 else f"{i['peca']}.{n:02d}", **k)]
+    out = []
+    for n, i in enumerate(_encaixes()["_montagens"][montagem]):
+        nome = i["peca"] if n == 0 else f"{i['peca']}.{n:02d}"
+        if "trajeto" in i: out += no_trajeto(i["peca"], i["trajeto"], i["avanco_mm"], side=side, nome=nome, **k)
+        else: out += carregar(i["peca"], matriz=_matriz(i["matriz_mm"]), side=side, nome=nome, partes=i.get("partes"), **k)
+    return out
+
+
+def no_trajeto(pid, montagem, avanco_mm, side="R", **k):
+    """Fio guia ou fresa flexível curvado pelo canal. avanco_mm: quanto a ponta já andou no trajeto da haste de `montagem`. Para animar, chame avancar() a cada quadro."""
+    novos = carregar(pid, side="R", **k)
+    for o in novos:
+        o.data.transform(o.matrix_world); o.matrix_world = Matrix.Identity(4)
+        v = [0.0] * (3 * len(o.data.vertices)); o.data.vertices.foreach_get("co", v); o["reta"] = v; o["trajeto"] = montagem; o["lado"] = side.upper()
+    return avancar(novos, avanco_mm)
+
+
+def avancar(objetos, avanco_mm):
+    """Leva a ponta do fio ou da fresa até avanco_mm do trajeto."""
+    import numpy as np
+    from curvar import curvar
+    for o in objetos:
+        V = np.array(o["reta"]).reshape(-1, 3) * 1000; T = np.array(_encaixes()["_trajetos"][o["trajeto"]])[:, :3] * ((-1, 1, 1) if o["lado"] == "L" else (1, 1, 1))
+        o.data.vertices.foreach_set("co", (curvar(V, T, avanco_mm, V[:, 2].max()) / 1000).ravel()); o.data.update()
+    return objetos
 
 
 def cortar(pid, side="R"):

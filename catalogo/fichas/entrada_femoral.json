@@ -1,0 +1,49 @@
+{
+ "id": "entrada_femoral",
+ "lote": 14,
+ "nome_pt": "Conjunto de entrada: broca 17, camisa 20/17, camisa centradora e mandril em T",
+ "familia_catalogo": "fresa_proximal_trocanterica",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "broca_entrada_17",
+  "camisa_centradora_17_3p2",
+  "camisa_entrada_20_17",
+  "mandril_em_T"
+ ],
+ "medidas": [
+  {
+   "medida": "broca de entrada",
+   "valor": "17 mm, canulada",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "camisa",
+   "valor": "20/17 mm com cabo lateral",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "camisa centradora",
+   "valor": "17/3,2 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "mandril",
+   "valor": "universal com cabo em T",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos",
+   "valor": "broca 245, camisa 115 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "guia_tibial",
+ "lote": 14,
+ "nome_pt": "Guia de inserção tibial com arco de mira e parafuso de conexão",
+ "familia_catalogo": "guia_de_insercao_tibial_e_femoral",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "braco_mira_tibial",
+  "guia_insercao_tibial",
+  "parafuso_conexao_tibial"
+ ],
+ "medidas": [
+  {
+   "medida": "furos do arco",
+   "valor": "12, 19, 27 e 46 mm da ponta motora",
+   "status": "decisao_de_desenho",
+   "observacao": "seguem os furos da haste tibial aprovada"
+  },
+  {
+   "medida": "raio do arco",
+   "valor": "104 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "forma",
+   "valor": "própria",
+   "status": "decisao_de_desenho",
+   "observacao": "genérica"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "impacto",
+ "lote": 14,
+ "nome_pt": "Martelo fenestrado, haste universal e chave em T de 11 mm",
+ "familia_catalogo": "martelo_deslizante",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "chave_T_sextavada_11",
+  "haste_impacto",
+  "martelo_fenestrado"
+ ],
+ "medidas": [
+  {
+   "medida": "martelo",
+   "valor": "fenestrado, 400 g",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "chave",
+   "valor": "sextavada com cabo em T",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "haste universal",
+   "valor": "11 x 300 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "fenda",
+   "valor": "12,6 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

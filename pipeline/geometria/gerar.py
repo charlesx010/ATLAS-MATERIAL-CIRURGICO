@@ -9,7 +9,7 @@ RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 def main():
     qual = sys.argv[1] if len(sys.argv) > 1 else "hi"
-    import anatomicas, cotovelo, externo, femur, fios, hastes, joelho, mao, ombro, parafusos, pe, pelve, placas
+    import anatomicas, cotovelo, externo, femur, fios, hastes, joelho, kit_hastes, mao, ombro, parafusos, pe, pelve, placas
     alvo = sys.argv[2:]
     if alvo == ["lote_01"]: alvo = parafusos.ids_lote()
     if alvo == ["lote_02"]: alvo = fios.ids_lote()
@@ -21,10 +21,11 @@ def main():
     if alvo == ["lote_10"]: alvo = pe.ids_lote()
     if alvo == ["lote_11"]: alvo = pelve.ids_lote()
     if alvo == ["lote_13"]: alvo = externo.ids_lote()
+    if alvo == ["lote_14"]: alvo = kit_hastes.ids_lote()
     if alvo == ["lote_12"]: alvo = hastes.ids_lote()
     if alvo == ["lote_07"]: alvo = mao.ids_lote()
     if alvo == ["lote_05"]: alvo = ombro.ids_lote()
-    for pid in (alvo or list(dict.fromkeys([*PECAS, *parafusos.ids_lote(), *fios.ids_lote(), *placas.ids_lote(), *anatomicas.ids_lote(), *ombro.ids_lote(), *cotovelo.ids_lote(), *mao.ids_lote(), *femur.ids_lote(), *joelho.ids_lote(), *pe.ids_lote(), *pelve.ids_lote(), *hastes.ids_lote(), *externo.ids_lote()]))):
+    for pid in (alvo or list(dict.fromkeys([*PECAS, *parafusos.ids_lote(), *fios.ids_lote(), *placas.ids_lote(), *anatomicas.ids_lote(), *ombro.ids_lote(), *cotovelo.ids_lote(), *mao.ids_lote(), *femur.ids_lote(), *joelho.ids_lote(), *pe.ids_lote(), *pelve.ids_lote(), *hastes.ids_lote(), *externo.ids_lote(), *kit_hastes.ids_lote()]))):
         t = time.time()
         f = obter(pid)
         out = os.path.join(RAIZ, "build", qual, pid)
@@ -34,6 +35,7 @@ def main():
             if maior.volume() < 0.999 * m.volume():
                 raise ValueError(f"{pid}/{nome}: pedaços soltos ({len(m.decompose())})")
             maior = maior.simplify(0.002)                       # remove lascas dos cortes booleanos (2 micrômetros)
+            if pid in kit_hastes.FLEXIVEIS: maior = maior.refine_to_length(3.0 if qual == "hi" else 10.0)      # precisa de vértices ao longo do comprimento para curvar
             me = maior.to_mesh()
             np.savez_compressed(os.path.join(out, nome + ".npz"), v=me.vert_properties[:, :3], t=me.tri_verts, material=mat)
             b = maior.bounding_box()

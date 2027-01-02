@@ -152,6 +152,16 @@ for reg, lado, lista in [(r, l, x) for r, x in (("02_membro_inferior", (("fixado
         dp = [min(dist(o, x.matrix_world @ v.co) for o in oss for v in list(x.data.vertices)[::7]) for x in pin]; assert pin and max(dp) < -1, (m, lado, dp)
         df = min(dist(o, x.matrix_world @ v.co) for o in oss for x in fora for v in list(x.data.vertices)[::40]); assert df > 14, (m, lado, df); print(f"PASS {m} lado {lado}: {len(pin)} pinos no osso, quadro a {df:.0f} mm dele")
 
+# passos com instrumental: fio e fresa dentro do osso, cabo e braço fora dele, nos dois lados
+for l in "RL":
+    atlas.load_region("02_membro_inferior", side=l, layers=["L1"], catalog_root=raiz)
+    for m, n in (("cefalomedular_passo_2_fresar_canal", "femur"), ("tibia_passo_2_fio_e_fresa", "tibia")):
+        o = next(x for x in bpy.data.objects if x.name == f"bone.{n}.{l}"); ims = mat.montar(m, side=l); fre = next(x for x in ims if "fresa" in x.name); V = [fre.matrix_world @ v.co for v in fre.data.vertices]; V = V[::max(1, len(V) // 4000)]; zt = max((o.matrix_world @ v.co).z for v in o.data.vertices) - .05
+        dd = max(dist(o, p) for p in V if p.z < zt); assert dd < -1, (m, l, dd); a_ = min(v.z for v in V); mat.avancar([fre], fre_av := 120.0); assert min((fre.matrix_world @ v.co).z for v in fre.data.vertices) > a_ + .05; print(f"PASS {m} lado {l}: fresa no osso, a {-dd:.1f} mm ou mais da superfície, e recua ao animar")
+    for m, n in (("cefalomedular_passo_5_lamina", "femur"), ("cefalomedular_passo_6_bloqueio_distal", "femur"), ("tibia_passo_3_bloqueio_proximal", "tibia"), ("tibia_passo_4_martelo_fenestrado", "tibia")):
+        o = next(x for x in bpy.data.objects if x.name == f"bone.{n}.{l}"); ims = mat.montar(m, side=l); assert not any("parafuso_distal" in x.name for x in ims)
+        df = min(dist(o, x.matrix_world @ v.co) for x in ims if "guia" in x.name and "fio" not in x.name or "braco" in x.name for v in list(x.data.vertices)[::25] if (x.matrix_world @ v.co - o.matrix_world @ o.data.vertices[0].co).length > 0 and "composito" in x.data.materials[0].name); assert df > 15, (m, l, df); print(f"PASS {m} lado {l}: guia a {df:.0f} mm do osso")
+
 # ossos com canal: troca só na cena, fresagem e corte, nos dois lados
 def vol(o):
     import bmesh

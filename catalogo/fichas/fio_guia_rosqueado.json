@@ -6,6 +6,8 @@
  "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
+  "fio_guia_3p2x400",
+  "fio_guia_oliva_3p0x1000",
   "fio_guia_rosqueado_1p25x150",
   "fio_guia_rosqueado_1p6x150",
   "fio_guia_rosqueado_2p8x300"

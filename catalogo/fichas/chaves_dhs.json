@@ -1,0 +1,33 @@
+{
+ "id": "chaves_dhs",
+ "lote": 14,
+ "nome_pt": "Chave do parafuso deslizante e impactor de placa de DHS",
+ "familia_catalogo": "fresa_tripla_de_dhs",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "chave_dhs",
+  "impactor_placa_dhs"
+ ],
+ "medidas": [
+  {
+   "medida": "chave",
+   "valor": "cabo em T, que termina paralelo ao eixo do osso",
+   "status": "confirmada",
+   "fonte": "https://cdn.shopify.com/s/files/1/0108/0043/1167/files/DHS_ingles.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "impactor",
+   "valor": "assenta a placa sobre o parafuso",
+   "status": "confirmada",
+   "fonte": "https://cdn.shopify.com/s/files/1/0108/0043/1167/files/DHS_ingles.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos",
+   "valor": "230 e 190 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

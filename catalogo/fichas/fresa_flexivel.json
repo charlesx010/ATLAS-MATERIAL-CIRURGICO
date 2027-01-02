@@ -1,0 +1,52 @@
+{
+ "id": "fresa_flexivel",
+ "lote": 14,
+ "nome_pt": "Fresas flexíveis: 9, 10, 11 e 12 mm",
+ "familia_catalogo": "fresa_flexivel",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "fresa_flexivel_10p0",
+  "fresa_flexivel_11p0",
+  "fresa_flexivel_12p0",
+  "fresa_flexivel_9p0"
+ ],
+ "medidas": [
+  {
+   "medida": "comprimento com cabeça fixa",
+   "valor": "480 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2recon/resources/eu/EN-T2-Recon-R1.5-Op-Tech.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "diâmetros",
+   "valor": "6 a 18 mm, de 0,5 em 0,5",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2recon/resources/eu/EN-T2-Recon-R1.5-Op-Tech.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "haste",
+   "valor": "mola dupla, 6 ou 8 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2recon/resources/eu/EN-T2-Recon-R1.5-Op-Tech.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "altura da cabeça",
+   "valor": "21 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "número de lâminas",
+   "valor": "5",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cânula",
+   "valor": "3,4 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

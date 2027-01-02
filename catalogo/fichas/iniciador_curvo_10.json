@@ -1,0 +1,30 @@
+{
+ "id": "iniciador_curvo_10",
+ "lote": 14,
+ "nome_pt": "Iniciador curvo canulado de 10 mm",
+ "familia_catalogo": "iniciador_curvo",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "iniciador_curvo_10"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro e cabo",
+   "valor": "10 mm, cabo a 90 graus",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2recon/resources/eu/EN-T2-Recon-R1.5-Op-Tech.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "raio da curva",
+   "valor": "58 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cânula",
+   "valor": "3,5 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

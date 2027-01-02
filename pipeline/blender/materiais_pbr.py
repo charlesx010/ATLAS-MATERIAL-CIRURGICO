@@ -24,6 +24,7 @@ MATERIAIS = {
     "aluminio":       ("#B4B8BB", 1.0, 0.36, "jateado"),
     "aluminio_escuro":("#3A3F46", 1.0, 0.40, "jateado"),
     "fibra_carbono":  ("#1E2125", 0.0, 0.30, "carbono"),
+    "composito_preto": ("#25282C", 0.0, 0.46, "liso"),
     "silicone_preto": ("#17181A", 0.0, 0.50, "liso"),
 }
 

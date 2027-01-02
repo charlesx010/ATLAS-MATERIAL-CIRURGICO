@@ -93,7 +93,7 @@ for p_, d_ in _pv.D.items():
 ok(enc["_montagens"]["parafuso_iliossacral"][0]["margem_lateral_mm"] >= 2, "parafuso iliossacral perto da cortical")
 import hastes as _ha                                                   # lote 12: hastes dentro do osso, parafusos no furo, sem colisão
 LIM12 = {"haste_fibula_3p0x145": 1.2, "haste_ulna_3p6x230": 1.2}
-H12 = [(k, v) for k, v in enc["_montagens"].items() if v[0]["peca"] in _ha.D]; ok(len(H12) == 12, f"montagens com haste: {len(H12)}")
+H12 = [(k, v) for k, v in enc["_montagens"].items() if v[0]["peca"] in _ha.D and "_passo_" not in k]; ok(len(H12) == 12, f"montagens com haste: {len(H12)}")
 for p_ in _ha.D: ok(enc[p_][0]["folga_cortical_mm"] >= LIM12.get(p_, 2.4), f"{p_}: haste a {enc[p_][0]['folga_cortical_mm']} mm da superfície do osso"); ok(enc[p_][0]["osso_vizinho_mais_perto"][1] >= 1, f"{p_}: perto de outro osso {enc[p_][0]['osso_vizinho_mais_perto']}")
 for k_, v_ in H12:
     h_ = _ha.D[v_[0]["peca"]]; Mh = np.array(v_[0]["matriz_mm"])
@@ -117,6 +117,29 @@ for k_, v_ in X13.items():
         if i["local"] != "garra": continue
         M = np.array(i["matriz_mm"]); g_ = _ex.GARRAS[i["peca"].split("garra_")[1].rsplit("_", 1)[0]]; c_ = M[:3, :3] @ [g_["a"], 0, g_["h"]] + M[:3, 3]; y_ = M[:3, 1]
         bom = [n_ for n_, (o_, d_, L_, (a_, b_), dm_) in enumerate(eixos_) if abs(abs(d_ @ y_) - 1) < 3e-4 and np.linalg.norm(np.cross(c_ - o_, d_)) < .05 and abs(dm_ - 2 * g_["r"]) < .01 and a_ * L_ + 5 <= (c_ - o_) @ d_ <= b_ * L_ - 5]; ok(len(bom) == 1, f"{k_}: {i['peca']} não prende nada ({bom})")
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import kit_hastes as _kt, hastes as _ht, trimesh as _tm                  # lote 14: instrumento no eixo do furo da haste, camisas que cabem umas nas outras, fio e fresa curvados no canal
+sys.path.insert(0, os.path.join(RAIZ, "pipeline")); from curvar import curvar as _cv
+K14 = {k: v for k, v in enc["_montagens"].items() if "_passo_" in k}; ok(len(K14) == 14, f"passos: {len(K14)}"); _c = _kt._curta()
+for k_, v_ in K14.items():
+    for i in v_:
+        M = np.array(i["matriz_mm"]); p_ = i["peca"]; ok(p_ in ids["hi"] and p_ in ids["web"], f"{k_}: {p_} sem modelo"); ok(abs(np.linalg.det(M[:3, :3]) - 1) < 1e-3, f"{k_}: {p_} matriz não rígida")
+        if "longe_do_osso_mm" in i: ok(i["longe_do_osso_mm"] >= 20, f"{k_}: {p_} a {i['longe_do_osso_mm']} mm do osso")
+        if "ate_subcondral_mm" in i: ok(5 <= i["ate_subcondral_mm"] <= 13, f"{k_}: {p_} a {i['ate_subcondral_mm']} mm da superfície da cabeça")
+        if "passa_da_cortical_mm" in i and p_.startswith("broca"): ok(1 <= i["passa_da_cortical_mm"] <= 5, f"{k_}: broca passa {i['passa_da_cortical_mm']} mm")
+        if "trajeto" in i:
+            T_ = np.array(enc["_trajetos"][i["trajeto"]])[:, :3]; parte = "fresa" if "fresa" in p_ else "fio"; V = np.load(f"{RAIZ}/build/web/{p_}/{parte}.npz")["v"]; L_ = V[:, 2].max(); W = _cv(V, T_, i["avanco_mm"], L_); s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(T_, axis=0), axis=1))]; X_ = np.stack([np.interp(np.linspace(0, s_[-1], 800), s_, T_[:, j]) for j in range(3)], 1)
+            d_ = np.linalg.norm(W[V[:, 2] < i["avanco_mm"]][:, None] - X_[None], axis=-1).min(1); r_ = np.hypot(V[:, 0], V[:, 1]).max(); ok(d_.max() < r_ + .6, f"{k_}: {p_} sai {d_.max() - r_:.2f} mm do trajeto")
+            a_, b_ = _cv([[0, 0, z] for z in np.linspace(0, L_, 400)], T_, i["avanco_mm"], L_), L_; ok(abs(np.linalg.norm(np.diff(a_, axis=0), axis=1).sum() - b_) < .004 * b_, f"{k_}: {p_} muda de comprimento ao curvar")
+    eixo = None if k_.startswith("dhs") or k_[-1].isalpha() and not any(x in k_ for x in ("colo", "cortical", "lamina", "distal", "proximal")) else _c["distal"] if "distal" in k_ else _kt.eixo_tibial("estatico") if "proximal" in k_ else _c["lamina"]
+    if eixo:
+        T = np.array(v_[0]["matriz_mm"]); o_, d_ = T[:3, :3] @ eixo[0] + T[:3, 3], T[:3, :3] @ eixo[1]; f_ = np.load(f"{RAIZ}/build/hi/{v_[0]['peca']}/haste.npz"); m_ = _tm.Trimesh(f_["v"], f_["t"], process=False); ok(not len(m_.ray.intersects_location([eixo[0] + eixo[1] * 60], [-eixo[1]])[0]), f"{k_}: o furo da haste não está livre no eixo da mira")
+        for i in v_:
+            if i["peca"].split("_")[0] in ("camisa", "broca", "insersor") or i["peca"] == "fio_guia_3p2x400": M = np.array(i["matriz_mm"]); ok(np.linalg.norm(np.cross(M[:3, 3] - o_, d_)) < .05 and M[:3, 2] @ d_ > .99999, f"{k_}: {i['peca']} fora do eixo do furo")
+_r = lambda p, n, f: f(np.hypot(*np.load(f"{RAIZ}/build/hi/{p}/{n}.npz")["v"][:, :2].T))
+def _tubo(p, n): v = np.load(f"{RAIZ}/build/hi/{p}/{n}.npz")["v"]; c = v[(v[:, 2] > 20) & (v[:, 2] < v[:, 2].max() - 25)]; return np.hypot(c[:, 0], c[:, 1]) if len(c) else np.hypot(v[:, 0], v[:, 1])
+for fora, n1, dentro, n2 in (("camisa_entrada_20_17", "camisa", "broca_entrada_17", "broca"), ("camisa_lamina_16_11", "camisa", "camisa_lamina_11_3p2", "camisa"), ("camisa_lamina_16_11", "camisa", "broca_lamina_11", "broca"), ("camisa_bloqueio_11_8", "camisa", "camisa_bloqueio_8_4", "camisa"), ("camisa_bloqueio_8_4", "camisa", "broca_bloqueio_4p0x300", "broca"), ("camisa_lamina_11_3p2", "camisa", "fio_guia_3p2x400", "fio")):
+    v = np.load(f"{RAIZ}/build/hi/{dentro}/{n2}.npz")["v"]; v = v[v[:, 2] < 90]; a_, b_ = _r(fora, n1, np.min), np.hypot(v[:, 0], v[:, 1]).max(); ok(0 < a_ - b_ < .35, f"{dentro} em {fora}: folga {a_ - b_:.2f} mm")
 DIAM = lambda p: float(re.search(r"_(\d+(?:p\d+)?)(?:_r\w*?)?x\d+$", p)[1].replace("p", "."))
 PONTA = {"placa_medial_na_escapula": 3.3}                              # a borda do atlas é mais fina que o menor parafuso (8 mm)
 for nome, (fm, mg) in L4.items():

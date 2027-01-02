@@ -181,17 +181,17 @@ alicate_de_cortar_fio;Alicate de cortar fio;wire cutter;instrumental;perfuracao_
 torcedor_de_fio;Torcedor de fio;wire twister;instrumental;perfuracao_e_fixacao;geral;alicate e manual;aço;B;6;planejado
 tensionador_de_cabo;Tensionador de cabo;cable tensioner;instrumental;perfuracao_e_fixacao;fêmur;com trava;aço;C;6;planejado
 tensionador_articulado_de_placa;Tensionador articulado de placa;articulated tension device;instrumental;perfuracao_e_fixacao;diáfises;4,5 mm;aço;C;6;planejado
-iniciador_curvo;Iniciador curvo;curved awl;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;canulado;aço;A;6;planejado
-fio_guia_com_oliva_para_haste;Fio guia com oliva para haste;ball-tip reaming rod;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;2,5-3,0 mm x 950 mm;aço;A;6;planejado
-fresa_flexivel;Fresa flexível;flexible reamer;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;8-18 mm;aço, nitinol;C;6;planejado
-fresa_proximal_trocanterica;Fresa proximal trocantérica;trochanteric reamer;instrumental;kits_de_haste_e_quadril;fêmur;15-17 mm;aço;B;6;planejado
-guia_de_insercao_cefalomedular;Guia de inserção cefalomedular;cephalomedullary aiming arm;instrumental;kits_de_haste_e_quadril;fêmur proximal;125, 130, 135 graus;alumínio, carbono, peek;C;6;planejado
-guia_de_insercao_tibial_e_femoral;Guia de inserção tibial e femoral;nail insertion handle;instrumental;kits_de_haste_e_quadril;tíbia, fêmur;com braço proximal;alumínio, carbono;C;6;planejado
-camisas_e_trocarte;Camisas e trocarte;protection sleeves and trocar;instrumental;kits_de_haste_e_quadril;geral;conjunto triplo;aço;B;6;planejado
-guia_angulado_de_dhs;Guia angulado de DHS;DHS angle guide;instrumental;kits_de_haste_e_quadril;fêmur proximal;130-150 graus;aço;B;6;planejado
-fresa_tripla_de_dhs;Fresa tripla de DHS;DHS triple reamer;instrumental;kits_de_haste_e_quadril;fêmur proximal;regulável;aço;B;6;planejado
-impactor_de_lamina_helicoidal;Impactor de lâmina helicoidal;helical blade impactor;instrumental;kits_de_haste_e_quadril;fêmur proximal;com trava;aço;B;6;planejado
-martelo_deslizante;Martelo deslizante;slide hammer;instrumental;kits_de_haste_e_quadril;geral;extração de haste;aço;B;6;planejado
+iniciador_curvo;Iniciador curvo;curved awl;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;canulado;aço;A;6;em_aprovacao
+fio_guia_com_oliva_para_haste;Fio guia com oliva para haste;ball-tip reaming rod;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;2,5-3,0 mm x 950 mm;aço;A;6;em_aprovacao
+fresa_flexivel;Fresa flexível;flexible reamer;instrumental;kits_de_haste_e_quadril;fêmur, tíbia;8-18 mm;aço, nitinol;C;6;em_aprovacao
+fresa_proximal_trocanterica;Fresa proximal trocantérica;trochanteric reamer;instrumental;kits_de_haste_e_quadril;fêmur;15-17 mm;aço;B;6;em_aprovacao
+guia_de_insercao_cefalomedular;Guia de inserção cefalomedular;cephalomedullary aiming arm;instrumental;kits_de_haste_e_quadril;fêmur proximal;125, 130, 135 graus;alumínio, carbono, peek;C;6;em_aprovacao
+guia_de_insercao_tibial_e_femoral;Guia de inserção tibial e femoral;nail insertion handle;instrumental;kits_de_haste_e_quadril;tíbia, fêmur;com braço proximal;alumínio, carbono;C;6;em_aprovacao
+camisas_e_trocarte;Camisas e trocarte;protection sleeves and trocar;instrumental;kits_de_haste_e_quadril;geral;conjunto triplo;aço;B;6;em_aprovacao
+guia_angulado_de_dhs;Guia angulado de DHS;DHS angle guide;instrumental;kits_de_haste_e_quadril;fêmur proximal;130-150 graus;aço;B;6;em_aprovacao
+fresa_tripla_de_dhs;Fresa tripla de DHS;DHS triple reamer;instrumental;kits_de_haste_e_quadril;fêmur proximal;regulável;aço;B;6;em_aprovacao
+impactor_de_lamina_helicoidal;Impactor de lâmina helicoidal;helical blade impactor;instrumental;kits_de_haste_e_quadril;fêmur proximal;com trava;aço;B;6;em_aprovacao
+martelo_deslizante;Martelo deslizante;slide hammer;instrumental;kits_de_haste_e_quadril;geral;extração de haste;aço;B;6;em_aprovacao
 haste_femoral_nao_cimentada;Haste femoral não cimentada;cementless femoral stem;artroplastia;quadril;quadril;cônica, metafisária, colo padrão e lateralizado;titânio poroso;C;7;planejado
 haste_femoral_cimentada;Haste femoral cimentada;cemented femoral stem;artroplastia;quadril;quadril;polida cônica, com colar;aço, cromo-cobalto;B;7;planejado
 haste_femoral_de_revisao;Haste femoral de revisão;revision femoral stem;artroplastia;quadril;quadril;modular estriada, longa;titânio;C;7;planejado

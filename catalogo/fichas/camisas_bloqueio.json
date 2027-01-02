@@ -1,0 +1,48 @@
+{
+ "id": "camisas_bloqueio",
+ "lote": 14,
+ "nome_pt": "Camisas de bloqueio 11/8 e 8/4, trocarte e broca 4,0",
+ "familia_catalogo": "camisas_e_trocarte",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "broca_bloqueio_4p0x300",
+  "camisa_bloqueio_11_8",
+  "camisa_bloqueio_8_4",
+  "trocarte_bloqueio_4p0"
+ ],
+ "medidas": [
+  {
+   "medida": "camisas",
+   "valor": "11/8 e 8/4 mm, verdes",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "trocarte e broca",
+   "valor": "4,0 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "ponta da broca",
+   "valor": "passa 2 a 4 mm da segunda cortical",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "uso na tíbia",
+   "valor": "mesmo conjunto",
+   "status": "decisao_de_desenho",
+   "observacao": "a fonte da haste tibial usa broca de 4,2"
+  },
+  {
+   "medida": "comprimentos",
+   "valor": "160, 174, 188 e 300 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

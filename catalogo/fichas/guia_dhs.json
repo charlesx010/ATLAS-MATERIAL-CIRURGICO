@@ -1,0 +1,32 @@
+{
+ "id": "guia_dhs",
+ "lote": 14,
+ "nome_pt": "Guia angulado de DHS 135 graus",
+ "familia_catalogo": "guia_angulado_de_dhs",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "guia_angulado_dhs_135"
+ ],
+ "medidas": [
+  {
+   "medida": "uso",
+   "valor": "apoiado no eixo da diáfise, guia o fio até 5 mm da articulação",
+   "status": "confirmada",
+   "fonte": "https://cdn.shopify.com/s/files/1/0108/0043/1167/files/DHS_ingles.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "ângulo",
+   "valor": "o mesmo da placa",
+   "status": "confirmada",
+   "fonte": "https://cdn.shopify.com/s/files/1/0108/0043/1167/files/DHS_ingles.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "dimensões",
+   "valor": "pé de 62 x 16 mm, tubo de 46",
+   "status": "a_confirmar"
+  }
+ ]
+}

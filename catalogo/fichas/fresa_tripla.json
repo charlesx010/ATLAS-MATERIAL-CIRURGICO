@@ -1,0 +1,31 @@
+{
+ "id": "fresa_tripla",
+ "lote": 14,
+ "nome_pt": "Fresa tripla de DHS",
+ "familia_catalogo": "fresa_tripla_de_dhs",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "fresa_tripla_dhs"
+ ],
+ "medidas": [
+  {
+   "medida": "uso",
+   "valor": "fura o parafuso e o barril em um passo, no comprimento do parafuso",
+   "status": "confirmada",
+   "fonte": "https://cdn.shopify.com/s/files/1/0108/0043/1167/files/DHS_ingles.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "diâmetros",
+   "valor": "8,0, 12,7 e 16,6 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "seguem a haste do parafuso e o barril da placa aprovados"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "250 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

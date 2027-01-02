@@ -1,0 +1,46 @@
+{
+ "id": "guia_cefalomedular",
+ "lote": 14,
+ "nome_pt": "Guia de inserção cefalomedular com braço de mira de 130 graus e parafuso de conexão",
+ "familia_catalogo": "guia_de_insercao_cefalomedular",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "braco_mira_130",
+  "guia_insercao_cefalomedular",
+  "parafuso_conexao_cefalomedular"
+ ],
+ "medidas": [
+  {
+   "medida": "braço de mira",
+   "valor": "130 graus; existem 125 e 135",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "material do braço",
+   "valor": "polímero com fibra de carbono",
+   "status": "confirmada",
+   "fonte": "https://www.aofoundation.org/approved/approvedsolutionsfolder/2004/proximal-femur-nail-antirotation-pfna",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "forma",
+   "valor": "própria",
+   "status": "decisao_de_desenho",
+   "observacao": "genérica, sem copiar a da fonte"
+  },
+  {
+   "medida": "distância do braço ao eixo da haste",
+   "valor": "126 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "furos do braço",
+   "valor": "lâmina e bloqueio estático",
+   "status": "decisao_de_desenho",
+   "observacao": "só a haste curta bloqueia pelo braço"
+  }
+ ]
+}

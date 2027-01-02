@@ -1,0 +1,31 @@
+{
+ "id": "insersor_lamina",
+ "lote": 14,
+ "nome_pt": "Insersor da lâmina helicoidal",
+ "familia_catalogo": "impactor_de_lamina_helicoidal",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "insersor_lamina"
+ ],
+ "medidas": [
+  {
+   "medida": "uso",
+   "valor": "sobre o fio de 3,2, pela camisa, com martelo leve",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "encaixe",
+   "valor": "sextavado",
+   "status": "decisao_de_desenho",
+   "observacao": "a fonte usa engate com trava"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "330 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

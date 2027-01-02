@@ -1,0 +1,49 @@
+{
+ "id": "camisas_lamina",
+ "lote": 14,
+ "nome_pt": "Camisas da lâmina 16/11 e 11/3,2, trocarte e broca canulada 11",
+ "familia_catalogo": "camisas_e_trocarte",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "broca_lamina_11",
+  "camisa_lamina_11_3p2",
+  "camisa_lamina_16_11",
+  "trocarte_lamina_3p2"
+ ],
+ "medidas": [
+  {
+   "medida": "camisa externa",
+   "valor": "16/11 mm, dourada",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "camisa interna",
+   "valor": "11/3,2 mm, dourada",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "trocarte",
+   "valor": "3,2 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "broca canulada",
+   "valor": "11 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/PFNA-Proximal_Femoral_Nailing-A_System.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos",
+   "valor": "178, 194, 208 e 290 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

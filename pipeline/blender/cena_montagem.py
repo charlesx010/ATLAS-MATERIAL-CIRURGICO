@@ -87,6 +87,20 @@ LOTE_04 = {
     "h_troc": (["femur"], "haste_femoral_trocanterica_no_femur", (0.1, -1, 0.05), 0.01),
     "h_recon": (["femur", "hip_bone"], "haste_femoral_em_modo_reconstrucao", (0.1, -1, 0.05), 0.01),
     "h_piri": (["femur"], "haste_femoral_piriforme_no_femur", (0.1, -1, 0.05), 0.01),
+    "k_c1": (["femur"], "cefalomedular_passo_1_abrir_entrada", (-0.25, -1, 0.12), 0.0),
+    "k_c2": (["femur"], "cefalomedular_passo_2_fresar_canal", (-0.1, -1, 0.05), 0.0),
+    "k_c3": (["femur"], "cefalomedular_passo_3_fio_no_colo", (-0.3, -1, 0.15), 0.0),
+    "k_c4": (["femur"], "cefalomedular_passo_4_abrir_cortical", (-0.3, -1, 0.15), 0.0),
+    "k_c5": (["femur"], "cefalomedular_passo_5_lamina", (-0.3, -1, 0.15), 0.0),
+    "k_c6": (["femur"], "cefalomedular_passo_6_bloqueio_distal", (-0.3, -1, 0.15), 0.0),
+    "k_t1": (["tibia", "fibula"], "tibia_passo_1_iniciador", (0.8, -1, 0.15), 0.0),
+    "k_t2": (["tibia", "fibula"], "tibia_passo_2_fio_e_fresa", (0.1, -1, 0.05), 0.0),
+    "k_t3": (["tibia", "fibula"], "tibia_passo_3_bloqueio_proximal", (0.55, -1, 0.25), 0.0),
+    "k_t4": (["tibia", "fibula"], "tibia_passo_4_martelo_fenestrado", (0.9, -1, 0.15), 0.0),
+    "k_d1": (["femur"], "dhs_passo_1_guia_angulado", (-0.45, -1, 0.12), 0.0),
+    "k_d2": (["femur"], "dhs_passo_2_fresa_tripla", (-0.35, -1, 0.1), 0.0),
+    "k_d3": (["femur"], "dhs_passo_3_parafuso", (-0.35, -1, 0.1), 0.0),
+    "k_d4": (["femur"], "dhs_passo_4_impactar_placa", (-0.6, -1, 0.15), 0.0),
     "h_cefa": (["femur", "hip_bone"], "haste_cefalomedular_longa_no_femur", (0.1, -1, 0.05), 0.01),
     "h_cefa_lat": (["femur"], "haste_cefalomedular_longa_no_femur", (-1, -0.1, 0.05), 0.01),
     "h_retro": (["femur", "tibia", "patella"], "haste_retrograda_no_femur", (0.1, -1, 0.05), 0.01),
@@ -186,6 +200,12 @@ def main():
     elif q == "patela": d = (-.16, -1, .12)
     elif q == "sindesmose": d = (-.75, -.9, .12); P += [p + Vector((0, 0, s)) for p in P for s in (-.035, .035)]
     else: P += [Vector((.025, 0, .028)), Vector((-.06, 0, 0))]; d = (-.22, -1, .08)
+    if q.startswith("k_"):                                                # passos: o enquadramento ignora a sobra longa de fio guia
+        z0 = min(min((o.matrix_world @ Vector(c)).z for c in o.bound_box) for o in ims if "fio_guia" not in o.name); P = [o.matrix_world @ Vector(c) for o in ims if "fio_guia" not in o.name and "fio_kirsch" not in o.name for c in o.bound_box]
+        if q == "k_c2": P = [p for p in P if p.z < .1] + [Vector((-.05, 0, .12)), Vector((0, 0, -.4))]
+        if q == "k_t2": P = [p for p in P if p.z < -.34] + [Vector((0, 0, -.33)), Vector((.02, 0, -.79))]
+        if q in ("k_c1", "k_c3", "k_c4", "k_c5", "k_d1", "k_d2", "k_d3", "k_d4"): P += [Vector((.03, 0, .03)), Vector((-.03, 0, -.16))]
+        if q in ("k_t1", "k_t3", "k_t4"): P += [Vector((.03, 0, -.52))]
     c = sum(P, Vector()) / len(P); T = max((p - c).length for p in P)
     estudio.enquadrar(P, d, 1.14)
     V = Vector(d).normalized(); lado = V.cross(Vector((0, 0, 1))).normalized()
