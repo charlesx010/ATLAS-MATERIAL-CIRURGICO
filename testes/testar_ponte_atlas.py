@@ -144,6 +144,26 @@ for reg, lado, lista in [(r, l, x) for r, x in (("02_membro_inferior", (("haste_
         o = next(x for x in bpy.data.objects if x.name == f"bone.{n}.{lado}"); ims = [x for x in mat.montar(m, side=lado) if x.type == "MESH"]; h = ims[0]; t = h.matrix_world.translation
         P = [h.matrix_world @ v.co for v in list(h.data.vertices)[::23]]; P = [p for p in P if (p - t).length * 1000 > entra]; f = max(dist(o, p) for p in P); assert f < 0, (m, lado, f); print(f"PASS {m} lado {lado}: {len(P)} pontos da haste dentro do osso, o mais raso a {-f:.1f} mm")
 
+# fixadores: pinos dentro do osso e quadro fora dele, nos dois lados (a pelve usa o lado oposto do contexto e fica no teste de geometria)
+for reg, lado, lista in [(r, l, x) for r, x in (("02_membro_inferior", (("fixador_uniplanar_na_tibia", "tibia"), ("fixador_modular_na_tibia", "tibia"), ("fixador_com_pinca_multipino_na_tibia", "tibia"), ("fixador_no_femur", "femur"), ("fixador_de_joelho_em_ponte", "femur tibia"), ("fixador_de_tornozelo_em_delta", "tibia calcaneus first_metatarsal"))), ("01_membro_superior", (("fixador_de_punho_em_ponte", "radius second_metacarpal"),))) for l in "RL"]:
+    atlas.load_region(reg, side=lado, layers=["L1"], catalog_root=raiz)
+    for m, ns in lista:
+        oss = [next(x for x in bpy.data.objects if x.name == f"bone.{n}.{lado}") for n in ns.split()]; ims = [x for x in mat.montar(m, side=lado) if x.type == "MESH"]; pin = [x for x in ims if "pino_schanz" in x.name or "pino_transf" in x.name]; fora = [x for x in ims if "garra" in x.name or "barra" in x.name or "pinca" in x.name]
+        dp = [min(dist(o, x.matrix_world @ v.co) for o in oss for v in list(x.data.vertices)[::7]) for x in pin]; assert pin and max(dp) < -1, (m, lado, dp)
+        df = min(dist(o, x.matrix_world @ v.co) for o in oss for x in fora for v in list(x.data.vertices)[::40]); assert df > 14, (m, lado, df); print(f"PASS {m} lado {lado}: {len(pin)} pinos no osso, quadro a {df:.0f} mm dele")
+
+# ossos com canal: troca só na cena, fresagem e corte, nos dois lados
+def vol(o):
+    import bmesh
+    b = bmesh.new(); b.from_object(o, bpy.context.evaluated_depsgraph_get()); b.transform(o.matrix_world); v = abs(b.calc_volume(signed=True)); b.free(); return v * 1e6
+for reg, lado, lista in [(r, l, x) for r, x in (("02_membro_inferior", (("femur", "haste_cefalomedular_longa_no_femur"), ("tibia", "haste_na_tibia"))), ("01_membro_superior", (("humerus", "haste_umeral_longa_no_umero"),))) for l in "RL"]:
+    atlas.load_region(reg, side=lado, layers=["L1"], catalog_root=raiz)
+    for n, m in lista:
+        o = next(x for x in bpy.data.objects if x.name == f"bone.{n}.{lado}"); ps = mat.osso_com_canal(n, side=lado); c = next(x for x in ps if x["parte"] == "cortical"); assert o.hide_render and len(ps) == 2
+        bb = lambda q: [f(getattr(q.matrix_world @ Vector(v), e) for v in q.bound_box) for e in "xyz" for f in (min, max)]; df = max(abs(a - b) for a, b in zip(bb(o), bb(c))) * 1000; assert df < .1, (n, lado, df)
+        v0 = [vol(x) for x in ps]; T = mat._encaixes()["_trajetos"][m]; mat.fresar(ps, m, side=lado); bpy.context.view_layer.update(); v1 = [vol(x) for x in ps]; mat.abrir(ps, [[(-1 if lado == "L" else 1) * p[0], *p[1:]] for p in T[3:]]); bpy.context.view_layer.update(); v2 = [vol(x) for x in ps]
+        assert all(a > b > c_ > 0 for a, b, c_ in zip(v0, v1, v2)) and .2 < sum(v2) / sum(v1) < .8, (n, lado, v0, v1, v2); print(f"PASS osso com canal {n} lado {lado}: cortical {v0[0]:.0f} cm3, esponjoso {v0[1]:.0f}; fresado {v1[0]:.0f} e {v1[1]:.0f}; aberto {v2[0]:.0f} e {v2[1]:.0f}")
+
 # função original do atlas apontando para a nossa biblioteca
 for pid in mat.listar():
     obs = atlas.load_implant(pid, cache_dir=R + "/modelos/hi")

@@ -104,6 +104,19 @@ for k_, v_ in H12:
         ok(float(d_ @ M[:3, 2]) > .9999 and min(f_) < (.05 if len(a_) == 1 else 6), f"{k_}: {i['peca']} fora do furo {f_}")
         ok(i["osso_vizinho_mm"] >= .8, f"{k_}: {i['peca']} perto de outro osso"); ok(i["outro_parafuso_mm"] >= .7, f"{k_}: {i['peca']} toca outro parafuso ({i['outro_parafuso_mm']})"); ok(i["passa_da_cortical_mm"] <= 6 or k_ == "haste_na_fibula", f"{k_}: {i['peca']} passa {i['passa_da_cortical_mm']} mm da cortical")
         if "reconstrucao" in i["peca"] or "lamina" in i["peca"]: ok(-12.5 <= i["passa_da_cortical_mm"] <= -6, f"{k_}: ponta de {i['peca']} na cabeça")
+import externo as _ex                            # lote 13: conectores abraçam pinos e barras de verdade
+X13 = {k: v for k, v in enc["_montagens"].items() if k.startswith("fixador_")}; ok(len(X13) == 9, f"fixadores: {len(X13)}")
+for k_, v_ in X13.items():
+    ok(v_[0]["quadro_ao_osso_mm"] >= 15, f"{k_}: quadro a {v_[0]['quadro_ao_osso_mm']} mm do osso"); eixos_ = []
+    for i in v_:
+        M = np.array(i["matriz_mm"]); p_, l_ = i["peca"], i["local"]; ok(p_ in ids["hi"] and p_ in ids["web"], f"{k_}: {p_} sem modelo"); ok(abs(np.linalg.det(M[:3, :3]) - 1) < 1e-3, f"{k_}: {p_} matriz não rígida")
+        if l_ in ("pino", "barra"): eixos_.append((M[:3, 3], M[:3, 2], float(p_.split("x")[-1]), (-1, 0) if l_ == "pino" else (-.5, .5), _ex.PINOS[p_.rsplit("x", 1)[0]]["d"] if "schanz" in p_ else 5.0 if l_ == "pino" else float(p_.split("_")[-1].split("x")[0])))
+        if l_ == "pinca": a_ = np.radians(_ex.POSTE["ang"]); eixos_ += [(M[:3, :3] @ [0, s_ * _ex.POSTE["y"], _ex.POSTE["z"]] + M[:3, 3], M[:3, :3] @ [0, s_ * np.cos(a_), np.sin(a_)], _ex.POSTE["comp"], (0, 1), 11.0) for s_ in (1, -1)]
+        if l_ == "pino": ok(i["dentro_mm"] >= 9.5, f"{k_}: {p_} só {i['dentro_mm']} mm no osso"); ok(i.get("passa_da_cortical_mm", 0) <= 2.5, f"{k_}: {p_} passa demais")
+    for i in v_:
+        if i["local"] != "garra": continue
+        M = np.array(i["matriz_mm"]); g_ = _ex.GARRAS[i["peca"].split("garra_")[1].rsplit("_", 1)[0]]; c_ = M[:3, :3] @ [g_["a"], 0, g_["h"]] + M[:3, 3]; y_ = M[:3, 1]
+        bom = [n_ for n_, (o_, d_, L_, (a_, b_), dm_) in enumerate(eixos_) if abs(abs(d_ @ y_) - 1) < 3e-4 and np.linalg.norm(np.cross(c_ - o_, d_)) < .05 and abs(dm_ - 2 * g_["r"]) < .01 and a_ * L_ + 5 <= (c_ - o_) @ d_ <= b_ * L_ - 5]; ok(len(bom) == 1, f"{k_}: {i['peca']} não prende nada ({bom})")
 DIAM = lambda p: float(re.search(r"_(\d+(?:p\d+)?)(?:_r\w*?)?x\d+$", p)[1].replace("p", "."))
 PONTA = {"placa_medial_na_escapula": 3.3}                              # a borda do atlas é mais fina que o menor parafuso (8 mm)
 for nome, (fm, mg) in L4.items():

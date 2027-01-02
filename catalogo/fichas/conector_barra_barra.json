@@ -1,0 +1,39 @@
+{
+ "id": "conector_barra_barra",
+ "lote": 13,
+ "nome_pt": "Conectores barra-barra: grande, médio e pequeno",
+ "familia_catalogo": "conector_barra_barra",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "conector_barra_barra_grande",
+  "conector_barra_barra_medio",
+  "conector_barra_barra_pequeno",
+  "garra_barra_11_parafuso",
+  "garra_barra_11_porca",
+  "garra_barra_5_parafuso",
+  "garra_barra_5_porca",
+  "garra_barra_8_parafuso",
+  "garra_barra_8_porca"
+ ],
+ "medidas": [
+  {
+   "medida": "encaixe",
+   "valor": "barras de 5, 8 ou 11 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "desenho",
+   "valor": "próprio, duas garras dentadas",
+   "status": "decisao_de_desenho",
+   "observacao": "genérico, sem copiar o da fonte"
+  },
+  {
+   "medida": "dimensões externas",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

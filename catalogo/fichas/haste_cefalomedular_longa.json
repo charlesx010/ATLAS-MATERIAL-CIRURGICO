@@ -3,7 +3,7 @@
  "lote": 12,
  "nome_pt": "Haste cefalomedular longa 10 x 380, tipo PFNA",
  "familia_catalogo": "haste_cefalomedular_longa",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "haste_cefalomedular_longa_10x380",

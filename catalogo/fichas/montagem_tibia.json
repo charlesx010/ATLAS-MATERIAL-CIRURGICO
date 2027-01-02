@@ -1,0 +1,42 @@
+{
+ "id": "montagem_tibia",
+ "lote": 13,
+ "nome_pt": "Fixadores de tíbia: uniplanar, modular e com pinça multipino",
+ "familia_catalogo": "montagem_de_tibia_uniplanar",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "barra_carbono_11x150",
+  "barra_carbono_11x250",
+  "barra_carbono_11x300",
+  "pino_schanz_5p0x150"
+ ],
+ "medidas": [
+  {
+   "medida": "quadro bilateral na fonte",
+   "valor": "2 pinças, 4 postes, 4 conectores, 4 pinos 5 x 150, 2 barras",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "face dos pinos",
+   "valor": "medial da tíbia",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "barras da montagem com pinça",
+   "valor": "250 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "a fonte usa 300"
+  },
+  {
+   "medida": "conectores",
+   "valor": "duas garras por conector",
+   "status": "decisao_de_desenho",
+   "observacao": "giram no mesmo parafuso; o ângulo é calculado"
+  }
+ ]
+}

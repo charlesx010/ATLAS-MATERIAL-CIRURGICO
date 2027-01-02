@@ -1,0 +1,61 @@
+{
+ "id": "pino_schanz",
+ "lote": 13,
+ "nome_pt": "Pinos de Schanz autoperfurantes: 3,0, 4,0, 5,0, 6,0 e híbrido 3,0/5,0",
+ "familia_catalogo": "pino_de_schanz",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "pino_schanz_3p0x100",
+  "pino_schanz_3p0x80",
+  "pino_schanz_4p0x100",
+  "pino_schanz_4p0x120",
+  "pino_schanz_5p0x150",
+  "pino_schanz_5p0x180",
+  "pino_schanz_5p0x200",
+  "pino_schanz_6p0x150",
+  "pino_schanz_6p0x180",
+  "pino_schanz_6p0x200",
+  "pino_schanz_hibrido_3p0_5p0x120"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro da rosca",
+   "valor": "3, 4, 5 e 6 mm; híbrido de 3 com haste de 5",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos de 5 mm",
+   "valor": "150, 180 e 200 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "híbrido",
+   "valor": "120 mm com 20 de rosca",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "broca",
+   "valor": "2,2 para pino de 3; 3,2 ou 3,5 para 4; 4,0 ou 4,5 para 5; 4,5 ou 5,0 para 6",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "rosca dos pinos de 5 e 6",
+   "valor": "50 e 60 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimentos de 3 e 4 mm",
+   "valor": "80 a 120 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

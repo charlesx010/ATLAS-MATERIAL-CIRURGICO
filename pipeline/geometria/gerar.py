@@ -9,7 +9,7 @@ RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 def main():
     qual = sys.argv[1] if len(sys.argv) > 1 else "hi"
-    import anatomicas, cotovelo, femur, fios, hastes, joelho, mao, ombro, parafusos, pe, pelve, placas
+    import anatomicas, cotovelo, externo, femur, fios, hastes, joelho, mao, ombro, parafusos, pe, pelve, placas
     alvo = sys.argv[2:]
     if alvo == ["lote_01"]: alvo = parafusos.ids_lote()
     if alvo == ["lote_02"]: alvo = fios.ids_lote()
@@ -20,10 +20,11 @@ def main():
     if alvo == ["lote_09"]: alvo = joelho.ids_lote()
     if alvo == ["lote_10"]: alvo = pe.ids_lote()
     if alvo == ["lote_11"]: alvo = pelve.ids_lote()
+    if alvo == ["lote_13"]: alvo = externo.ids_lote()
     if alvo == ["lote_12"]: alvo = hastes.ids_lote()
     if alvo == ["lote_07"]: alvo = mao.ids_lote()
     if alvo == ["lote_05"]: alvo = ombro.ids_lote()
-    for pid in (alvo or list(dict.fromkeys([*PECAS, *parafusos.ids_lote(), *fios.ids_lote(), *placas.ids_lote(), *anatomicas.ids_lote(), *ombro.ids_lote(), *cotovelo.ids_lote(), *mao.ids_lote(), *femur.ids_lote(), *joelho.ids_lote(), *pe.ids_lote(), *pelve.ids_lote(), *hastes.ids_lote()]))):
+    for pid in (alvo or list(dict.fromkeys([*PECAS, *parafusos.ids_lote(), *fios.ids_lote(), *placas.ids_lote(), *anatomicas.ids_lote(), *ombro.ids_lote(), *cotovelo.ids_lote(), *mao.ids_lote(), *femur.ids_lote(), *joelho.ids_lote(), *pe.ids_lote(), *pelve.ids_lote(), *hastes.ids_lote(), *externo.ids_lote()]))):
         t = time.time()
         f = obter(pid)
         out = os.path.join(RAIZ, "build", qual, pid)

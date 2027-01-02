@@ -3,7 +3,7 @@
  "lote": 12,
  "nome_pt": "Haste de fíbula 3,0 x 145",
  "familia_catalogo": "haste_de_fibula",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "haste_fibula_3p0x145"

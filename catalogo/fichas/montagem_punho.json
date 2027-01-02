@@ -1,0 +1,41 @@
+{
+ "id": "montagem_punho",
+ "lote": 13,
+ "nome_pt": "Fixador de punho em ponte",
+ "familia_catalogo": "fixador_de_punho",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "barra_carbono_5x250",
+  "conector_pino_barra_pequeno",
+  "pino_schanz_3p0x100"
+ ],
+ "medidas": [
+  {
+   "medida": "pinos",
+   "valor": "dois no rádio e dois no segundo metacarpo, 30 a 40 graus do plano sagital",
+   "status": "confirmada",
+   "fonte": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-forearm/complete-multifragmentary-fracture-of-the-radius/joint-spanning-external-fixation-temporary-or-definitive",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "pino de 3 mm",
+   "valor": "rádio e metacarpo",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "barras",
+   "valor": "5 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "a AO usa 4 mm; a fonte do pino aceita 5"
+  },
+  {
+   "medida": "conectores",
+   "valor": "duas garras por conector",
+   "status": "decisao_de_desenho",
+   "observacao": "giram no mesmo parafuso; o ângulo é calculado"
+  }
+ ]
+}

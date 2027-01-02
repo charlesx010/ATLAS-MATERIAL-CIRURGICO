@@ -1,0 +1,41 @@
+{
+ "id": "montagem_joelho",
+ "lote": 13,
+ "nome_pt": "Fixador de joelho em ponte",
+ "familia_catalogo": "montagem_de_joelho_em_ponte",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "barra_carbono_11x250",
+  "barra_carbono_11x300",
+  "pino_schanz_5p0x200"
+ ],
+ "medidas": [
+  {
+   "medida": "pinos",
+   "valor": "anterolateral no fêmur e anteromedial na tíbia",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "quadro na fonte",
+   "valor": "4 pinos, 4 conectores pino-barra, 4 barra-barra",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "barras no modelo",
+   "valor": "2 x 250 e 2 x 300 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "ajustadas ao atlas"
+  },
+  {
+   "medida": "conectores",
+   "valor": "duas garras por conector",
+   "status": "decisao_de_desenho",
+   "observacao": "giram no mesmo parafuso; o ângulo é calculado"
+  }
+ ]
+}

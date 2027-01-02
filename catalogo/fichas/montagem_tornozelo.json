@@ -1,0 +1,43 @@
+{
+ "id": "montagem_tornozelo",
+ "lote": 13,
+ "nome_pt": "Fixador de tornozelo em delta",
+ "familia_catalogo": "montagem_de_tornozelo_em_delta",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "barra_carbono_11x200",
+  "barra_carbono_11x350",
+  "pinca_multipino_5f",
+  "pino_schanz_hibrido_3p0_5p0x120",
+  "pino_transfixante_calcaneo_5p0x300"
+ ],
+ "medidas": [
+  {
+   "medida": "quadro",
+   "valor": "pinça com postes de 30 graus, pino transfixante no calcâneo, 2 barras de 350",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "pino do pé",
+   "valor": "híbrido 3/5 de 120 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "barra do pé",
+   "valor": "200 mm, sem a semicircular",
+   "status": "decisao_de_desenho",
+   "observacao": "a fonte usa a semicircular como apoio"
+  },
+  {
+   "medida": "conectores",
+   "valor": "duas garras por conector",
+   "status": "decisao_de_desenho",
+   "observacao": "giram no mesmo parafuso; o ângulo é calculado"
+  }
+ ]
+}

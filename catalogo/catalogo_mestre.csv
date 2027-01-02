@@ -90,28 +90,28 @@ placa_de_halux_valgo_e_artrodese_mtf;Placa de hálux valgo e artrodese MTF;MTP f
 placa_de_crescimento_guiado_oito;Placa de crescimento guiado (oito);guided growth plate;trauma;placas_pelve_membro_inferior;joelho pediátrico;12 e 16 mm;titânio;A;4;aprovado
 placa_de_osteotomia_pediatrica_de_quadril;Placa de osteotomia pediátrica de quadril;paediatric hip plate;trauma;placas_pelve_membro_inferior;quadril pediátrico;100-150 graus;aço;B;4;planejado
 haste_cefalomedular_curta;Haste cefalomedular curta;short cephalomedullary nail;trauma;hastes;fêmur proximal;"170-240 mm; lâmina, 1 ou 2 parafusos";titânio;C;5;aprovado
-haste_cefalomedular_longa;Haste cefalomedular longa;long cephalomedullary nail;trauma;hastes;fêmur;300-480 mm, D/E;titânio;C;5;em_aprovacao
-haste_femoral_anterograda;Haste femoral anterógrada;antegrade femoral nail;trauma;hastes;fêmur;piriforme e trocantérica, 9-15 mm;titânio, aço;C;5;em_aprovacao
-haste_femoral_retrograda;Haste femoral retrógrada;retrograde femoral nail;trauma;hastes;fêmur distal;160-440 mm;titânio;C;5;em_aprovacao
-haste_tibial;Haste tibial;tibial nail;trauma;hastes;tíbia;8-13 mm, 240-420 mm, inclui suprapatelar;titânio, aço;C;5;em_aprovacao
-haste_umeral;Haste umeral;humeral nail;trauma;hastes;úmero;curta proximal e longa;titânio;C;5;em_aprovacao
-haste_de_antebraco;Haste de antebraço;forearm nail;trauma;hastes;rádio, ulna;3-5 mm;titânio, aço;B;5;em_aprovacao
-haste_de_fibula;Haste de fíbula;fibular nail;trauma;hastes;fíbula;3,0-3,6 mm;titânio;B;5;em_aprovacao
-haste_retrograda_de_tornozelo;Haste retrógrada de tornozelo;hindfoot fusion nail;trauma;hastes;tornozelo e retropé;150-300 mm;titânio;C;5;em_aprovacao
+haste_cefalomedular_longa;Haste cefalomedular longa;long cephalomedullary nail;trauma;hastes;fêmur;300-480 mm, D/E;titânio;C;5;aprovado
+haste_femoral_anterograda;Haste femoral anterógrada;antegrade femoral nail;trauma;hastes;fêmur;piriforme e trocantérica, 9-15 mm;titânio, aço;C;5;aprovado
+haste_femoral_retrograda;Haste femoral retrógrada;retrograde femoral nail;trauma;hastes;fêmur distal;160-440 mm;titânio;C;5;aprovado
+haste_tibial;Haste tibial;tibial nail;trauma;hastes;tíbia;8-13 mm, 240-420 mm, inclui suprapatelar;titânio, aço;C;5;aprovado
+haste_umeral;Haste umeral;humeral nail;trauma;hastes;úmero;curta proximal e longa;titânio;C;5;aprovado
+haste_de_antebraco;Haste de antebraço;forearm nail;trauma;hastes;rádio, ulna;3-5 mm;titânio, aço;B;5;aprovado
+haste_de_fibula;Haste de fíbula;fibular nail;trauma;hastes;fíbula;3,0-3,6 mm;titânio;B;5;aprovado
+haste_retrograda_de_tornozelo;Haste retrógrada de tornozelo;hindfoot fusion nail;trauma;hastes;tornozelo e retropé;150-300 mm;titânio;C;5;aprovado
 haste_de_artrodese_do_joelho;Haste de artrodese do joelho;knee arthrodesis nail;trauma;hastes;joelho;longa e modular;titânio;B;5;planejado
 haste_telescopica_pediatrica;Haste telescópica pediátrica;telescopic nail;trauma;hastes;osteogênese imperfeita;3,2-6,4 mm;aço;B;5;planejado
-tampao_de_haste;Tampão de haste;nail end cap;trauma;hastes;geral;0-20 mm;titânio;A;5;em_aprovacao
-pino_de_schanz;Pino de Schanz;Schanz pin;trauma;fixadores_externos;geral;2,5-6,0 mm, com e sem HA;aço, titânio;A;6;planejado
-barra_de_fixador;Barra de fixador;external fixator rod;trauma;fixadores_externos;geral;"4, 8 e 11 mm; 60-500 mm";fibra de carbono, aço;A;6;planejado
-conector_pino_barra;Conector pino-barra;pin-to-rod clamp;trauma;fixadores_externos;geral;pequeno, médio, grande;aço, alumínio;B;6;planejado
-conector_barra_barra;Conector barra-barra;rod-to-rod clamp;trauma;fixadores_externos;geral;pequeno, médio, grande;aço, alumínio;B;6;planejado
-conector_multipino;Conector multipino;multi-pin clamp;trauma;fixadores_externos;geral;4 e 6 posições;aço, alumínio;B;6;planejado
-montagem_de_joelho_em_ponte;Montagem de joelho em ponte;knee-spanning frame;trauma;fixadores_externos;joelho;anterior;montagem;B;6;planejado
-montagem_de_tornozelo_em_delta;Montagem de tornozelo em delta;ankle delta frame;trauma;fixadores_externos;tornozelo;com pino de calcâneo;montagem;B;6;planejado
-montagem_de_tibia_uniplanar;Montagem de tíbia uniplanar;uniplanar tibia frame;trauma;fixadores_externos;tíbia;4 pinos, 2 barras;montagem;B;6;planejado
-montagem_pelvica_supra_acetabular;Montagem pélvica supra-acetabular;supra-acetabular pelvic frame;trauma;fixadores_externos;pelve;crista e supra-acetabular;montagem;B;6;planejado
+tampao_de_haste;Tampão de haste;nail end cap;trauma;hastes;geral;0-20 mm;titânio;A;5;aprovado
+pino_de_schanz;Pino de Schanz;Schanz pin;trauma;fixadores_externos;geral;2,5-6,0 mm, com e sem HA;aço, titânio;A;6;em_aprovacao
+barra_de_fixador;Barra de fixador;external fixator rod;trauma;fixadores_externos;geral;"4, 8 e 11 mm; 60-500 mm";fibra de carbono, aço;A;6;em_aprovacao
+conector_pino_barra;Conector pino-barra;pin-to-rod clamp;trauma;fixadores_externos;geral;pequeno, médio, grande;aço, alumínio;B;6;em_aprovacao
+conector_barra_barra;Conector barra-barra;rod-to-rod clamp;trauma;fixadores_externos;geral;pequeno, médio, grande;aço, alumínio;B;6;em_aprovacao
+conector_multipino;Conector multipino;multi-pin clamp;trauma;fixadores_externos;geral;4 e 6 posições;aço, alumínio;B;6;em_aprovacao
+montagem_de_joelho_em_ponte;Montagem de joelho em ponte;knee-spanning frame;trauma;fixadores_externos;joelho;anterior;montagem;B;6;em_aprovacao
+montagem_de_tornozelo_em_delta;Montagem de tornozelo em delta;ankle delta frame;trauma;fixadores_externos;tornozelo;com pino de calcâneo;montagem;B;6;em_aprovacao
+montagem_de_tibia_uniplanar;Montagem de tíbia uniplanar;uniplanar tibia frame;trauma;fixadores_externos;tíbia;4 pinos, 2 barras;montagem;B;6;em_aprovacao
+montagem_pelvica_supra_acetabular;Montagem pélvica supra-acetabular;supra-acetabular pelvic frame;trauma;fixadores_externos;pelve;crista e supra-acetabular;montagem;B;6;em_aprovacao
 grampo_pelvico_em_c;Grampo pélvico em C;pelvic C-clamp;trauma;fixadores_externos;pelve;urgência;aço;B;6;planejado
-fixador_de_punho;Fixador de punho;wrist external fixator;trauma;fixadores_externos;punho;articulado e em ponte;alumínio, carbono;B;6;planejado
+fixador_de_punho;Fixador de punho;wrist external fixator;trauma;fixadores_externos;punho;articulado e em ponte;alumínio, carbono;B;6;em_aprovacao
 fixador_articulado_de_cotovelo;Fixador articulado de cotovelo;hinged elbow fixator;trauma;fixadores_externos;cotovelo;D/E;alumínio, carbono;C;6;planejado
 fixador_circular_tipo_ilizarov;Fixador circular tipo Ilizarov;Ilizarov circular fixator;trauma;fixadores_externos;tíbia, fêmur, pé;anéis 80-240 mm;aço, carbono;C;6;planejado
 hexapode;Hexápode;hexapod circular fixator;trauma;fixadores_externos;tíbia, fêmur;6 hastes telescópicas;alumínio, carbono;C;6;planejado

@@ -1,0 +1,54 @@
+{
+ "id": "montagem_pelve",
+ "lote": 13,
+ "nome_pt": "Fixadores pélvicos: supra-acetabular e de crista ilíaca",
+ "familia_catalogo": "montagem_pelvica_supra_acetabular",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "barra_carbono_11x200",
+  "barra_carbono_11x250",
+  "barra_carbono_11x300",
+  "pino_schanz_5p0x200"
+ ],
+ "medidas": [
+  {
+   "medida": "pino supra-acetabular",
+   "valor": "10 a 20 graus para cranial e 20 a 30 para medial",
+   "status": "confirmada",
+   "fonte": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/pelvic-ring/basic-technique/external-fixation",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "pinos de crista",
+   "valor": "a partir de 15 mm atrás da espinha ilíaca anterossuperior",
+   "status": "confirmada",
+   "fonte": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/pelvic-ring/basic-technique/external-fixation",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "distância entre pinos de crista na fonte",
+   "valor": "cerca de 1 cm",
+   "status": "confirmada",
+   "fonte": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/pelvic-ring/basic-technique/external-fixation",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "distância no modelo",
+   "valor": "cerca de 27 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "espaço para dois conectores na mesma barra"
+  },
+  {
+   "medida": "profundidade dos pinos",
+   "valor": "75 mm e 45 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "conectores",
+   "valor": "duas garras por conector",
+   "status": "decisao_de_desenho",
+   "observacao": "giram no mesmo parafuso; o ângulo é calculado"
+  }
+ ]
+}

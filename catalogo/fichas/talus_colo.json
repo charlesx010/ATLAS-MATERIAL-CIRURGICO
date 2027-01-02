@@ -6,7 +6,8 @@
  "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
-  "placa_talus_colo_4f"
+  "placa_talus_colo_4f",
+  "placa_talus_colo_5f"
  ],
  "medidas": [
   {

@@ -3,7 +3,7 @@
  "lote": 12,
  "nome_pt": "Parafuso sem cabeça 3,5 para haste fina",
  "familia_catalogo": "haste_de_fibula",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "parafuso_bloqueio_haste_3p5x12",

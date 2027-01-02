@@ -1,0 +1,27 @@
+{
+ "id": "pino_transfixante_calcaneo",
+ "lote": 13,
+ "nome_pt": "Pino transfixante de calcâneo 5,0 com rosca central",
+ "familia_catalogo": "pino_de_schanz",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "pino_transfixante_calcaneo_5p0x300"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetros",
+   "valor": "haste de 5 mm e rosca de 6",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimento e rosca",
+   "valor": "300 mm com 40 de rosca",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  }
+ ]
+}

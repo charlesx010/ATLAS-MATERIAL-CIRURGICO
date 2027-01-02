@@ -69,6 +69,8 @@ def main():
         m = B[ns] if isinstance(ns, str) else trimesh.boolean.union([B[n] for n in ns], engine="manifold"); ns = [ns] if isinstance(ns, str) else list(ns); M, t, f = alinhar(pid, m, **kw)
         it = parafusar(pid, m, M, t, lista, {n: B[n] for n in viz if n in B}); u = hastes.D[pid]["sobe"]; outros = min([(round(float((-trimesh.proximity.signed_distance(B[n], hastes.linha(hastes.D[pid])[1][::8] @ M.T + t) - hastes.raio(hastes.D[pid], hastes.linha(hastes.D[pid])[0][::8])).min()), 1), n) for n in viz if n in B] or [(99, "-")]); print("    haste até", outros)
         if ch != "haste_femoral_em_modo_reconstrucao": e[pid] = [dict(osso=f"bone.{ns[0]}.R", regiao=regiao, matriz_mm=M4(M, t), folga_cortical_mm=round(f, 1), osso_vizinho_mais_perto=[outros[1], outros[0]])]
+        s_, C_, R_ = hastes.linha(hastes.D[pid]); r_ = hastes.raio(hastes.D[pid], s_); k_ = [*range(0, len(s_) - 1, max(1, len(s_) // 60)), len(s_) - 1]; X_ = C_[k_] @ M.T + t; v_ = X_[0] - X_[1]; X_ = np.r_[[X_[0] + v_ / np.linalg.norm(v_) * 25], X_]      # eixo da fresa: 25 mm para fora da entrada até a ponta
+        e.setdefault("_trajetos", {})[ch] = np.round(np.c_[X_, np.r_[r_[0], np.maximum(np.minimum.accumulate(r_[k_]), np.median(r_))]], 2).tolist()
         e["_montagens"][ch] = [dict(peca=pid, matriz_mm=M4(M, t))] + it + ([dict(peca=tampa, local="tampao", matriz_mm=M4(M if u < 0 else M @ np.diag([1, -1, -1.0]), t))] if tampa else [])
     MI, MS = "02_membro_inferior", "01_membro_superior"; bi = lambda fs, c=C5: [(i, c, "bi") for i in fs]
     fem = dict(p1=[-5, 6, -360], entra=40); vf = ("hip_bone", "tibia", "patella")

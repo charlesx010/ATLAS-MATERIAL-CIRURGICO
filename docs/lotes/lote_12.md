@@ -1,6 +1,6 @@
 # Lote 12: hastes intramedulares (Fase 5)
 
-**Situação:** em aprovação. Folha de imagens: `previews/folha_lote_12.jpg`.
+**Situação:** aprovado em 02/01/2027. Haste umeral reta mantida. Fêmur, tíbia e úmero com canal autorizados, neste repositório. Folha de imagens: `previews/folha_lote_12.jpg`.
 
 - 11 hastes: femoral trocantérica e piriforme, cefalomedular longa (tipo PFNA), femoral retrógrada longa e curta, tibial, umeral curta e longa, fíbula, ulna e artrodese do tornozelo.
 - Complementos: lâmina cefalomedular avulsa de 85, 90 e 95 mm, três tampões e parafusos de bloqueio de 5,0, 4,0 e 3,5 mm e de reconstrução de 6,5 mm, nos comprimentos usados nas montagens.

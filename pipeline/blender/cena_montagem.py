@@ -1,6 +1,6 @@
 """Render de uma montagem sobre o osso do atlas.
 Uso: python cena_montagem.py <glb_ossos_descompactado> umero|femur|patela|sindesmose|fibula|ponte|volar|dorsal|ponte_punho|artrodese|ulna|encurtamento <saida.png> [--res 1400] [--am 64]"""
-import os, sys
+import json, os, sys
 import bpy
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -99,6 +99,19 @@ LOTE_04 = {
     "h_ume": (["humerus"], "haste_umeral_longa_no_umero", (-0.3, -1, 0.05), 0.01),
     "h_fib": (["fibula", "tibia", "talus"], "haste_na_fibula", (-0.35, -1, 0.05), 0.02),
     "h_ulna": (["ulna", "radius", "humerus"], "haste_na_ulna", (0.5, -1, 0.05), 0.02),
+    "x_uni": (["tibia", "fibula"], "fixador_uniplanar_na_tibia", (-.25, -1, .12), 0.02),
+    "x_mod": (["tibia", "fibula"], "fixador_modular_na_tibia", (-.25, -1, .12), 0.02),
+    "x_pin": (["tibia", "fibula"], "fixador_com_pinca_multipino_na_tibia", (-.1, -1, .2), 0.02),
+    "x_fem": (["femur", "patella"], "fixador_no_femur", (-.45, -1, .12), 0.03),
+    "x_joe": (["femur", "tibia", "fibula", "patella"], "fixador_de_joelho_em_ponte", (-.55, -1, .15), 0.02),
+    "x_joe_l": (["femur", "tibia", "fibula", "patella"], "fixador_de_joelho_em_ponte", (-1, -.15, .1), 0.02),
+    "x_tor": (PE, "fixador_de_tornozelo_em_delta", (.55, -1, .3), 0.0),
+    "x_tor_l": (PE, "fixador_de_tornozelo_em_delta", (1, -.25, .15), 0.0),
+    "x_sup": (["hip_bone", "sacrum", "contra"], "fixador_pelvico_supra_acetabular", (.25, -1, .25), 0.0),
+    "x_sup_l": (["hip_bone", "sacrum", "contra"], "fixador_pelvico_supra_acetabular", (-1, -.45, .35), 0.0),
+    "x_cri": (["hip_bone", "sacrum", "contra"], "fixador_pelvico_na_crista", (.25, -1, .25), 0.0),
+    "x_pun": (MAOS + ["triquetrum", "pisiform"] + [f"{n}_metacarpal" for n in DEDOS], "fixador_de_punho_em_ponte", (-.9, .2, .1), 0.0),
+    "x_pun_d": (MAOS + [f"{n}_metacarpal" for n in DEDOS], "fixador_de_punho_em_ponte", (-.1, 1, .1), 0.0),
     "sobre": (["hip_bone", "femur"], "placa_da_parede_posterior_sobre_mola", (-0.6, 1, 0.1), 0.02),
     "reb_e": (["hip_bone", "femur"], "placa_de_rebordo_posterior", (-0.6, 1, 0.1), 0.02),
     "reb_l": (["hip_bone", "femur"], "placa_larga_de_rebordo_posterior", (-0.6, 1, 0.1), 0.02),
@@ -152,7 +165,15 @@ def main():
     if q == "mao": ims += [o for m in DEMAIS for o in mat.montar(m)]
     if q == "artrodese": mat.posar("punho_em_extensao")
     if q in ("mtf", "mtf_rx"): mat.posar("halux_em_artrodese")
-    if q.startswith("h_"):                                                # haste dentro do osso: brilho próprio leve, para não sumir na sombra
+    if "--canal" in a:                                                    # osso com canal, aberto de frente para a câmera; --vazio sem implante, --fresa F só fresado até F
+        M_ = LOTE_04[q][1]; n_ = LOTE_04[q][0][0]; T_ = json.load(open(f"{mat.RAIZ}/catalogo/encaixes.json"))["_trajetos"][M_]; novos = mat.osso_com_canal(n_); fr = op("--fresa", 1.0 if "--vazio" not in a else 0.0)
+        for o in list(bpy.data.objects):
+            if o.name == f"bone.{n_}.R": bpy.data.objects.remove(o)
+        if fr: mat.fresar(novos, M_, ate=fr)
+        if "--inteiro" not in a: mat.abrir(novos, T_[3:], LOTE_04[q][2])
+        if "--vazio" in a:
+            for o in ims: o.hide_render = True
+    if q.startswith("h_") and "--raiox" in a:                                                # haste dentro do osso: brilho próprio leve, para não sumir na sombra
         for m in {m for o in ims for m in o.data.materials if m and m.use_nodes}:
             b = m.node_tree.nodes.get("Principled BSDF")
             if b: b.inputs["Emission Color"].default_value = tuple(min(1, .35 + .75 * c) for c in b.inputs["Base Color"].default_value[:3]) + (1,); b.inputs["Emission Strength"].default_value = .45

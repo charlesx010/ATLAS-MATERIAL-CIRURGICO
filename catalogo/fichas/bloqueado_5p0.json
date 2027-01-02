@@ -9,6 +9,7 @@
   "parafuso_bloqueado_5p0x26",
   "parafuso_bloqueado_5p0x28",
   "parafuso_bloqueado_5p0x30",
+  "parafuso_bloqueado_5p0x32",
   "parafuso_bloqueado_5p0x34",
   "parafuso_bloqueado_5p0x36",
   "parafuso_bloqueado_5p0x38",
@@ -19,12 +20,17 @@
   "parafuso_bloqueado_5p0x48",
   "parafuso_bloqueado_5p0x50",
   "parafuso_bloqueado_5p0x52",
+  "parafuso_bloqueado_5p0x54",
   "parafuso_bloqueado_5p0x56",
   "parafuso_bloqueado_5p0x58",
   "parafuso_bloqueado_5p0x60",
+  "parafuso_bloqueado_5p0x64",
   "parafuso_bloqueado_5p0x66",
+  "parafuso_bloqueado_5p0x68",
   "parafuso_bloqueado_5p0x70",
-  "parafuso_bloqueado_5p0x74"
+  "parafuso_bloqueado_5p0x74",
+  "parafuso_bloqueado_5p0x78",
+  "parafuso_bloqueado_5p0x80"
  ],
  "medidas": [
   {

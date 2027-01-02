@@ -91,6 +91,48 @@ def cortar(pid, side="R"):
     return c
 
 
+def osso_com_canal(osso, side="R"):
+    """Troca o osso maciço do atlas pela versão com cortical, esponjoso e canal (femur, tibia ou humerus). Só na cena: o osso do atlas fica oculto."""
+    antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{RAIZ}/ossos/{osso}_canal.glb"); novos = [o for o in bpy.data.objects if o not in antes]; S = side.upper()
+    for o in novos:
+        if S == "L": F = Matrix.Scale(-1, 4, (1, 0, 0)); o.data.transform(F @ o.matrix_world); o.matrix_world = Matrix.Identity(4); o.data.flip_normals()
+        o.name = f"bone.{osso}.{S}.{o['parte']}"; o["atlas_id"] = o.name
+        for m in o.data.materials: aplicar_microdetalhe(m)
+    a = bpy.data.objects.get(f"bone.{osso}.{S}")
+    if a:
+        a.hide_render = True; a.hide_viewport = True
+        for o in novos: o.parent = a.parent; o.matrix_world = a.matrix_world @ o.matrix_world
+    bpy.context.view_layer.update(); return novos
+
+
+def _retirar(ossos, corte, nome):
+    corte.hide_render = True; corte.display_type = "WIRE"
+    for o in ossos:
+        b = o.modifiers.new(nome, "BOOLEAN"); b.operation = "DIFFERENCE"; b.solver = "EXACT"; b.object = corte
+    return corte
+
+
+def fresar(ossos, montagem, side="R", folga=0.75, ate=1.0):
+    """Abre a entrada e fresa o canal no trajeto da haste de uma montagem. folga: mm a mais no raio (0,75 = fresa 1,5 mm maior). ate: fração já fresada, para animar."""
+    from math import cos, pi, sin
+    T = _encaixes()["_trajetos"][montagem]; n = max(2, round(len(T) * ate)); T = T[:n]; F = -1 if side.upper() == "L" else 1; K = 32; V, L = [], []
+    C = [Vector((F * x, y, z)) * .001 for x, y, z, _ in T]; u = (C[1] - C[0]).cross(Vector((0, 1, 0))).normalized()
+    for i, c in enumerate(C):
+        t = (C[min(i + 1, n - 1)] - C[max(i - 1, 0)]).normalized(); u = (u - t * u.dot(t)).normalized(); w = t.cross(u); r = (T[i][3] + folga) * .001; V += [c + (u * cos(2 * pi * k / K) + w * sin(2 * pi * k / K)) * r for k in range(K)]
+        if i: L += [((i - 1) * K + k, (i - 1) * K + (k + 1) % K, i * K + (k + 1) % K, i * K + k) for k in range(K)]
+    L += [tuple(range(K - 1, -1, -1)), tuple((n - 1) * K + k for k in range(K))]; me = bpy.data.meshes.new(f"fresa.{montagem}"); me.from_pydata(V, [], L); me.update(); c = bpy.data.objects.new(me.name, me); bpy.context.scene.collection.objects.link(c)
+    return _retirar(ossos, c, "fresagem")
+
+
+def abrir(ossos, trajeto_mm, direcao=(0, -1, 0), lado=.3):
+    """Retira a metade do osso voltada para `direcao`. trajeto_mm: um ponto (corte plano) ou vários, de uma ponta à outra (o corte acompanha a curva do osso)."""
+    d = Vector(direcao).normalized(); C = [Vector(p[:3]) * .001 for p in (trajeto_mm if hasattr(trajeto_mm[0], "__len__") else [trajeto_mm])]; e = (C[-1] - C[0]).normalized() if len(C) > 1 else Vector((0, 0, -1)); C = [C[0] - e * lado, *C, C[-1] + e * lado]; w = d.cross(e).normalized()
+    V = [c + w * a + d * b for c in C for a, b in ((-lado, 0), (lado, 0), (lado, lado), (-lado, lado))]; n = len(C); L = [(4 * i + k, 4 * i + (k + 1) % 4, 4 * i + 4 + (k + 1) % 4, 4 * i + 4 + k) for i in range(n - 1) for k in range(4)] + [(3, 2, 1, 0), tuple(4 * n - 4 + k for k in range(4))]
+    me = bpy.data.meshes.new("janela"); me.from_pydata(V, [], L); me.update(); o = bpy.data.objects.new("janela", me); bpy.context.scene.collection.objects.link(o)
+    import bmesh
+    b = bmesh.new(); b.from_mesh(me); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(me); b.free(); return _retirar(ossos, o, "janela")
+
+
 def posar(pose, side="R"):
     """Move os ossos do atlas já carregados na cena (só na cena; o arquivo do atlas não muda). Ex.: posar("punho_em_extensao")."""
     F = Matrix.Scale(-1, 4, (1, 0, 0)) if side.upper() == "L" else Matrix.Identity(4); n = 0

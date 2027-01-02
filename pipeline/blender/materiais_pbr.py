@@ -19,6 +19,11 @@ MATERIAIS = {
     "ceramica":       ("#E9B7B0", 0.0, 0.08, "liso"),
     "peek":           ("#CDB892", 0.0, 0.42, "liso"),
     "cimento_pmma":   ("#DDE3D2", 0.0, 0.55, "liso"),
+    "osso_cortical":  ("#D8C7A3", 0.0, 0.50, "osso"),
+    "osso_esponjoso": ("#C79A72", 0.0, 0.75, "esponja"),
+    "aluminio":       ("#B4B8BB", 1.0, 0.36, "jateado"),
+    "aluminio_escuro":("#3A3F46", 1.0, 0.40, "jateado"),
+    "fibra_carbono":  ("#1E2125", 0.0, 0.30, "carbono"),
     "silicone_preto": ("#17181A", 0.0, 0.50, "liso"),
 }
 
@@ -51,6 +56,19 @@ def aplicar_microdetalhe(m, escala=1.0):
         return
     nt, n = m.node_tree, m.node_tree.nodes
     b = n["Principled BSDF"]
+    if acab == "carbono":                                                # trama do tecido de carbono sob verniz
+        tc, w1, w2, mm, rp = (n.new(t) for t in ("ShaderNodeTexCoord", "ShaderNodeTexWave", "ShaderNodeTexWave", "ShaderNodeMath", "ShaderNodeValToRGB")); mm.operation = "MULTIPLY"
+        for w, e in ((w1, (1, 1, 1)), (w2, (1, 1, -1))): mp = n.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = e; w.bands_direction = "DIAGONAL"; w.inputs["Scale"].default_value = 75; nt.links.new(tc.outputs["Object"], mp.inputs[0]); nt.links.new(mp.outputs[0], w.inputs["Vector"])
+        nt.links.new(w1.outputs["Fac"], mm.inputs[0]); nt.links.new(w2.outputs["Fac"], mm.inputs[1]); nt.links.new(mm.outputs[0], rp.inputs[0]); rp.color_ramp.elements[0].color = (.010, .011, .013, 1); rp.color_ramp.elements[1].color = (.075, .080, .088, 1)
+        nt.links.new(rp.outputs[0], b.inputs["Base Color"]); b.inputs["Coat Weight"].default_value = .6; b.inputs["Coat Roughness"].default_value = .12; m["micro"] = True
+        return
+    if acab in ("osso", "esponja"):                                      # cor e relevo próprios do osso; no esponjoso, poros de trabécula
+        tc, tx, rp, bp = (n.new(t) for t in ("ShaderNodeTexCoord", "ShaderNodeTexNoise" if acab == "osso" else "ShaderNodeTexVoronoi", "ShaderNodeValToRGB", "ShaderNodeBump")); tx.inputs["Scale"].default_value = 240 if acab == "osso" else 720; sai = tx.outputs["Fac" if acab == "osso" else "Distance"]
+        if acab == "osso": tx.inputs["Detail"].default_value = 8
+        for e, p, c in zip(rp.color_ramp.elements, (.30, .62) if acab == "osso" else (.12, .55), ((.50, .36, .21, 1), (.80, .71, .54, 1)) if acab == "osso" else ((.20, .045, .025, 1), (.74, .47, .28, 1))): e.position = p; e.color = c
+        bp.inputs["Strength"].default_value = .25 if acab == "osso" else .9; bp.inputs["Distance"].default_value = .0006 if acab == "osso" else .0008
+        nt.links.new(tc.outputs["Object"], tx.inputs["Vector"]); nt.links.new(sai, rp.inputs[0]); nt.links.new(rp.outputs[0], b.inputs["Base Color"]); nt.links.new(sai, bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"]); m["micro"] = True
+        return
     tc, mp, ns, rp, bp = (n.new(t) for t in ("ShaderNodeTexCoord", "ShaderNodeMapping", "ShaderNodeTexNoise", "ShaderNodeMapRange", "ShaderNodeBump"))
     mp.inputs["Scale"].default_value = (1, 14, 14) if acab == "escovado" else (1, 1, 1)
     ns.inputs["Scale"].default_value = {"escovado": 500, "jateado": 9000, "polido": 260}[acab] * escala

@@ -1,0 +1,50 @@
+{
+ "femur": {
+  "istmo_mm": 10.6,
+  "istmo_fracao": 0.5,
+  "cortical_no_istmo_mm": 7.2,
+  "canal_z_mm": [
+   -88.0,
+   -306.0
+  ],
+  "folga_interna_ate_externa_mm": 1.2,
+  "triangulos": [
+   39968,
+   35078
+  ],
+  "partes_esponjoso": 2,
+  "fechado": true
+ },
+ "tibia": {
+  "istmo_mm": 10.6,
+  "istmo_fracao": 0.63,
+  "cortical_no_istmo_mm": 4.1,
+  "canal_z_mm": [
+   -522.0,
+   -704.0
+  ],
+  "folga_interna_ate_externa_mm": 1.05,
+  "triangulos": [
+   28838,
+   25940
+  ],
+  "partes_esponjoso": 2,
+  "fechado": true
+ },
+ "humerus": {
+  "istmo_mm": 8.9,
+  "istmo_fracao": 0.68,
+  "cortical_no_istmo_mm": 3.5,
+  "canal_z_mm": [
+   -57.0,
+   -212.0
+  ],
+  "folga_interna_ate_externa_mm": 1.06,
+  "triangulos": [
+   26412,
+   20698
+  ],
+  "partes_esponjoso": 2,
+  "fechado": true
+ }
+}

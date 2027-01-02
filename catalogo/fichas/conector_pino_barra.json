@@ -1,0 +1,37 @@
+{
+ "id": "conector_pino_barra",
+ "lote": 13,
+ "nome_pt": "Conectores pino-barra: grande, médio e pequeno",
+ "familia_catalogo": "conector_pino_barra",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "conector_pino_barra_grande",
+  "conector_pino_barra_medio",
+  "conector_pino_barra_pequeno",
+  "garra_pino_3_porca",
+  "garra_pino_4_porca",
+  "garra_pino_5_porca",
+  "garra_pino_6_porca"
+ ],
+ "medidas": [
+  {
+   "medida": "encaixe",
+   "valor": "barras de 5, 8 ou 11 mm com pinos de 4, 5 ou 6",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "desenho",
+   "valor": "próprio, duas garras dentadas",
+   "status": "decisao_de_desenho",
+   "observacao": "genérico, sem copiar o da fonte"
+  },
+  {
+   "medida": "dimensões externas",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

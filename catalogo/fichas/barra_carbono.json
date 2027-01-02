@@ -1,0 +1,56 @@
+{
+ "id": "barra_carbono",
+ "lote": 13,
+ "nome_pt": "Barras de carbono 5, 8 e 11 mm e semicircular",
+ "familia_catalogo": "barra_de_fixador",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "barra_carbono_11x100",
+  "barra_carbono_11x150",
+  "barra_carbono_11x200",
+  "barra_carbono_11x250",
+  "barra_carbono_11x300",
+  "barra_carbono_11x350",
+  "barra_carbono_11x400",
+  "barra_carbono_11x450",
+  "barra_carbono_5x100",
+  "barra_carbono_5x150",
+  "barra_carbono_5x200",
+  "barra_carbono_5x250",
+  "barra_carbono_5x60",
+  "barra_carbono_8x150",
+  "barra_carbono_8x200",
+  "barra_carbono_8x250",
+  "barra_carbono_8x300",
+  "barra_carbono_semicircular_11x220"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetros",
+   "valor": "5, 8 e 11 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos de 11 mm",
+   "valor": "100 a 650 mm; no modelo até 450",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "semicircular",
+   "valor": "11 mm, tamanho 220",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/hoffmann3modularexternalfixationsystem/resources/H_ST_20.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos de 5 e 8 mm",
+   "valor": "60 a 300 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}
