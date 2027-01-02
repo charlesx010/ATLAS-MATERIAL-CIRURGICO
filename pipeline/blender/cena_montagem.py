@@ -188,6 +188,35 @@ LOTE_04 = {
     "a_p6": (['femur', 'hip_bone', 'contra', 'sacrum'], "quadril_artro_passo_6_provas", (-0.45, -1, 0.12), 0.02),
     "a_p7": (['femur'], "quadril_artro_passo_7_impactar_a_cabeca", (-0.3, -1, 0.1), 0.01),
     "a_p8": (['femur'], "quadril_artro_passo_8_cimentar", (-0.3, -1, 0.1), 0.01),
+    "j_cr": (['femur', 'tibia', 'fibula', 'patella'], "joelho_artro_cr", (-0.45, -1, 0.15), 0.01),
+    "j_crp": (['femur', 'tibia', 'fibula'], "joelho_artro_cr", (0.5, 1, 0.1), 0.01),
+    "j_cra": (['femur', 'tibia', 'fibula'], "joelho_artro_cr", (-0.25, -1, 0.1), 0.01),
+    "j_cro": (['femur', 'tibia', 'fibula', 'patella'], "joelho_artro_cr", (-1, -0.12, 0.05), 0.01),
+    "j_ps": (['femur', 'tibia', 'fibula'], "joelho_artro_ps", (0.25, 1, 0.1), 0.01),
+    "j_uc": (['femur', 'tibia', 'fibula'], "joelho_artro_ultracongruente", (-0.5, -1, 0.2), 0.01),
+    "j_ro": (['femur', 'tibia', 'fibula'], "joelho_artro_rotatoria", (-0.3, -1, 0.12), 0.01),
+    "j_un": (['femur', 'tibia', 'fibula'], "joelho_artro_unicompartimental", (0.45, -1, -0.2), 0.035),
+    "j_pf": (['femur', 'tibia', 'fibula', 'patella'], "joelho_artro_patelofemoral", (-0.75, -1, 0.25), 0.02),
+    "j_pfs": (['femur', 'tibia', 'fibula'], "joelho_artro_patelofemoral", (-0.25, -1, 0.1), 0.02),
+    "j_rv": (['femur', 'tibia', 'fibula'], "joelho_artro_revisao", (0.3, -1, 0.1), 0.01),
+    "j_rvs": (['femur', 'tibia', 'fibula'], "joelho_artro_revisao", (0.12, -1, 0.05), 0.01),
+    "j_cos": (['femur', 'tibia', 'fibula'], "joelho_artro_cones", (0.12, -1, 0.05), 0.01),
+    "j_dbs": (['femur', 'tibia', 'fibula'], "joelho_artro_dobradica", (0.12, -1, 0.05), 0.01),
+    "j_db": (['femur', 'tibia', 'fibula'], "joelho_artro_dobradica", (0.6, 1, 0.1), 0.01),
+    "j_p1": (['femur', 'tibia', 'fibula'], "joelho_artro_passo_guia_femoral", (-0.7, -1, 0.2), 0.0),
+    "j_p2": (['femur', 'tibia', 'fibula'], "joelho_artro_passo_corte_distal", (-0.7, -1, 0.25), 0.03),
+    "j_p3": (['femur', 'tibia', 'fibula'], "joelho_artro_passo_medidor", (-0.6, -1, 0.25), 0.01),
+    "j_p4": (['femur', 'tibia', 'fibula'], "joelho_artro_passo_4_em_1", (-0.6, -1, 0.3), 0.01),
+    "j_p5": (['femur', 'tibia', 'fibula'], "joelho_artro_passo_guia_caixa", (-0.6, -1, 0.35), 0.01),
+    "j_p6": (['tibia', 'fibula'], "joelho_artro_passo_guia_tibial", (-0.6, -1, 0.2), 0.0),
+    "j_p7": (['tibia', 'fibula'], "joelho_artro_passo_corte_tibial", (-0.45, -1, 0.6), 0.03),
+    "j_p8": (['tibia', 'fibula'], "joelho_artro_passo_broca_tibial", (-0.4, -1, 0.35), 0.01),
+    "j_p9": (['tibia', 'fibula'], "joelho_artro_passo_raspa_tibial", (-0.4, -1, 0.35), 0.01),
+    "j_pa": (['femur', 'tibia', 'fibula'], "joelho_artro_passo_espacador", (-0.55, -1, 0.15), 0.01),
+    "j_pb": (['patella'], "joelho_artro_passo_pinca_patelar", (0.5, 1, 0.45), 0.0),
+    "j_pc": (['femur', 'tibia', 'fibula', 'patella'], "joelho_artro_passo_provas", (-0.5, -1, 0.15), 0.0),
+    "j_pd": (['femur', 'tibia', 'fibula'], "joelho_artro_passo_impactor_femoral", (-0.7, -1, 0.25), 0.0),
+    "j_pe": (['tibia', 'fibula'], "joelho_artro_passo_impactor_tibial", (-0.4, -1, 0.3), 0.0),
     "z_il": (["tibia", "fibula"], "ilizarov_na_tibia", (.45, -1, .35), 0.0),
     "z_il_l": (["tibia", "fibula"], "ilizarov_na_tibia", (1, .1, .2), 0.0),
     "z_te": (["tibia", "fibula"], "ilizarov_tensionar_fio", (.55, -1, .6), 0.0),
@@ -262,6 +291,13 @@ def main():
             c_ = json.load(open(f"{mat.RAIZ}/catalogo/encaixes.json"))["_artroplastia"][M_]["corte"]["matriz_mm"]; M0 = mat._matriz(c_); E_ = [list((M0 @ Vector((-.034, 0, z))) * 1000) for z in (.08, -.03, -.19, -.30)]; mat.abrir([o for o in bpy.data.objects if o.name.startswith("bone.femur.R.")], E_, (0, -1, 0))
             for o in ims:
                 if o.name.startswith(("manto", "restr")) or "cimento" in o.name: mat.abrir([o], E_, (0, -1, 0))
+    if q.startswith("j_") and "--inteiro" not in a:                      # artroplastia de joelho: cortes só na cena; final "s" abre fêmur e tíbia de frente
+        M_ = LOTE_04[q][1]; pr_ = mat.preparar_joelho(M_)
+        if "patella" not in alvo:                                        # sem patela na cena, o botão também sai
+            for o in [o for o in ims if o.name.startswith(("botao_patelar", "prova_patelar"))]: ims.remove(o); bpy.data.objects.remove(o)
+        if q in ("j_rvs", "j_cos", "j_dbs"):
+            H_ = [i for i in json.load(open(f"{mat.RAIZ}/catalogo/encaixes.json"))["_montagens"][M_] if i["peca"].startswith("extensao")]
+            for n_, i_ in zip(("femur", "tibia"), H_): X_ = mat._matriz(i_["matriz_mm"]); mat.abrir(pr_[n_], [list((X_ @ Vector((0, 0, z))) * 1000) for z in ((-.03, .03, .08, .16) if n_ == "femur" else (-.028, .03, .08, .16))], (0, -1, 0))
     if "--canal" in a:                                                    # osso com canal, aberto de frente para a câmera; --vazio sem implante, --fresa F só fresado até F
         M_ = LOTE_04[q][1]; n_ = LOTE_04[q][0][0]; T_ = json.load(open(f"{mat.RAIZ}/catalogo/encaixes.json"))["_trajetos"][M_]; novos = mat.osso_com_canal(n_); fr = op("--fresa", 1.0 if "--vazio" not in a else 0.0)
         for o in list(bpy.data.objects):
@@ -276,6 +312,7 @@ def main():
             if b: b.inputs["Emission Color"].default_value = tuple(min(1, .35 + .75 * c) for c in b.inputs["Base Color"].default_value[:3]) + (1,); b.inputs["Emission Strength"].default_value = .45
     bpy.context.view_layer.update()
     P = [o.matrix_world @ Vector(c) for o in ims for c in o.bound_box]
+    if q in ("j_p1", "j_p6"): P = [p for p in P if p.z > (-.62 if q == "j_p1" else -.80)]
     if q == "umero": P += [Vector((.024, -.02, .024)), Vector((-.03, .02, -.11))]; d = (-.80, -.85, .18)
     elif q in LOTE_04: d, f = LOTE_04[q][2:]; P += [p + Vector((0, 0, s)) for p in P for s in (-f, f)]
     elif q == "fibula": d = (-1, -.55, .15); P += [p + Vector((0, 0, s)) for p in P for s in (-.012, .012)]

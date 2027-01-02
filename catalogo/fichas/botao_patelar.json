@@ -1,0 +1,42 @@
+{
+ "id": "botao_patelar",
+ "lote": 19,
+ "nome_pt": "Botão patelar em cúpula 29, 32, 35 e 38",
+ "familia_catalogo": "botao_patelar",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "botao_patelar_29",
+  "botao_patelar_32",
+  "botao_patelar_35",
+  "botao_patelar_38"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro por espessura",
+   "valor": "26x7,5; 29x8; 32x8,5; 35x9; 38x9,5; 41x10 mm",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-the-personalized-knee/persona-the-personalized-knee-surgical-technique1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "fixação",
+   "valor": "três pinos, broca de 6,4 mm",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-the-personalized-knee/persona-the-personalized-knee-surgical-technique1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "osso que deve restar",
+   "valor": "pelo menos 10 mm",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-the-personalized-knee/persona-the-personalized-knee-surgical-technique1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "pinos",
+   "valor": "6 mm de diâmetro e 5 de comprimento",
+   "status": "a_confirmar"
+  }
+ ]
+}

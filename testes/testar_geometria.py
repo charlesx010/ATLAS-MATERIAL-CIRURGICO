@@ -120,7 +120,7 @@ for k_, v_ in X13.items():
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import kit_hastes as _kt, hastes as _ht, trimesh as _tm                  # lote 14: instrumento no eixo do furo da haste, camisas que cabem umas nas outras, fio e fresa curvados no canal
 sys.path.insert(0, os.path.join(RAIZ, "pipeline")); from curvar import curvar as _cv
-K14 = {k: v for k, v in enc["_montagens"].items() if "_passo_" in k and k.split("_")[0] not in ("ulna", "femur", "crista") and "osteotomia" not in k and not k.startswith("quadril_artro")}; ok(len(K14) == 14, f"passos: {len(K14)}"); _c = _kt._curta()
+K14 = {k: v for k, v in enc["_montagens"].items() if "_passo_" in k and k.split("_")[0] not in ("ulna", "femur", "crista") and "osteotomia" not in k and not k.startswith(("quadril_artro", "joelho_artro"))}; ok(len(K14) == 14, f"passos: {len(K14)}"); _c = _kt._curta()
 for k_, v_ in K14.items():
     for i in v_:
         M = np.array(i["matriz_mm"]); p_ = i["peca"]; ok(p_ in ids["hi"] and p_ in ids["web"], f"{k_}: {p_} sem modelo"); ok(abs(np.linalg.det(M[:3, :3]) - 1) < 1e-3, f"{k_}: {p_} matriz não rígida")
@@ -231,6 +231,27 @@ for k_, v_ in K18.items():
         for b in range(a): x_ = (L_[a][1] ^ L_[b][1]).volume(); ok(x_ < 2.1, f"{k_}: {L_[b][0]} e {L_[a][0]} se cruzam ({x_:.2f} mm3)")
 ok(_a8["copa"]["parede_restante_mm"] >= .9 and _a8["copa"]["cobertura"] >= .7, f"copa: {_a8['copa']}")
 for k_, i in _a8["hastes"].items(): ok(i["invade_cortical_mm"] < (2.2 if "revisao" in k_ else .8), f"{k_}: entra {i['invade_cortical_mm']} mm na cortical interna"); ok(10 <= i["giro_graus"] <= 32, f"{k_}: giro {i['giro_graus']}")
+import joelho_artro as _j9, encaixar_joelho_artro as _ej9                      # lote 19: artroplastia de joelho
+K19 = {k: v for k, v in enc["_montagens"].items() if k.startswith("joelho_artro_")}; ok(len(K19) == 23 and set(K19) <= set(_a8), f"montagens do lote 19: {len(K19)}"); _c9 = {}
+def _s9(p):
+    if p not in _c9: _c9[p] = {a: b[0] for a, b in _j9.obter(p)(_q7).items()}
+    return _c9[p]
+for p_ in _j9.PECAS:
+    d_ = list(_s9(p_).items())
+    for i in range(len(d_)):
+        for j in range(i): x_ = (d_[i][1] ^ d_[j][1]).volume(); ok(x_ < .5, f"{p_}: {d_[j][0]} e {d_[i][0]} se cruzam ({x_:.2f} mm3)")
+for k_, v_ in K19.items():
+    L_ = []
+    for i in v_:
+        ok(i["peca"] in ids["hi"] and i["peca"] in ids["web"], f"{k_}: {i['peca']} sem modelo"); M = np.array(i["matriz_mm"])[:3]; ok(abs(np.linalg.det(M[:, :3]) - 1) < 1e-3, f"{k_}: matriz não rígida"); L_.append((i["peca"], _e7.soma(m for a, m in _s9(i["peca"]).items() if a in i.get("partes", [a])).transform(M)))
+    for a in range(len(L_)):
+        for b in range(a): x_ = (L_[a][1] ^ L_[b][1]).volume(); ok(x_ < .5, f"{k_}: {L_[b][0]} e {L_[a][0]} se cruzam ({x_:.2f} mm3)")
+    for c_ in _a8[k_]["cortes"]: t_ = trimesh.Trimesh(c_["v"], c_["t"]); ok(t_.is_watertight and abs(t_.volume) > 100, f"{k_}: corte de {c_['osso']} aberto")
+    fe_, in_ = ([x for x in L_ if x[0].startswith(p)] for p in (("componente_femoral_", "uni_componente_femoral", "prova_femoral"), ("inserto_tibial_", "uni_inserto_", "prova_inserto")))
+    if fe_ and in_ and "dobradica" not in k_: g_ = fe_[0][1].min_gap(in_[0][1], 5); ok(.001 < g_ < .2, f"{k_}: fêmur a {g_:.2f} mm do inserto")
+    bo_ = [x for x in L_ if x[0].startswith(("botao_", "prova_patelar"))]; tr_ = fe_ or [x for x in L_ if x[0].startswith("troclea")]
+    if bo_ and tr_: g_ = tr_[0][1].min_gap(bo_[0][1], 5); ok(.001 < g_ < .2, f"{k_}: botão a {g_:.2f} mm da tróclea")
+_j = _a8["joelho"]; ok(_j["haste_femoral_fresa_cortical_mm"] == 0 and _j["haste_tibial_fresa_cortical_mm"] == 0 and 7 <= _j["resseccao_lateral_medial_tibia_mm"][0] <= 10 and _j["resseccao_lateral_medial_tibia_mm"][1] >= 2, f"joelho: {_j}")
 DIAM = lambda p: float(re.search(r"_(\d+(?:p\d+)?)(?:_r\w*?)?x\d+$", p)[1].replace("p", "."))
 PONTA = {"placa_medial_na_escapula": 3.3}                              # a borda do atlas é mais fina que o menor parafuso (8 mm)
 for nome, (fm, mg) in L4.items():

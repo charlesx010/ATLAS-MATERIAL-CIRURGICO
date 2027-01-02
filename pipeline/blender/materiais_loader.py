@@ -26,6 +26,15 @@ LATERALIZADAS = {"gaiola_antiprotrusao_50", "manto_cimento_haste_37", "cabo_de_r
                  "placa_femur_proximal_6f", "placa_femur_proximal_gancho_6f", "placa_coronoide", "placa_cabeca_radio_colo_2f", "placa_cabeca_radio_borda_3f",
                  *(f"placa_metacarpo_{p}" for p in ("reta_2p0_4f", "reta_2p0_6f", "colo_2p0", "rotacao_2p0", "grade_2p0_8f", "base_polegar_2p0")),
                  *(f"placa_falange_{p}_1p5" + (f"_{n}f" if n else "") for p, n in (("reta", 4), ("reta", 6), ("T", 0), ("T_pequena", 0), ("Y", 0), ("Z", 0), ("condilar", 0), ("gancho", 0)))}   # têm desenho direito/esquerdo: a malha é espelhada
+LATERALIZADAS |= set("""componente_femoral_cr_3 componente_femoral_cr_5 componente_femoral_cr_7 componente_femoral_ps_3 componente_femoral_ps_5 componente_femoral_ps_7 componente_femoral_constrito_5 componente_femoral_dobradica_5
+                 bandeja_tibial_fixa_67 bandeja_tibial_fixa_71 bandeja_tibial_fixa_75 bandeja_tibial_rotatoria_71 bandeja_tibial_revisao_71 bandeja_tibial_dobradica_71 inserto_tibial_cr_71x10 inserto_tibial_cr_71x12
+                 inserto_tibial_cr_71x14 inserto_tibial_ps_71x10 inserto_tibial_ps_71x12 inserto_tibial_ultracongruente_71x10 inserto_tibial_rotatorio_71x10 inserto_tibial_constrito_71x12 inserto_tibial_dobradica_71x12 botao_patelar_29
+                 botao_patelar_32 botao_patelar_35 botao_patelar_38 uni_componente_femoral uni_bandeja_tibial uni_inserto_8 uni_inserto_9 uni_inserto_10
+                 troclea_patelofemoral_2 extensao_joelho_14x75 extensao_joelho_14x135 extensao_joelho_12x75 extensao_joelho_12x75_offset_6 cunha_tibial_5 cunha_tibial_10 cunha_femoral_distal_5
+                 cunha_femoral_distal_10 cone_tibial_p cone_tibial_m cone_tibial_g cone_femoral_p cone_femoral_m manga_tibial_p manga_tibial_m
+                 eixo_dobradica forquilha_dobradica_12 guia_intramedular_femoral guia_corte_distal_femoral medidor_femoral guia_4_em_1_3 guia_4_em_1_5 guia_4_em_1_7
+                 guia_caixa_ps_5 guia_corte_tibial guia_extramedular_tibial placa_prova_tibial_71 torre_e_broca_tibial raspa_quilha_tibial espacador_joelho_10 espacador_joelho_12
+                 pinca_de_corte_patelar impactor_femoral_joelho impactor_tibial_joelho prova_femoral_5 prova_inserto_tibial_71x10 prova_inserto_tibial_71x12 prova_patelar_32""".split())   # artroplastia de joelho
 COLECAO = "Implants_Instruments"          # a mesma coleção usada por atlas.import_implant
 
 
@@ -291,3 +300,33 @@ def preparar_quadril(montagem, side="R"):
         b = fresar_acetabulo(montagem, side); r += b
         if "corte" not in d and d["cavidade"]: abrir_cavidade(montagem, side, b)
     bpy.context.view_layer.update(); return r
+
+
+# ------------------------------------------------------------------ artroplastia de joelho
+def preparar_joelho(montagem, side="R"):
+    """Faz na cena os cortes do fêmur, da tíbia e da patela e abre o lugar de pinos, quilhas e hastes, conforme `montagem`.
+    Leva a patela para a frente (`patela_mm`) e flete o fêmur nas montagens de passo que pedem (`pose`).
+    Devolve os ossos preparados, por nome."""
+    d = _encaixes()["_artroplastia"][montagem]; S = side.upper(); f = -1 if S == "L" else 1; ossos = {}
+    def osso(n):
+        if n not in ossos:
+            p = f"bone.{n}.{S}"; ossos[n] = [o for o in bpy.data.objects if o.name == p] if n == "patella" else [o for o in bpy.data.objects if o.name.startswith(p + ".") and "parte" in o] or osso_com_canal(n, side=side)
+        return ossos[n]
+    ferramentas = []
+    d = dict(d, cortes=[c for c in d["cortes"] if osso(c["osso"])], cavidade=[c for c in d["cavidade"] if osso(c["osso"])])      # sem a patela na cena, segue sem ela
+    for i, c in enumerate(d["cortes"]):
+        o = _solido(f"corte.{montagem}.{i}", [Vector((f * x, y, z)) * .001 for x, y, z in c["v"]], [tuple(t) for t in c["t"]], "osso_esponjoso" if c["osso"] == "patella" else None); alvo = osso(c["osso"]); ferramentas.append((alvo, _retirar(alvo, o, f"corte.{i}")))
+        if c["osso"] == "patella":
+            for b in alvo: b.modifiers[f"corte.{i}"].material_mode = "TRANSFER"
+    for c in d["cavidade"]:
+        alvo = osso(c["osso"])
+        for o in carregar(c["peca"], matriz=_matriz(c["matriz_mm"]), side=side, lod="web", nome="cavidade." + c["peca"]):
+            if o.type == "MESH": ferramentas.append((alvo, _retirar(alvo, o, "cavidade." + o.name)))
+    bpy.context.view_layer.update()
+    for alvo, o in ferramentas: w = o.matrix_world.copy(); o.parent = alvo[0]; o.matrix_world = w
+    if "patela_mm" in d:
+        x, y, z = d["patela_mm"]
+        for b in osso("patella"): b.matrix_world = Matrix.Translation(Vector((f * x, y, z)) * .001) @ b.matrix_world
+    bpy.context.view_layer.update()
+    if "pose" in d: posar(d["pose"], side=side)
+    bpy.context.view_layer.update(); return ossos

@@ -1,0 +1,38 @@
+{
+ "id": "joelho_em_dobradica",
+ "lote": 19,
+ "nome_pt": "Joelho em dobradiça rotatória",
+ "familia_catalogo": "joelho_em_dobradica",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "bandeja_tibial_dobradica_71",
+  "componente_femoral_dobradica_5",
+  "eixo_dobradica",
+  "forquilha_dobradica_12",
+  "inserto_tibial_dobradica_71x12"
+ ],
+ "medidas": [
+  {
+   "medida": "mecanismo",
+   "valor": "eixo transversal na caixa do fêmur e pino que gira na bandeja",
+   "status": "decisao_de_desenho",
+   "observacao": "genérico"
+  },
+  {
+   "medida": "eixo",
+   "valor": "14 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "bucha",
+   "valor": "polietileno de 0,75 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "dimensões",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

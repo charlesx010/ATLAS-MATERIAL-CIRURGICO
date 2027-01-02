@@ -210,6 +210,22 @@ for l in "RL":
         print(f"PASS {m} lado {l}: acetábulo fresado a {r:.1f} mm; fêmur a {topo:.0f} mm do centro")
         for x in [x for x in bpy.data.objects if x.type == "MESH"]: bpy.data.objects.remove(x)
 
+# lote 19: artroplastia de joelho nos dois lados: nenhum osso sobra dentro das peças e os cortes ficam na altura certa
+for l in "RL":
+    g = -1 if l == "L" else 1; D = json.load(open(R + "/catalogo/encaixes.json", encoding="utf-8"))["_artroplastia"]
+    for m in ("joelho_artro_cr", "joelho_artro_ps", "joelho_artro_unicompartimental", "joelho_artro_passo_4_em_1"):
+        atlas.load_region("02_membro_inferior", side=l, layers=["L1"], catalog_root=raiz); ims = [x for x in mat.montar(m, side=l) if x.type == "MESH"]; ob = lambda n: next(x for x in bpy.data.objects if x.name == f"bone.{n}.{l}"); p0 = ob("patella").matrix_world.translation.copy(); os_ = mat.preparar_joelho(m, side=l); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+        alvo = {"femur": ("componente_femoral", "uni_componente", "guia_4_em_1"), "tibia": ("bandeja", "uni_bandeja")}; pior = {}
+        for n, pre in alvo.items():
+            im = [x for x in ims if x.name.startswith(pre)]
+            if not im or n not in os_: continue
+            for b in os_[n]:                                                     # vértices do osso cortado, medidos contra a peça: nenhum fica dentro
+                P_ = [b.matrix_world @ v.co for v in b.evaluated_get(dg).data.vertices]; pior[n] = min([pior.get(n, 9)] + [dist(x, p) for x in im for p in P_])
+        assert pior and min(pior.values()) > -.25, (m, l, pior)
+        if "patela_mm" in D[m]: d_ = (ob("patella").matrix_world.translation - p0) * 1000; v_ = D[m]["patela_mm"]; assert abs(d_.x - g * v_[0]) + abs(d_.y - v_[1]) < .01, (m, l, d_)
+        assert all(abs(x.matrix_world.translation.x) < .1 for x in ims); print(f"PASS {m} lado {l}: osso cortado livre das peças ({', '.join(f'{k} {v:.2f} mm' for k, v in pior.items())})")
+        for x in [x for x in bpy.data.objects if x.type == "MESH"]: bpy.data.objects.remove(x)
+
 # ossos com canal: troca só na cena, fresagem e corte, nos dois lados
 def vol(o):
     import bmesh

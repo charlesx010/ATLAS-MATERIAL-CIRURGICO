@@ -30,8 +30,9 @@ Objetivo: ter pronta uma biblioteca 3D de implantes e instrumentais que encaixe 
 | Corte ósseo na cena | Feito na tíbia: traço da serra e cunha medial que abre, com placa moldada nela |
 | Lote 17 (fixadores especiais) | Aprovado, 55 peças e 6 cenas no osso |
 | Lote 18 (artroplastia de quadril) | Aprovado, 89 peças, 11 montagens e 8 passos no osso |
+| Lote 19 (artroplastia de joelho) | Em aprovação, 71 peças, 9 montagens e 14 passos no osso |
 | Montagens no osso | Placa de úmero proximal com 12 parafusos, a 8 mm do topo do tubérculo maior; haste cefalomedular no fêmur, toda dentro do osso |
-| Próximo passo | Lote 19: artroplastia de joelho |
+| Próximo passo | Aprovação do lote 19 e escolha do lote 20 |
 
 Peças-piloto: parafuso cortical 3,5, parafuso bloqueado 3,5, placa reta bloqueada 3,5 de 7 furos, placa de úmero proximal (tipo PHILOS), haste cefalomedular curta (tipo PFNA) e afastador de Hohmann.
 
@@ -124,7 +125,7 @@ Para começar um lote, basta escrever: *"Aprovado. Use o coordenador-de-lote par
 
 ## 8. Pendências que dependem de você
 
-1. Nenhuma no momento. O lote 19 (artroplastia de joelho) está em produção.
+1. Aprovar o lote 19 (artroplastia de joelho) e escolher o lote 20.
 
 ## 9. Estrutura do repositório
 

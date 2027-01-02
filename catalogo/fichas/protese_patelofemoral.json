@@ -1,0 +1,36 @@
+{
+ "id": "protese_patelofemoral",
+ "lote": 19,
+ "nome_pt": "Prótese patelofemoral: componente troclear",
+ "familia_catalogo": "protese_patelofemoral",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "troclea_patelofemoral_2"
+ ],
+ "medidas": [
+  {
+   "medida": "tamanhos",
+   "valor": "37x34, 41x37, 44x41 e 48x45 mm",
+   "status": "confirmada",
+   "fonte": "https://www.arthrex.com/resources/LB1-0162-EN/ibalance-pfj-system",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "modelado",
+   "valor": "41 mm de largura",
+   "status": "decisao_de_desenho",
+   "observacao": "altura e contorno próprios"
+  },
+  {
+   "medida": "espessura",
+   "valor": "7 mm nas cristas e 2,7 no sulco",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "pinos",
+   "valor": "três, de 5 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "id": "inserto_tibial",
+ "lote": 19,
+ "nome_pt": "Inserto tibial CR, PS, ultracongruente e rotatório",
+ "familia_catalogo": "inserto_tibial",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "inserto_tibial_cr_71x10",
+  "inserto_tibial_cr_71x12",
+  "inserto_tibial_cr_71x14",
+  "inserto_tibial_ps_71x10",
+  "inserto_tibial_ps_71x12",
+  "inserto_tibial_rotatorio_71x10",
+  "inserto_tibial_ultracongruente_71x10"
+ ],
+ "medidas": [
+  {
+   "medida": "espessura mínima",
+   "valor": "10 mm, somada à bandeja",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-the-personalized-knee/persona-the-personalized-knee-surgical-technique1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "tipos",
+   "valor": "CR, congruente, ultracongruente, PS e constrito",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-the-personalized-knee/persona-the-personalized-knee-surgical-technique1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "espessuras modeladas",
+   "valor": "10, 12 e 14 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "raios dos pratos",
+   "valor": "58 e 52 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "pino do PS",
+   "valor": "19 mm acima do prato",
+   "status": "a_confirmar"
+  }
+ ]
+}

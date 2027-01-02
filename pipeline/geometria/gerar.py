@@ -9,7 +9,7 @@ RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 def main():
     qual = sys.argv[1] if len(sys.argv) > 1 else "hi"
-    import anatomicas, cotovelo, especiais, externo, femur, fios, hastes, joelho, kit_corte, kit_hastes, kit_trauma, mao, ombro, parafusos, pe, pelve, placas, quadril_artro
+    import anatomicas, cotovelo, especiais, externo, femur, fios, hastes, joelho, kit_corte, kit_hastes, kit_trauma, mao, ombro, parafusos, pe, pelve, placas, quadril_artro, joelho_artro
     alvo = sys.argv[2:]
     if alvo == ["lote_01"]: alvo = parafusos.ids_lote()
     if alvo == ["lote_02"]: alvo = fios.ids_lote()
@@ -26,10 +26,11 @@ def main():
     if alvo == ["lote_16"]: alvo = kit_corte.ids_lote()
     if alvo == ["lote_17"]: alvo = especiais.ids_lote()
     if alvo == ["lote_18"]: alvo = quadril_artro.ids_lote()
+    if alvo == ["lote_19"]: alvo = joelho_artro.ids_lote()
     if alvo == ["lote_12"]: alvo = hastes.ids_lote()
     if alvo == ["lote_07"]: alvo = mao.ids_lote()
     if alvo == ["lote_05"]: alvo = ombro.ids_lote()
-    for pid in (alvo or list(dict.fromkeys([*PECAS, *parafusos.ids_lote(), *fios.ids_lote(), *placas.ids_lote(), *anatomicas.ids_lote(), *ombro.ids_lote(), *cotovelo.ids_lote(), *mao.ids_lote(), *femur.ids_lote(), *joelho.ids_lote(), *pe.ids_lote(), *pelve.ids_lote(), *hastes.ids_lote(), *externo.ids_lote(), *kit_hastes.ids_lote(), *kit_trauma.ids_lote(), *kit_corte.ids_lote(), *especiais.ids_lote(), *quadril_artro.ids_lote()]))):
+    for pid in (alvo or list(dict.fromkeys([*PECAS, *parafusos.ids_lote(), *fios.ids_lote(), *placas.ids_lote(), *anatomicas.ids_lote(), *ombro.ids_lote(), *cotovelo.ids_lote(), *mao.ids_lote(), *femur.ids_lote(), *joelho.ids_lote(), *pe.ids_lote(), *pelve.ids_lote(), *hastes.ids_lote(), *externo.ids_lote(), *kit_hastes.ids_lote(), *kit_trauma.ids_lote(), *kit_corte.ids_lote(), *especiais.ids_lote(), *quadril_artro.ids_lote(), *joelho_artro.ids_lote()]))):
         t = time.time()
         f = obter(pid)
         out = os.path.join(RAIZ, "build", qual, pid)

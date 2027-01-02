@@ -1,0 +1,37 @@
+{
+ "id": "bandeja_tibial",
+ "lote": 19,
+ "nome_pt": "Bandeja tibial fixa 67, 71 e 75 e rotatória 71",
+ "familia_catalogo": "bandeja_tibial",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "bandeja_tibial_fixa_67",
+  "bandeja_tibial_fixa_71",
+  "bandeja_tibial_fixa_75",
+  "bandeja_tibial_rotatoria_71"
+ ],
+ "medidas": [
+  {
+   "medida": "largura por profundidade",
+   "valor": "67x44, 71x46,5 e 75x49 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "piso",
+   "valor": "3,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "quilha",
+   "valor": "38 mm, com duas aletas",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "contorno",
+   "valor": "simétrico",
+   "status": "decisao_de_desenho",
+   "observacao": "genérico"
+  }
+ ]
+}

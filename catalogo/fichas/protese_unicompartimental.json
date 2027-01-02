@@ -1,0 +1,41 @@
+{
+ "id": "protese_unicompartimental",
+ "lote": 19,
+ "nome_pt": "Prótese unicompartimental medial: fêmur, bandeja e insertos 8, 9 e 10",
+ "familia_catalogo": "protese_unicompartimental",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "uni_bandeja_tibial",
+  "uni_componente_femoral",
+  "uni_inserto_10",
+  "uni_inserto_8",
+  "uni_inserto_9"
+ ],
+ "medidas": [
+  {
+   "medida": "insertos",
+   "valor": "8, 9, 10, 11, 12 e 14 mm",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-partial-knee/1222.7-GLBL-en%20Persona%20Partial%20Surgical%20Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "inclinação posterior",
+   "valor": "5 graus",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-partial-knee/1222.7-GLBL-en%20Persona%20Partial%20Surgical%20Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "corte distal",
+   "valor": "6,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "bandeja",
+   "valor": "46 x 22 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

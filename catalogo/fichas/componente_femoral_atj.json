@@ -1,0 +1,59 @@
+{
+ "id": "componente_femoral_atj",
+ "lote": 19,
+ "nome_pt": "Componente femoral de prótese total: com retenção do cruzado (CR) e estabilizado posterior (PS), três tamanhos",
+ "familia_catalogo": "componente_femoral_de_atj",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "componente_femoral_cr_3",
+  "componente_femoral_cr_5",
+  "componente_femoral_cr_7",
+  "componente_femoral_ps_3",
+  "componente_femoral_ps_5",
+  "componente_femoral_ps_7"
+ ],
+ "medidas": [
+  {
+   "medida": "corte distal",
+   "valor": "9 mm",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-the-personalized-knee/persona-the-personalized-knee-surgical-technique1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "tamanhos",
+   "valor": "1 a 12; modelados três, com nomes próprios 3, 5 e 7",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-the-personalized-knee/persona-the-personalized-knee-surgical-technique1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura",
+   "valor": "65, 70 e 75 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "espessura posterior",
+   "valor": "9 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "raios da curva lateral",
+   "valor": "21, 50 e 24 mm no tamanho 5",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "simetria",
+   "valor": "côndilos iguais e sulco 3 mm lateral",
+   "status": "decisao_de_desenho",
+   "observacao": "a mesma malha serve aos dois lados, espelhada"
+  },
+  {
+   "medida": "face interna",
+   "valor": "fosca, com rebaixo para o cimento",
+   "status": "decisao_de_desenho",
+   "observacao": "desenho próprio"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "impactores_e_provas_de_joelho",
+ "lote": 19,
+ "nome_pt": "Impactores de fêmur e tíbia e provas de fêmur, inserto e patela",
+ "familia_catalogo": "guias_de_corte_de_atj_kit",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "impactor_femoral_joelho",
+  "impactor_tibial_joelho",
+  "prova_femoral_5",
+  "prova_inserto_tibial_71x10",
+  "prova_inserto_tibial_71x12",
+  "prova_patelar_32"
+ ],
+ "medidas": [
+  {
+   "medida": "cores",
+   "valor": "azul e verde por espessura",
+   "status": "decisao_de_desenho",
+   "observacao": "não seguem código de fabricante"
+  },
+  {
+   "medida": "dimensões das provas",
+   "valor": "iguais às do implante",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "impactores",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

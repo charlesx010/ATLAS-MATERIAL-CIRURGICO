@@ -206,16 +206,16 @@ anel_de_reforco_e_gaiola;Anel de reforço e gaiola;reinforcement ring and cage;a
 cunha_acetabular_porosa;Cunha acetabular porosa;porous acetabular augment;artroplastia;quadril;quadril;10-20 mm;titânio poroso;B;7;aprovado
 parafuso_acetabular;Parafuso acetabular;acetabular screw;artroplastia;quadril;quadril;6,5 mm, 15-60 mm;titânio;A;7;aprovado
 restritor_de_cimento;Restritor de cimento;cement restrictor;artroplastia;quadril;quadril;8-20 mm;polietileno;A;7;aprovado
-componente_femoral_de_atj;Componente femoral de ATJ;TKA femoral component;artroplastia;joelho;joelho;"CR, PS; tamanhos 1-10, D/E";cromo-cobalto;C;7;planejado
-bandeja_tibial;Bandeja tibial;tibial baseplate;artroplastia;joelho;joelho;fixa, rotatória;titânio, cromo-cobalto;B;7;planejado
-inserto_tibial;Inserto tibial;tibial insert;artroplastia;joelho;joelho;CR, PS, ultracongruente, 9-20 mm;polietileno;C;7;planejado
-botao_patelar;Botão patelar;patellar button;artroplastia;joelho;joelho;26-41 mm;polietileno;A;7;planejado
-protese_unicompartimental;Prótese unicompartimental;unicompartmental knee;artroplastia;joelho;joelho;medial, lateral;cromo-cobalto, polietileno;C;7;planejado
-protese_patelofemoral;Prótese patelofemoral;patellofemoral arthroplasty;artroplastia;joelho;joelho;D/E;cromo-cobalto, polietileno;C;7;planejado
-joelho_de_revisao_constrito;Joelho de revisão constrito;constrained revision knee;artroplastia;joelho;joelho;CCK, hastes, cunhas;cromo-cobalto, titânio;C;7;planejado
-joelho_em_dobradica;Joelho em dobradiça;hinged knee;artroplastia;joelho;joelho;rotatório;cromo-cobalto;C;7;planejado
-cones_e_mangas_metafisarias;Cones e mangas metafisárias;metaphyseal cones and sleeves;artroplastia;joelho;joelho;femoral, tibial;titânio poroso;B;7;planejado
-guias_de_corte_de_atj_kit;Guias de corte de ATJ (kit);TKA cutting guides;artroplastia;joelho;joelho;femoral 4 em 1, tibial, intramedular;aço;C;7;planejado
+componente_femoral_de_atj;Componente femoral de ATJ;TKA femoral component;artroplastia;joelho;joelho;"CR, PS; tamanhos 1-10, D/E";cromo-cobalto;C;7;em_aprovacao
+bandeja_tibial;Bandeja tibial;tibial baseplate;artroplastia;joelho;joelho;fixa, rotatória;titânio, cromo-cobalto;B;7;em_aprovacao
+inserto_tibial;Inserto tibial;tibial insert;artroplastia;joelho;joelho;CR, PS, ultracongruente, 9-20 mm;polietileno;C;7;em_aprovacao
+botao_patelar;Botão patelar;patellar button;artroplastia;joelho;joelho;26-41 mm;polietileno;A;7;em_aprovacao
+protese_unicompartimental;Prótese unicompartimental;unicompartmental knee;artroplastia;joelho;joelho;medial, lateral;cromo-cobalto, polietileno;C;7;em_aprovacao
+protese_patelofemoral;Prótese patelofemoral;patellofemoral arthroplasty;artroplastia;joelho;joelho;D/E;cromo-cobalto, polietileno;C;7;em_aprovacao
+joelho_de_revisao_constrito;Joelho de revisão constrito;constrained revision knee;artroplastia;joelho;joelho;CCK, hastes, cunhas;cromo-cobalto, titânio;C;7;em_aprovacao
+joelho_em_dobradica;Joelho em dobradiça;hinged knee;artroplastia;joelho;joelho;rotatório;cromo-cobalto;C;7;em_aprovacao
+cones_e_mangas_metafisarias;Cones e mangas metafisárias;metaphyseal cones and sleeves;artroplastia;joelho;joelho;femoral, tibial;titânio poroso;B;7;em_aprovacao
+guias_de_corte_de_atj_kit;Guias de corte de ATJ (kit);TKA cutting guides;artroplastia;joelho;joelho;femoral 4 em 1, tibial, intramedular;aço;C;7;em_aprovacao
 protese_anatomica_de_ombro;Prótese anatômica de ombro;anatomic shoulder arthroplasty;artroplastia;ombro_cotovelo_outros;ombro;haste, cabeça, glenoide;titânio, cromo-cobalto, polietileno;C;7;planejado
 protese_reversa_de_ombro;Prótese reversa de ombro;reverse shoulder arthroplasty;artroplastia;ombro_cotovelo_outros;ombro;glenosfera 36-42, metaglene, bandeja, inserto;titânio, cromo-cobalto, polietileno;C;7;planejado
 hemiartroplastia_de_ombro_para_fratura;Hemiartroplastia de ombro para fratura;fracture shoulder hemiarthroplasty;artroplastia;ombro_cotovelo_outros;ombro;com aletas;titânio, cromo-cobalto;C;7;planejado

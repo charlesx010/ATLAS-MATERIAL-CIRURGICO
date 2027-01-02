@@ -6,6 +6,10 @@
  "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
+  "botao_patelar_29",
+  "botao_patelar_32",
+  "botao_patelar_35",
+  "botao_patelar_38",
   "botao_sindesmose"
  ],
  "medidas": [

@@ -1,0 +1,92 @@
+{
+ "id": "guias_de_corte_atj",
+ "lote": 19,
+ "nome_pt": "Guias de corte e preparo de prótese total de joelho",
+ "familia_catalogo": "guias_de_corte_de_atj_kit",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "espacador_joelho_10",
+  "espacador_joelho_12",
+  "guia_4_em_1_3",
+  "guia_4_em_1_5",
+  "guia_4_em_1_7",
+  "guia_caixa_ps_5",
+  "guia_corte_distal_femoral",
+  "guia_corte_tibial",
+  "guia_extramedular_tibial",
+  "guia_intramedular_femoral",
+  "medidor_femoral",
+  "pinca_de_corte_patelar",
+  "placa_prova_tibial_71",
+  "raspa_quilha_tibial",
+  "torre_e_broca_tibial"
+ ],
+ "medidas": [
+  {
+   "medida": "haste intramedular",
+   "valor": "8 mm de diâmetro",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-the-personalized-knee/persona-the-personalized-knee-surgical-technique1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "lâmina de serra",
+   "valor": "1,27 mm; fendas do modelo com 1,4",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-the-personalized-knee/persona-the-personalized-knee-surgical-technique1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "rotação externa do medidor",
+   "valor": "3 graus sobre os côndilos posteriores",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-the-personalized-knee/persona-the-personalized-knee-surgical-technique1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "apalpador tibial",
+   "valor": "2 e 10 mm",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-the-personalized-knee/persona-the-personalized-knee-surgical-technique1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "inclinação da guia tibial",
+   "valor": "3 graus, a indicada para o PS",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-the-personalized-knee/persona-the-personalized-knee-surgical-technique1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "broca da quilha",
+   "valor": "15,7 mm",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-the-personalized-knee/persona-the-personalized-knee-surgical-technique1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "pinos",
+   "valor": "3,2 mm; furos do modelo com 3,4",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-the-personalized-knee/persona-the-personalized-knee-surgical-technique1.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "valgo da placa",
+   "valor": "6 graus",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "haste-guia",
+   "valor": "215 mm dentro do osso",
+   "status": "decisao_de_desenho",
+   "observacao": "para caber no canal curvo do atlas"
+  },
+  {
+   "medida": "dimensões dos blocos",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  }
+ ]
+}

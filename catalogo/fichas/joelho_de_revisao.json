@@ -1,0 +1,74 @@
+{
+ "id": "joelho_de_revisao",
+ "lote": 19,
+ "nome_pt": "Joelho de revisão constrito, com hastes e cunhas",
+ "familia_catalogo": "joelho_de_revisao_constrito",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "bandeja_tibial_revisao_71",
+  "componente_femoral_constrito_5",
+  "cunha_femoral_distal_10",
+  "cunha_femoral_distal_5",
+  "cunha_tibial_10",
+  "cunha_tibial_5",
+  "extensao_joelho_12x75",
+  "extensao_joelho_12x75_offset_6",
+  "extensao_joelho_14x135",
+  "extensao_joelho_14x75",
+  "inserto_tibial_constrito_71x12"
+ ],
+ "medidas": [
+  {
+   "medida": "cunhas tibiais",
+   "valor": "5, 10 e 15 mm; modeladas 5 e 10",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-revision-knee-system/1832.3%20Persona%20Revision%20Surgical%20Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cunhas femorais distais",
+   "valor": "5, 10 e 15 mm; modeladas 5 e 10",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-revision-knee-system/1832.3%20Persona%20Revision%20Surgical%20Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "desvio da haste",
+   "valor": "3 e 6 mm; modelado 6",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-revision-knee-system/1832.3%20Persona%20Revision%20Surgical%20Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "hastes",
+   "valor": "diâmetros de 10 a 24 mm, lisas e estriadas",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-revision-knee-system/1832.3%20Persona%20Revision%20Surgical%20Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "valgo da haste no sistema consultado",
+   "valor": "6 graus",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-revision-knee-system/1832.3%20Persona%20Revision%20Surgical%20Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "valgo da haste no modelo",
+   "valor": "7 graus, com 4 de flexão",
+   "status": "decisao_de_desenho",
+   "observacao": "segue o canal do fêmur do atlas"
+  },
+  {
+   "medida": "comprimento das hastes",
+   "valor": "75 e 135 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "pino do inserto",
+   "valor": "26,5 mm acima do prato",
+   "status": "a_confirmar"
+  }
+ ]
+}

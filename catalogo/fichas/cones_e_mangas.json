@@ -1,0 +1,41 @@
+{
+ "id": "cones_e_mangas",
+ "lote": 19,
+ "nome_pt": "Cones metafisários de tíbia e fêmur e mangas de tíbia",
+ "familia_catalogo": "cones_e_mangas_metafisarias",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "cone_femoral_m",
+  "cone_femoral_p",
+  "cone_tibial_g",
+  "cone_tibial_m",
+  "cone_tibial_p",
+  "manga_tibial_m",
+  "manga_tibial_p"
+ ],
+ "medidas": [
+  {
+   "medida": "tamanhos",
+   "valor": "cones centrais de tíbia PP, P, M e G; de fêmur P, M, G e GG",
+   "status": "confirmada",
+   "fonte": "https://www.zimmerbiomet.com/content/dam/zb-corporate/en/education-resources/surgical-techniques/specialties/knee/persona-revision-knee-system/1832.3%20Persona%20Revision%20Surgical%20Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "cones modelados",
+   "valor": "42, 48 e 54 mm na tíbia; 44 e 50 no fêmur",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "parede",
+   "valor": "3,2 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "mangas",
+   "valor": "40 e 48 mm, sete degraus",
+   "status": "a_confirmar"
+  }
+ ]
+}
