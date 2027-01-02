@@ -6,10 +6,12 @@
  "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
+  "arruela_espacadora_4",
   "arruela_espiculada_13",
   "arruela_lisa_10",
   "arruela_lisa_13",
-  "arruela_lisa_7"
+  "arruela_lisa_7",
+  "arruela_ranhurada"
  ],
  "medidas": [
   {

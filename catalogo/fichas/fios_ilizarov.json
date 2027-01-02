@@ -1,0 +1,38 @@
+{
+ "id": "fios_ilizarov",
+ "lote": 17,
+ "nome_pt": "Fio de Ilizarov 1,8 x 400 e versões já cortadas para a cena",
+ "familia_catalogo": "fixador_circular_tipo_ilizarov",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "fio_ilizarov_1p8x400",
+  "fio_ilizarov_cortado_200",
+  "fio_ilizarov_oliva_cortado_200"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro, comprimento e ponta",
+   "valor": "1,8 x 400 mm",
+   "status": "confirmada",
+   "fonte": "https://www.orthopaedic-implants.com/external-fixators/external-fixation-system/ilizarov-3.php",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "versões cortadas",
+   "valor": "200 mm, com e sem oliva",
+   "status": "decisao_de_desenho",
+   "observacao": "como ficam depois de tensionar e cortar"
+  },
+  {
+   "medida": "forma da ponta",
+   "valor": "chata, de dois cortes",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "oliva",
+   "valor": "4,5 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

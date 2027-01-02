@@ -93,6 +93,13 @@ def main():
             o.rotation_mode = "XYZ"; o.rotation_euler = (math.radians(90), 0, 0) if grampo else (0, 0, 0) if plana else (0, math.radians(-90), 0)
             o.location = (larg / 2, y, 0) if plana or grampo else (-max(o.dimensions.z for o in novos) if foco else 0, y, larg / 2)
         y -= larg * 1.15
+    if "--mesa" in a:                        # peças soltas na mesa: id:rx:ry:rz:x:y;... (graus e mm)
+        from mathutils import Matrix
+        for it in op("--mesa", "").split(";"):
+            i, *v = it.split(":"); v = [float(x) for x in v] + [0] * (5 - len(v)); antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{RAIZ}/modelos/hi/{i}.glb"); novos = [o for o in bpy.data.objects if o not in antes and o.type == "MESH"]
+            M = Euler([math.radians(x) for x in v[:3]]).to_matrix().to_4x4(); z = min((M @ o.matrix_world @ w.co).z for o in novos for w in o.data.vertices)
+            for o in novos: o.matrix_world = Matrix.Translation((v[3] / 1000, v[4] / 1000, -z)) @ M @ o.matrix_world
+        grupo = ["mesa"]
     if not grupo: bpy.ops.import_scene.gltf(filepath=f"{RAIZ}/modelos/hi/{pid}.glb")
     bpy.context.view_layer.update()
     obs = [o for o in bpy.data.objects if o.type == "MESH"]
@@ -101,6 +108,7 @@ def main():
         rot, direcao = (0, -78, 12), (0, -1, .42)
     if grupo: rot, direcao = (0, 0, 0), (.62 if foco else -.62, -.62, .62)
     if grupo and grupo[0].startswith("placa"): direcao = (-.30, -1, 1.05)
+    if "--mesa" in a: direcao = tuple(float(x) for x in op("--dir", "-.25,-1,.95").split(","))
     R = Euler([math.radians(x) for x in rot]).to_matrix().to_4x4()
     for o in obs:
         o.rotation_mode = "XYZ"; o.matrix_world = R @ o.matrix_world

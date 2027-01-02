@@ -162,6 +162,15 @@ LOTE_04 = {
     "sinf_rx": (["hip_bone", "contra"], "placa_na_sinfise", (0, -1, 0.1), 0.03),
     "supra_rx": (["hip_bone", "femur"], "placa_suprapectinea_no_acetabulo", (0.1, -1, 0.1), 0.03),
     "parede_rx": (["hip_bone", "femur"], "placa_na_parede_posterior", (1, 0.1, 0.05), 0.03),
+    "z_il": (["tibia", "fibula"], "ilizarov_na_tibia", (.45, -1, .35), 0.0),
+    "z_il_l": (["tibia", "fibula"], "ilizarov_na_tibia", (1, .1, .2), 0.0),
+    "z_te": (["tibia", "fibula"], "ilizarov_tensionar_fio", (.55, -1, .6), 0.0),
+    "z_hx": (["tibia", "fibula"], "hexapode_na_tibia", (.45, -1, .3), 0.0),
+    "z_hx_l": (["tibia", "fibula"], "hexapode_na_tibia", (1, -.1, .2), 0.0),
+    "z_gc": (["hip_bone", "sacrum", "contra"], "grampo_em_c_na_bacia", (-.22, -1, .6), 0.0),
+    "z_gc_s": (["hip_bone", "sacrum", "contra"], "grampo_em_c_na_bacia", (-.15, -.35, 1), 0.0),
+    "z_mc": (MAOS + [f"{n}_metacarpal" for n in DEDOS], "minifixador_no_quinto_metacarpo", (.55, 1, .15), 0.0),
+    "z_fa": (MAOS + [f"{n}_metacarpal" for n in DEDOS], "minifixador_na_falange_proximal", (-.25, 1, .15), 0.0),
     "tuberculo": (["humerus"], "placa_no_tuberculo_maior", (-1, -.35, .12), .014),
 }
 
@@ -242,7 +251,7 @@ def main():
         if qb == "k_t2": P = [p for p in P if p.z < -.34] + [Vector((0, 0, -.33)), Vector((.02, 0, -.79))]
         if qb in ("k_c1", "k_c3", "k_c4", "k_c5", "k_d1", "k_d2", "k_d3", "k_d4"): P += [Vector((.03, 0, .03)), Vector((-.03, 0, -.16))]
         if qb in ("k_t1", "k_t3", "k_t4"): P += [Vector((.03, 0, -.52))]
-    PERTO = {"k_u1": 95, "k_u2": 105, "k_u3": 135, "k_u4": 105, "k_u5": 125, "k_u6": 150, "k_u7": 145, "k_f2": 200, "k_f3": 230, "x_t1": 190, "x_t2": 210, "x_t3": 340, "x_t4": 95, "x_fb": 200, "x_c1": 250, "x_c2": 160, "x_p5": 130, "x_om": 130}                       # raio do quadro, em mm, em volta do ponto de trabalho
+    PERTO = {"k_u1": 95, "k_u2": 105, "k_u3": 135, "k_u4": 105, "k_u5": 125, "k_u6": 150, "k_u7": 145, "k_f2": 200, "k_f3": 230, "x_t1": 190, "x_t2": 210, "x_t3": 340, "x_t4": 95, "x_fb": 200, "x_c1": 250, "x_c2": 160, "x_p5": 130, "x_om": 130, "z_te": 210}                       # raio do quadro, em mm, em volta do ponto de trabalho
     if q == "x_t4": C_ = mat._corte("osteotomia_medial_da_tibia", "R"); P = [C_[1] + C_[2] * .03 + Vector(v) * .075 for v in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1))]
     elif q in PERTO:
         alvo_ = next((o for o in ims if o.name.startswith(("broca", "chave", "ponteira", "medidor"))), ims[0]).matrix_world.translation.copy(); P = [p for p in (o.matrix_world @ v.co for o in ims for v in list(o.data.vertices)[::9]) if (p - alvo_).length < PERTO[q] / 1000] + [alvo_ + Vector((0, 0, k * PERTO[q] / 2000)) for k in (-1, 1)]

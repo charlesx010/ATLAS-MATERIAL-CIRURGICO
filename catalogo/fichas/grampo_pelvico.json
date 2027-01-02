@@ -1,0 +1,51 @@
+{
+ "id": "grampo_pelvico",
+ "lote": 17,
+ "nome_pt": "Grampo pélvico em C e pregos de 190 e 210 mm",
+ "familia_catalogo": "grampo_pelvico_em_c",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "grampo_pelvico_em_c",
+  "prego_grampo_c_190",
+  "prego_grampo_c_210"
+ ],
+ "medidas": [
+  {
+   "medida": "pregos",
+   "valor": "canulados, 190 e 210 mm, com dentes na ponta",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedfiles/main/content/ortho/pelvic_c-clamp.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "partes",
+   "valor": "trilho interno, dois externos, braços superiores e inferiores, tubos rosqueados",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedfiles/main/content/ortho/pelvic_c-clamp.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "chave do tubo",
+   "valor": "11 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedfiles/main/content/ortho/pelvic_c-clamp.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "altura do quadro",
+   "valor": "330 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "diâmetro do prego",
+   "valor": "ponta de 6 e ombro de 11 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "trilho",
+   "valor": "15 e 23 mm de lado",
+   "status": "a_confirmar"
+  }
+ ]
+}

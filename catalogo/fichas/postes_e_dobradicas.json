@@ -1,0 +1,58 @@
+{
+ "id": "postes_e_dobradicas",
+ "lote": 17,
+ "nome_pt": "Postes, dobradiças, placas de conexão e soquetes",
+ "familia_catalogo": "fixador_circular_tipo_ilizarov",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "dobradica_femea",
+  "dobradica_macho",
+  "placa_conexao_3f",
+  "placa_conexao_5f",
+  "poste_femea_3f",
+  "poste_macho_3f",
+  "soquete_20",
+  "soquete_40"
+ ],
+ "medidas": [
+  {
+   "medida": "postes",
+   "valor": "macho e fêmea, 3 furos",
+   "status": "confirmada",
+   "fonte": "https://www.orthopaedic-implants.com/external-fixators/external-fixation-system/ilizarov-3.php",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "dobradiças",
+   "valor": "macho e fêmea",
+   "status": "confirmada",
+   "fonte": "https://www.orthopaedic-implants.com/external-fixators/external-fixation-system/ilizarov-3.php",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "placas de conexão",
+   "valor": "3 e 5 furos",
+   "status": "confirmada",
+   "fonte": "https://www.orthopaedic-implants.com/external-fixators/external-fixation-system/ilizarov-3.php",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "soquetes",
+   "valor": "20 e 40 mm",
+   "status": "confirmada",
+   "fonte": "https://www.orthopaedic-implants.com/external-fixators/external-fixation-system/ilizarov-3.php",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "seção",
+   "valor": "12 x 6 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "distância entre furos",
+   "valor": "12 e 14 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

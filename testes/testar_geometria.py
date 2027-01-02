@@ -188,6 +188,29 @@ for k_, v_ in K16.items():
         if i["peca"].startswith("martelo_osseo"):                             # a face bate no centro da cabeça do osteótomo, sem entrar
             A, B = np.array(i["matriz_mm"]), next(np.array(j["matriz_mm"]) for j in v_ if j["peca"].startswith("osteotomo")); t_ = B[:3, 3] + B[:3, 2] * 200; ok(abs(A[:3, 0] @ B[:3, 2]) > .9999 and abs(np.linalg.norm(A[:3, 3] - t_) - 26) < .05, f"{k_}: martelo fora do eixo")
         if "dobradica_mm" in i: ok(8 <= i["dobradica_mm"] <= 15, f"{k_}: dobradiça lateral de {i['dobradica_mm']} mm")
+# lote 17: fixadores especiais
+import especiais as _e7
+ok(len(_e7.PECAS) == 55, f"peças do lote 17: {len(_e7.PECAS)}"); _q7 = QUALIDADE["web"]
+for p_ in _e7.ids_lote():                                                 # nenhuma parte entra na outra
+    d_ = [(a, b[0]) for a, b in _e7.obter(p_)(_q7).items()]
+    for i in range(len(d_)):
+        for j in range(i): x_ = (d_[i][1] ^ d_[j][1]).volume(); ok(x_ < .3, f"{p_}: {d_[j][0]} e {d_[i][0]} se cruzam ({x_:.2f} mm3)")
+for t_, (L_, lo_, hi_) in _e7.HASTES_HEX.items():                         # a haste corre no curso inteiro, sem bater nem soltar do tubo
+    d_ = {a: b[0] for a, b in _e7.obter(f"haste_hexapode_{t_}")(_q7).items()}
+    for x in (lo_, hi_): h_ = d_["haste"].translate([0, 0, x - L_]); x_ = sum((h_ ^ d_[n]).volume() for n in ("olhal_a", "tubo", "anel_ajuste")); ok(x_ < .3 and h_.bounding_box()[2] < d_["tubo"].bounding_box()[5], f"haste hexápode {t_} em {x} mm: cruza {x_:.2f} mm3")
+for d_ in (140, 160, 180, 200):                                           # os dois meios anéis fecham no degrau, com os furos casados
+    a_ = _e7.obter(f"meio_anel_{d_}")(_q7)["anel"][0]; b_ = a_.rotate([0, 0, 180]); ok((a_ ^ b_).volume() < .3 and a_.min_gap(b_, 5) < .1, f"meio anel {d_} não fecha")
+K17 = {k: v for k, v in enc["_montagens"].items() if k.startswith(("ilizarov_", "hexapode_", "grampo_em_c", "minifixador_"))}; ok(len(K17) == 6, f"cenas do lote 17: {len(K17)}"); _c7 = {}
+def _s7(p):
+    if p not in _c7: _c7[p] = {a: b[0] for a, b in trauma.obter(p)(_q7).items()}
+    return _c7[p]
+for k_, v_ in K17.items():                                                # cada montagem: peças existem, matriz rígida e nada se cruza
+    sol_ = []
+    for i in v_:
+        ok(i["peca"] in ids["hi"] and i["peca"] in ids["web"], f"{k_}: {i['peca']} sem modelo"); M = np.array(i["matriz_mm"])[:3]; ok(abs(np.linalg.det(M[:, :3]) - 1) < 1e-3, f"{k_}: matriz não rígida"); ds_ = i.get("deslocar_mm", {})
+        sol_.append(_e7.soma(m.translate([0, 0, ds_.get(a, 0)]) for a, m in _s7(i["peca"]).items()).transform(M)); ok(i.get("dentro_mm", 9) > 5, f"{k_}: {i['peca']} com só {i.get('dentro_mm')} mm de osso")
+        if "haste" in ds_: L_, lo_, hi_ = _e7.HASTES_HEX[i["peca"].split("_")[-1]]; ok(lo_ <= L_ + ds_["haste"] <= hi_, f"{k_}: haste fora do curso")
+    x_ = max((sol_[a] ^ sol_[b]).volume() for a in range(len(sol_)) for b in range(a)); ok(x_ < .5, f"{k_}: peças se cruzam ({x_:.2f} mm3)"); ok(v_[0]["quadro_ao_osso_mm"] >= 15, f"{k_}: quadro a {v_[0]['quadro_ao_osso_mm']} mm do osso")
 DIAM = lambda p: float(re.search(r"_(\d+(?:p\d+)?)(?:_r\w*?)?x\d+$", p)[1].replace("p", "."))
 PONTA = {"placa_medial_na_escapula": 3.3}                              # a borda do atlas é mais fina que o menor parafuso (8 mm)
 for nome, (fm, mg) in L4.items():

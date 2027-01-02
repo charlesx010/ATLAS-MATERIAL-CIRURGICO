@@ -183,6 +183,18 @@ for l in "RL":
     obs = {x["parte"]: x for x in mat.carregar("goiva_dupla_acao_23", side=l)}; pt = lambda p, k: obs[p].matrix_world @ Vector((k * .007, 0, .024)); ini = {k: x.matrix_world.copy() for k, x in obs.items()}; mat.abrir_pinca(list(obs.values()), 16); bpy.context.view_layer.update()
     df = max((pt("mandibula_" + k, e) - pt("cabo_" + k, e)).length for k, e in (("a", 1), ("b", -1))); mat.abrir_pinca(list(obs.values()), -16); bpy.context.view_layer.update(); volta = max((obs[k].matrix_world.translation - ini[k].translation).length for k in ini); assert df < 1e-5 and volta < 1e-6, (l, df, volta); print(f"PASS goiva de dupla ação lado {l}: cabos e mandíbulas seguem presos nos pinos ao abrir")
 
+# lote 17: fixadores especiais nos dois lados, com fios e pinos dentro do osso certo e o resto do quadro longe
+for reg, n_, cenas in (("02_membro_inferior", "tibia", ("ilizarov_na_tibia", "ilizarov_tensionar_fio", "hexapode_na_tibia")), ("01_membro_superior", "fifth_metacarpal", ("minifixador_no_quinto_metacarpo",)), ("01_membro_superior", "proximal_phalanx_of_second_finger_of_hand", ("minifixador_na_falange_proximal",))):
+    for l in "RL":
+        atlas.load_region(reg, side=l, layers=["L1"], catalog_root=raiz); o = next(x for x in bpy.data.objects if x.name == f"bone.{n_}.{l}")
+        for m in cenas:
+            ims = [x for x in mat.montar(m, side=l) if x.type == "MESH"]; furam = lambda x: x.name.startswith(("fio_", "pino_")); eixo = lambda x: (lambda z: [x.matrix_world @ Vector((0, 0, min(z) + (max(z) - min(z)) * k / 80)) for k in range(81)])([v.co.z for v in x.data.vertices]); per = [min(dist(o, p) for p in eixo(x)) for x in ims if furam(x)]; resto = min(dist(o, x.matrix_world @ v.co) for x in ims if not furam(x) for v in list(x.data.vertices)[::9])
+            assert resto > 15 and max(per) < -1, (m, l, resto, per)                # todo fio e todo pino passa por dentro do osso
+            if "hexapode" in m:                                                  # cada haste termina no centro das duas juntas
+                J = [x.matrix_world.translation for x in ims if x.get("parte") == "garfo"]; H = [x for x in ims if x.get("parte") == "haste"]; assert len(J) == 12 and len(H) == 6, (len(J), len(H)); df = max(min((h.matrix_world @ Vector((0, 0, .145)) - j).length for j in J) for h in H); assert df < 2e-5, df
+            print(f"PASS {m} lado {l}: {len(ims)} malhas, quadro a {resto:.1f} mm do osso")
+            for x in ims: bpy.data.objects.remove(x)
+
 # ossos com canal: troca só na cena, fresagem e corte, nos dois lados
 def vol(o):
     import bmesh
@@ -211,5 +223,5 @@ for l in "RL":
 # função original do atlas apontando para a nossa biblioteca
 for pid in mat.listar():
     obs = atlas.load_implant(pid, cache_dir=R + "/modelos/hi")
-    d, _ = caixa(obs); assert .004 < max(d) < (1.01 if "fio_guia_oliva" in pid else .51 if "fio_gigli" in pid else .49 if "fresa_flexivel" in pid else .46), (pid, d)
+    d, _ = caixa(obs); assert .004 < max(d) < (1.01 if "fio_guia_oliva" in pid else .62 if pid == "grampo_pelvico_em_c" else .51 if "fio_gigli" in pid else .49 if "fresa_flexivel" in pid else .46), (pid, d)
 print(f"PASS atlas.load_implant original carregou {len(mat.listar())} peças em metros")

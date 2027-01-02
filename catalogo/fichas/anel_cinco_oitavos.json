@@ -1,0 +1,25 @@
+{
+ "id": "anel_cinco_oitavos",
+ "lote": 17,
+ "nome_pt": "Anel de 5/8, 160 mm",
+ "familia_catalogo": "fixador_circular_tipo_ilizarov",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "anel_cinco_oitavos_160"
+ ],
+ "medidas": [
+  {
+   "medida": "tamanho",
+   "valor": "160 mm",
+   "status": "confirmada",
+   "fonte": "https://www.orthopaedic-implants.com/external-fixators/external-fixation-system/ilizarov-3.php",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura e espessura",
+   "valor": "14 x 5 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

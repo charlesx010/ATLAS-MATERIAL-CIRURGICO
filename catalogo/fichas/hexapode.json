@@ -1,0 +1,53 @@
+{
+ "id": "hexapode",
+ "lote": 17,
+ "nome_pt": "Hexápode: anéis 155 e 180, juntas e hastes curta, média e longa",
+ "familia_catalogo": "hexapode",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "anel_hexapode_155",
+  "anel_hexapode_180",
+  "haste_hexapode_curta",
+  "haste_hexapode_longa",
+  "haste_hexapode_media",
+  "junta_hexapode"
+ ],
+ "medidas": [
+  {
+   "medida": "anel",
+   "valor": "155 mm, inteiro",
+   "status": "confirmada",
+   "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7744669/",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "princípio",
+   "valor": "dois anéis e seis hastes telescópicas oblíquas",
+   "status": "confirmada",
+   "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12088101/",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "anel maior",
+   "valor": "180 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "largura e espessura",
+   "valor": "16 x 8 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "curso das hastes",
+   "valor": "91-125, 118-175 e 165-265 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "forma",
+   "valor": "três orelhas com dois furos",
+   "status": "decisao_de_desenho",
+   "observacao": "própria, sem copiar modelo comercial"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id": "aneis_ilizarov",
+ "lote": 17,
+ "nome_pt": "Meio anel 140, 160, 180 e 200 mm",
+ "familia_catalogo": "fixador_circular_tipo_ilizarov",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "meio_anel_140",
+  "meio_anel_160",
+  "meio_anel_180",
+  "meio_anel_200"
+ ],
+ "medidas": [
+  {
+   "medida": "tamanhos",
+   "valor": "meio anel de 80 a 220 mm; modelados 140, 160, 180 e 200",
+   "status": "confirmada",
+   "fonte": "https://www.orthopaedic-implants.com/external-fixators/external-fixation-system/ilizarov-3.php",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "largura",
+   "valor": "14 mm (anel de 150 por dentro e 178 por fora)",
+   "status": "confirmada",
+   "fonte": "https://www.epj-conferences.org/articles/epjconf/pdf/2010/05/epjconf_ICEM14_21002.pdf",
+   "leitura": "trecho de busca"
+  },
+  {
+   "medida": "espessura",
+   "valor": "5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "furos",
+   "valor": "8 mm, a cada 12 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "emenda",
+   "valor": "degrau de meia espessura",
+   "status": "decisao_de_desenho",
+   "observacao": "fecha o anel no mesmo plano"
+  }
+ ]
+}

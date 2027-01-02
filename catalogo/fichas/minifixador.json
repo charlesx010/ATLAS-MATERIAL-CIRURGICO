@@ -1,0 +1,75 @@
+{
+ "id": "minifixador",
+ "lote": 17,
+ "nome_pt": "Minifixador: fios, barras de 3 mm e conectores",
+ "familia_catalogo": "minifixador_de_mao",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "barra_angulada_3",
+  "barra_mini_3x25",
+  "barra_mini_3x45",
+  "barra_mini_3x60",
+  "barra_mini_3x75",
+  "conector_mini_barra_barra",
+  "conector_mini_fio_1p25",
+  "conector_mini_fio_1p6",
+  "fio_mini_1p25x100",
+  "fio_mini_1p6x100",
+  "fio_mini_cortado_1p25x50",
+  "fio_mini_cortado_1p6x55"
+ ],
+ "medidas": [
+  {
+   "medida": "fios",
+   "valor": "1,25 e 1,6 mm, 100 mm, ponta rosqueada",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/Mini_External_Fixator.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "barras",
+   "valor": "3 mm, 25, 45, 60 e 75 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/Mini_External_Fixator.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "barra angulada",
+   "valor": "3 mm, braços de 18 e 26 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/Mini_External_Fixator.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "porcas",
+   "valor": "5,5 mm",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/Mini_External_Fixator.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "conectores",
+   "valor": "para dois fios, giratório; barra com barra",
+   "status": "confirmada",
+   "fonte": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/Mini_External_Fixator.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "distância entre os dois fios",
+   "valor": "6,2 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "dimensões dos conectores",
+   "valor": "cerca de 12 x 12 x 20 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "fios cortados",
+   "valor": "50 e 55 mm",
+   "status": "decisao_de_desenho",
+   "observacao": "como ficam depois da montagem"
+  }
+ ]
+}

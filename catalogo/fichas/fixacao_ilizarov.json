@@ -1,0 +1,51 @@
+{
+ "id": "fixacao_ilizarov",
+ "lote": 17,
+ "nome_pt": "Parafusos de fio, parafuso de conexão, porca e arruelas",
+ "familia_catalogo": "fixador_circular_tipo_ilizarov",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "arruela_espacadora_4",
+  "arruela_ranhurada",
+  "parafuso_conexao_16",
+  "parafuso_conexao_30",
+  "parafuso_conexao_42",
+  "parafuso_conexao_cefalomedular",
+  "parafuso_conexao_tibial",
+  "parafuso_fio_canulado",
+  "parafuso_fio_ranhurado",
+  "porca_10"
+ ],
+ "medidas": [
+  {
+   "medida": "tipos",
+   "valor": "canulado, de conexão, arruela espaçadora",
+   "status": "confirmada",
+   "fonte": "https://www.orthopaedic-implants.com/external-fixators/external-fixation-system/ilizarov-3.php",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "porca",
+   "valor": "10 mm",
+   "status": "confirmada",
+   "fonte": "https://www.orthopaedic-implants.com/external-fixators/external-fixation-system/ilizarov-3.php",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos dos parafusos",
+   "valor": "16, 30 e 42 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "altura da cabeça e da porca",
+   "valor": "6 e 5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "tipo ranhurado",
+   "valor": "fio a 3,9 mm do eixo",
+   "status": "a_confirmar"
+  }
+ ]
+}
