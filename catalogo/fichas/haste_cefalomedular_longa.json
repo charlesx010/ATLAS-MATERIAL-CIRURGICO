@@ -1,0 +1,48 @@
+{
+ "id": "haste_cefalomedular_longa",
+ "lote": 12,
+ "nome_pt": "Haste cefalomedular longa 10 x 380, tipo PFNA",
+ "familia_catalogo": "haste_cefalomedular_longa",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "haste_cefalomedular_longa_10x380",
+  "lamina_cefalomedular_10p3x85",
+  "lamina_cefalomedular_10p3x90",
+  "lamina_cefalomedular_10p3x95"
+ ],
+ "medidas": [
+  {
+   "medida": "desenho proximal",
+   "valor": "igual ao da haste curta aprovada",
+   "status": "decisao_de_desenho",
+   "observacao": "17 mm, lâmina a 130 graus"
+  },
+  {
+   "medida": "comprimento",
+   "valor": "380 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "furos distais",
+   "valor": "transversal a 40 mm e oblongo de 22 a 27 mm da ponta",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "raio da curva anterior",
+   "valor": "1100 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "comprimentos da lâmina",
+   "valor": "85, 90 e 95 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "folga até a superfície do osso",
+   "valor": "medida no atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "o atlas não tem canal medular; a haste fica centrada no osso"
+  }
+ ]
+}

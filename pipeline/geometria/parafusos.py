@@ -130,6 +130,9 @@ TIPOS = {
     "canulado_7p3_r32": _C(d=7.3, nucleo=4.5, passo=2.75, cabeca=8.0, chave=4.0, alt=4.3, haste=4.8, canula=2.95, rosca_comp=32, material="aco", **CAN),
     "sem_cabeca_mini": _P(sem_cabeca, ponta_d=3.5, cauda_d=3.6, nucleo=2.2, passo=1.15, chave=2.0, canula=1.2),
     "sem_cabeca_padrao": _P(sem_cabeca, ponta_d=4.0, cauda_d=4.1, nucleo=2.6, passo=1.25, chave=2.0, canula=1.45),
+    "bloqueio_haste_4p0": _C(d=4.0, nucleo=3.4, passo=1.5, cabeca=6.4, chave=3.5, alt=3.0, tipo="estrela", material="titanio_ouro"),
+    "bloqueio_haste_3p5": _P(sem_cabeca, ponta_d=3.5, cauda_d=3.6, nucleo=2.5, passo=1.1, chave=1.9, canula=.02),
+    "reconstrucao_6p5": _C(d=6.5, nucleo=4.5, passo=2.75, cabeca=8.0, chave=4.5, alt=4.0, haste=6.0, canula=2.9, rosca_comp=26, material="titanio_verde", **CAN),
     "bloqueio_haste_5p0": _C(d=5.0, nucleo=4.3, passo=1.75, cabeca=7.6, chave=4.5, alt=3.4, tipo="estrela", material="titanio_verde"),
 }
 ARRUELAS = {

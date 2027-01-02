@@ -1,0 +1,59 @@
+{
+ "id": "haste_fibula",
+ "lote": 12,
+ "nome_pt": "Haste de fíbula 3,0 x 145",
+ "familia_catalogo": "haste_de_fibula",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "haste_fibula_3p0x145"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetros e comprimentos",
+   "valor": "2,6, 3,0 e 3,6 mm; 110, 145, 190 e 270 mm",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2024/04/Acumed-Surgical-Technique-EN-Fibula-Nail-2-FNA10-02-E.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "ponta motora",
+   "valor": "6,35 mm",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2024/04/Acumed-Surgical-Technique-EN-Fibula-Nail-2-FNA10-02-E.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos",
+   "valor": "dois anteroposteriores e dois laterais, estes 8 graus para cima",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2024/04/Acumed-Surgical-Technique-EN-Fibula-Nail-2-FNA10-02-E.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "curva",
+   "valor": "5 graus",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2024/04/Acumed-Surgical-Technique-EN-Fibula-Nail-2-FNA10-02-E.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "3,5 mm, 12 a 65 mm, sem cabeça",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2024/04/Acumed-Surgical-Technique-EN-Fibula-Nail-2-FNA10-02-E.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "distância dos furos",
+   "valor": "12, 20, 34 e 44 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "folga até a superfície do osso",
+   "valor": "medida no atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "o atlas não tem canal medular; a haste fica centrada no osso"
+  }
+ ]
+}

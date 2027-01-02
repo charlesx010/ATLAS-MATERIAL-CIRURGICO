@@ -1,0 +1,64 @@
+{
+ "id": "haste_tibial",
+ "lote": 12,
+ "nome_pt": "Haste tibial 10 x 315",
+ "familia_catalogo": "haste_tibial",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "haste_tibial_10x315"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro e comprimento na fonte",
+   "valor": "8 a 15 mm; 240 a 420 mm, de 15 em 15",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2alphatibia/resources/t2-alpha-tibia-operative-technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos proximais",
+   "valor": "12, 19, oblongo de 27 a 34 e 46 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2alphatibia/resources/t2-alpha-tibia-operative-technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos distais, da ponta",
+   "valor": "5, 13 e 21 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2alphatibia/resources/t2-alpha-tibia-operative-technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "curva proximal",
+   "valor": "10 graus a 50 mm do topo",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2alphatibia/resources/t2-alpha-tibia-operative-technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "curva distal",
+   "valor": "4 graus a 64 mm da ponta",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2alphatibia/resources/t2-alpha-tibia-operative-technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "diâmetro da ponta motora",
+   "valor": "11,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "direção dos furos oblíquos",
+   "valor": "45 graus",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "folga até a superfície do osso",
+   "valor": "medida no atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "o atlas não tem canal medular; a haste fica centrada no osso"
+  }
+ ]
+}

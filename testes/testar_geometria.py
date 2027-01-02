@@ -91,6 +91,19 @@ for p_, d_ in _pv.D.items():
         if "sinfise" in p_: alvo_[len(D_) // 2] = 18
         ok(np.abs(D_ - alvo_).max() < .2, f"{p_}: distância entre furos {D_.round(1)}")
 ok(enc["_montagens"]["parafuso_iliossacral"][0]["margem_lateral_mm"] >= 2, "parafuso iliossacral perto da cortical")
+import hastes as _ha                                                   # lote 12: hastes dentro do osso, parafusos no furo, sem colisão
+LIM12 = {"haste_fibula_3p0x145": 1.2, "haste_ulna_3p6x230": 1.2}
+H12 = [(k, v) for k, v in enc["_montagens"].items() if v[0]["peca"] in _ha.D]; ok(len(H12) == 12, f"montagens com haste: {len(H12)}")
+for p_ in _ha.D: ok(enc[p_][0]["folga_cortical_mm"] >= LIM12.get(p_, 2.4), f"{p_}: haste a {enc[p_][0]['folga_cortical_mm']} mm da superfície do osso"); ok(enc[p_][0]["osso_vizinho_mais_perto"][1] >= 1, f"{p_}: perto de outro osso {enc[p_][0]['osso_vizinho_mais_perto']}")
+for k_, v_ in H12:
+    h_ = _ha.D[v_[0]["peca"]]; Mh = np.array(v_[0]["matriz_mm"])
+    for i in v_[1:]:
+        ok(i["peca"] in ids["hi"], f"montagem usa peça inexistente {i['peca']}")
+        if i.get("local") != "bloqueio": continue
+        M = np.array(i["matriz_mm"]); cs_, d_, _ = _ha.furo(h_, h_["furos"][i["furo"]]); d_ = Mh[:3, :3] @ d_; a_ = [Mh[:3, :3] @ c + Mh[:3, 3] for c in cs_]; f_ = [float(np.linalg.norm(np.cross(a - M[:3, 3], d_))) for a in a_]
+        ok(float(d_ @ M[:3, 2]) > .9999 and min(f_) < (.05 if len(a_) == 1 else 6), f"{k_}: {i['peca']} fora do furo {f_}")
+        ok(i["osso_vizinho_mm"] >= .8, f"{k_}: {i['peca']} perto de outro osso"); ok(i["outro_parafuso_mm"] >= .7, f"{k_}: {i['peca']} toca outro parafuso ({i['outro_parafuso_mm']})"); ok(i["passa_da_cortical_mm"] <= 6 or k_ == "haste_na_fibula", f"{k_}: {i['peca']} passa {i['passa_da_cortical_mm']} mm da cortical")
+        if "reconstrucao" in i["peca"] or "lamina" in i["peca"]: ok(-12.5 <= i["passa_da_cortical_mm"] <= -6, f"{k_}: ponta de {i['peca']} na cabeça")
 DIAM = lambda p: float(re.search(r"_(\d+(?:p\d+)?)(?:_r\w*?)?x\d+$", p)[1].replace("p", "."))
 PONTA = {"placa_medial_na_escapula": 3.3}                              # a borda do atlas é mais fina que o menor parafuso (8 mm)
 for nome, (fm, mg) in L4.items():

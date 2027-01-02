@@ -1,0 +1,34 @@
+{
+ "id": "tampao_haste",
+ "lote": 12,
+ "nome_pt": "Tampões de haste: 0 e 10 mm, e umeral",
+ "familia_catalogo": "tampao_de_haste",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "tampao_haste_0",
+  "tampao_haste_10",
+  "tampao_haste_umeral_0"
+ ],
+ "medidas": [
+  {
+   "medida": "alturas na fonte",
+   "valor": "0, 5, 10, 15 e 20 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2-alphafemur-antegrade-gtpf/resources/OperativeTechnique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "diâmetro na fonte",
+   "valor": "11,5 mm na haste de tíbia",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2alphatibia/resources/t2-alpha-tibia-operative-technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "rosca",
+   "valor": "8 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

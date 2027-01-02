@@ -13,7 +13,8 @@ _AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _AQUI)
 from materiais_pbr import aplicar_microdetalhe
 RAIZ = os.path.abspath(os.path.join(_AQUI, "..", ".."))
-LATERALIZADAS = {"placa_borda_pelvica_12f", "placa_coluna_anterior_14f", "placa_suprapectinea_flexivel_12f", "placa_suprapectinea_16f", "placa_infrapectinea_14f", "placa_sacroiliaca_anterior_5f", "placa_pelvica_curva_r88_7f", "placa_pelvica_curva_r88_7f_sobre_mola",
+LATERALIZADAS = {"haste_femoral_trocanterica_10x380", "haste_femoral_piriforme_10x380", "haste_femoral_retrograda_10x340", "haste_femoral_retrograda_curta_10x200", "haste_cefalomedular_longa_10x380", "haste_tibial_10x315", "haste_umeral_curta_8x150", "haste_umeral_longa_8x255", "haste_fibula_3p0x145", "haste_ulna_3p6x230", "haste_artrodese_tornozelo_10x200",
+                 "placa_borda_pelvica_12f", "placa_coluna_anterior_14f", "placa_suprapectinea_flexivel_12f", "placa_suprapectinea_16f", "placa_infrapectinea_14f", "placa_sacroiliaca_anterior_5f", "placa_pelvica_curva_r88_7f", "placa_pelvica_curva_r88_7f_sobre_mola",
                  "placa_mola_2f", "placa_mola_3f", "placa_rebordo_posterior_estreita_2f", "placa_rebordo_posterior_larga_2f",
                  "placa_umero_proximal_3f", "placa_volar_radio_5x3", "placa_volar_radio_4x3", "placa_volar_radio_longa_4x8", "placa_dorsal_radio_L_3x4", "placa_dorsal_radio_reta_6f", "placa_dorsal_radio_T_3x3",
                  "placa_clavicula_superior_6f", "placa_clavicula_superior_7f", "placa_clavicula_superior_8f", "placa_clavicula_lateral_5f", "placa_clavicula_lateral_3f", "placa_gancho_clavicula_12", "placa_gancho_clavicula_15", "placa_gancho_clavicula_18",

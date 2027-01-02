@@ -6,9 +6,22 @@
  "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
+  "parafuso_bloqueio_haste_5p0x26",
   "parafuso_bloqueio_haste_5p0x30",
+  "parafuso_bloqueio_haste_5p0x34",
   "parafuso_bloqueio_haste_5p0x36",
-  "parafuso_bloqueio_haste_5p0x50"
+  "parafuso_bloqueio_haste_5p0x40",
+  "parafuso_bloqueio_haste_5p0x44",
+  "parafuso_bloqueio_haste_5p0x48",
+  "parafuso_bloqueio_haste_5p0x50",
+  "parafuso_bloqueio_haste_5p0x52",
+  "parafuso_bloqueio_haste_5p0x56",
+  "parafuso_bloqueio_haste_5p0x60",
+  "parafuso_bloqueio_haste_5p0x70",
+  "parafuso_bloqueio_haste_5p0x75",
+  "parafuso_bloqueio_haste_5p0x80",
+  "parafuso_bloqueio_haste_5p0x85",
+  "parafuso_bloqueio_haste_5p0x90"
  ],
  "medidas": [
   {

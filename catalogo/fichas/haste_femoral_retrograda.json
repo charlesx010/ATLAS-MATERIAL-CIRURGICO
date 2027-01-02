@@ -1,0 +1,67 @@
+{
+ "id": "haste_femoral_retrograda",
+ "lote": 12,
+ "nome_pt": "Hastes femorais retrógradas 10 x 340 e curta 10 x 200",
+ "familia_catalogo": "haste_femoral_retrograda",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "haste_femoral_retrograda_10x340",
+  "haste_femoral_retrograda_curta_10x200"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro e comprimento na fonte",
+   "valor": "9 a 14 mm; curta 170 e 200; longa 220 a 480",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2alpharetrogradefemur/resources/t2-alpha-femur-retrograde-operativetechnique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "ponta motora",
+   "valor": "11,5 mm nas hastes de 9 a 11",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2alpharetrogradefemur/resources/t2-alpha-femur-retrograde-operativetechnique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos distais",
+   "valor": "6, 14, 21, 32, oblongo de 45 a 55 e 70 mm; na curta, até 32",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2alpharetrogradefemur/resources/t2-alpha-femur-retrograde-operativetechnique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos proximais",
+   "valor": "oblongo de 10 a 15, 25, 35 e 45 mm; na curta, 10 e 30",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2alpharetrogradefemur/resources/t2-alpha-femur-retrograde-operativetechnique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "curva distal posterior",
+   "valor": "1 a 5 graus na longa e 4 na curta",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2alpharetrogradefemur/resources/t2-alpha-femur-retrograde-operativetechnique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "raio na fonte",
+   "valor": "700 a 1350 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2alpharetrogradefemur/resources/t2-alpha-femur-retrograde-operativetechnique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "direção dos furos oblíquos",
+   "valor": "30 graus para anterior",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "folga até a superfície do osso",
+   "valor": "medida no atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "o atlas não tem canal medular; a haste fica centrada no osso"
+  }
+ ]
+}

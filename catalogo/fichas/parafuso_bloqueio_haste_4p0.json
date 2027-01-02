@@ -1,0 +1,40 @@
+{
+ "id": "parafuso_bloqueio_haste_4p0",
+ "lote": 12,
+ "nome_pt": "Parafuso de bloqueio de haste 4,0",
+ "familia_catalogo": "haste_umeral",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_bloqueio_haste_4p0x24",
+  "parafuso_bloqueio_haste_4p0x28",
+  "parafuso_bloqueio_haste_4p0x36",
+  "parafuso_bloqueio_haste_4p0x40",
+  "parafuso_bloqueio_haste_4p0x44"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro e comprimentos",
+   "valor": "4 mm; 20 a 60, de 2,5 em 2,5",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2-alpha-humeral-nail/resources/T2-Alpha-Humerus-Operative-Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "comprimentos no modelo",
+   "valor": "números inteiros",
+   "status": "decisao_de_desenho",
+   "observacao": "usados nas montagens"
+  },
+  {
+   "medida": "núcleo",
+   "valor": "3,4 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "cabeça",
+   "valor": "6,4 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

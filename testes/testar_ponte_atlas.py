@@ -137,6 +137,13 @@ for lado in "RL":
             s = [dist(H, p) for p in X]; k = next(j for j, v in enumerate(s) if v < -.5); assert max(s[k:]) < 0, (m, lado, i["peca"], s); n_ += 1
         assert min(q) > .8, (m, lado, q); print(f"PASS {m} lado {lado}: placa a {d:.2f} mm do osso; {n_} parafusos dentro do osso do quadril; rosca a {min(q):.1f} mm do fêmur")
 
+# hastes: corpo dentro do osso certo, nos dois lados; só os primeiros milímetros, junto à entrada, podem sair
+for reg, lado, lista in [(r, l, x) for r, x in (("02_membro_inferior", (("haste_femoral_trocanterica_no_femur", "femur", 30), ("haste_femoral_em_modo_reconstrucao", "femur", 30), ("haste_femoral_piriforme_no_femur", "femur", 30), ("haste_cefalomedular_longa_no_femur", "femur", 30), ("haste_retrograda_no_femur", "femur", 15), ("haste_retrograda_curta_no_femur", "femur", 15), ("haste_na_tibia", "tibia", 45), ("haste_de_artrodese_no_tornozelo", "tibia", 75), ("haste_na_fibula", "fibula", 8))), ("01_membro_superior", (("haste_umeral_curta_no_umero", "humerus", 12), ("haste_umeral_longa_no_umero", "humerus", 12), ("haste_na_ulna", "ulna", 8)))) for l in "RL"]:
+    atlas.load_region(reg, side=lado, layers=["L1"], catalog_root=raiz)
+    for m, n, entra in lista:
+        o = next(x for x in bpy.data.objects if x.name == f"bone.{n}.{lado}"); ims = [x for x in mat.montar(m, side=lado) if x.type == "MESH"]; h = ims[0]; t = h.matrix_world.translation
+        P = [h.matrix_world @ v.co for v in list(h.data.vertices)[::23]]; P = [p for p in P if (p - t).length * 1000 > entra]; f = max(dist(o, p) for p in P); assert f < 0, (m, lado, f); print(f"PASS {m} lado {lado}: {len(P)} pontos da haste dentro do osso, o mais raso a {-f:.1f} mm")
+
 # função original do atlas apontando para a nossa biblioteca
 for pid in mat.listar():
     obs = atlas.load_implant(pid, cache_dir=R + "/modelos/hi")

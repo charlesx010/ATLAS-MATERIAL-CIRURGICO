@@ -1,0 +1,31 @@
+{
+ "id": "parafuso_reconstrucao_6p5",
+ "lote": 12,
+ "nome_pt": "Parafuso de reconstrução 6,5",
+ "familia_catalogo": "haste_femoral_anterograda",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_reconstrucao_6p5x100",
+  "parafuso_reconstrucao_6p5x90"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro e comprimentos",
+   "valor": "6,5 mm; 65 a 130, de 5 em 5",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2-alphafemur-antegrade-gtpf/resources/OperativeTechnique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "rosca",
+   "valor": "26 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "núcleo",
+   "valor": "4,5 mm",
+   "status": "a_confirmar"
+  }
+ ]
+}

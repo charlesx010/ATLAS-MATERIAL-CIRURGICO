@@ -1,0 +1,51 @@
+{
+ "id": "haste_ulna",
+ "lote": 12,
+ "nome_pt": "Haste de ulna 3,6 x 230",
+ "familia_catalogo": "haste_de_antebraco",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "haste_ulna_3p6x230"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetros e comprimentos",
+   "valor": "3,0, 3,6 e 4,0 mm; 120 a 270 mm",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2021/05/Acumed-Surgical-Technique-EN-Ulna-Nail-2-HNW10-11-B.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "ponta motora",
+   "valor": "6,35 mm",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2021/05/Acumed-Surgical-Technique-EN-Ulna-Nail-2-HNW10-11-B.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "3,5 mm sem cabeça, todos com rosca no furo",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2021/05/Acumed-Surgical-Technique-EN-Ulna-Nail-2-HNW10-11-B.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "posição dos furos",
+   "valor": "9, 17, 27, 35 e 43 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "curva",
+   "valor": "6 graus",
+   "status": "decisao_de_desenho",
+   "observacao": "escolhida para caber na ulna do atlas"
+  },
+  {
+   "medida": "folga até a superfície do osso",
+   "valor": "medida no atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "o atlas não tem canal medular; a haste fica centrada no osso"
+  }
+ ]
+}

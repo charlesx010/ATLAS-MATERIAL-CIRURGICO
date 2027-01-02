@@ -84,6 +84,21 @@ LOTE_04 = {
     "parede": (["hip_bone", "femur"], "placa_na_parede_posterior", (-0.6, 1, 0.1), 0.02),
     "mola3": (["hip_bone", "femur"], "placa_mola_na_parede_posterior", (-0.6, 1, 0.1), 0.02),
     "mola2": (["hip_bone", "femur"], "placa_mola_de_2_furos_na_parede_posterior", (-0.6, 1, 0.1), 0.02),
+    "h_troc": (["femur"], "haste_femoral_trocanterica_no_femur", (0.1, -1, 0.05), 0.01),
+    "h_recon": (["femur", "hip_bone"], "haste_femoral_em_modo_reconstrucao", (0.1, -1, 0.05), 0.01),
+    "h_piri": (["femur"], "haste_femoral_piriforme_no_femur", (0.1, -1, 0.05), 0.01),
+    "h_cefa": (["femur", "hip_bone"], "haste_cefalomedular_longa_no_femur", (0.1, -1, 0.05), 0.01),
+    "h_cefa_lat": (["femur"], "haste_cefalomedular_longa_no_femur", (-1, -0.1, 0.05), 0.01),
+    "h_retro": (["femur", "tibia", "patella"], "haste_retrograda_no_femur", (0.1, -1, 0.05), 0.01),
+    "h_retro_c": (["femur", "tibia"], "haste_retrograda_curta_no_femur", (0.1, -1, 0.05), 0.02),
+    "h_tib": (["tibia", "fibula"], "haste_na_tibia", (0.1, -1, 0.05), 0.01),
+    "h_tib_lat": (["tibia", "fibula"], "haste_na_tibia", (1, -0.1, 0.05), 0.01),
+    "h_torn": (PE, "haste_de_artrodese_no_tornozelo", (-1, -0.15, 0.05), 0.02),
+    "h_torn_ap": (PE, "haste_de_artrodese_no_tornozelo", (0.1, -1, 0.05), 0.02),
+    "h_ume_c": (["humerus", "scapula", "clavicle"], "haste_umeral_curta_no_umero", (-0.3, -1, 0.05), 0.02),
+    "h_ume": (["humerus"], "haste_umeral_longa_no_umero", (-0.3, -1, 0.05), 0.01),
+    "h_fib": (["fibula", "tibia", "talus"], "haste_na_fibula", (-0.35, -1, 0.05), 0.02),
+    "h_ulna": (["ulna", "radius", "humerus"], "haste_na_ulna", (0.5, -1, 0.05), 0.02),
     "sobre": (["hip_bone", "femur"], "placa_da_parede_posterior_sobre_mola", (-0.6, 1, 0.1), 0.02),
     "reb_e": (["hip_bone", "femur"], "placa_de_rebordo_posterior", (-0.6, 1, 0.1), 0.02),
     "reb_l": (["hip_bone", "femur"], "placa_larga_de_rebordo_posterior", (-0.6, 1, 0.1), 0.02),
@@ -96,7 +111,7 @@ LOTE_04 = {
 }
 
 
-def mat_osso(alfa=1.0):
+def mat_osso(alfa=1.0, borda=.85):
     m = bpy.data.materials.new("osso"); m.use_nodes = True; nt = m.node_tree; n = nt.nodes; b = n["Principled BSDF"]
     ns, rp, bp = n.new("ShaderNodeTexNoise"), n.new("ShaderNodeValToRGB"), n.new("ShaderNodeBump")
     ns.inputs["Scale"].default_value = 90; ns.inputs["Detail"].default_value = 8
@@ -108,7 +123,7 @@ def mat_osso(alfa=1.0):
     b.inputs["Roughness"].default_value = .5; b.inputs["Subsurface Weight"].default_value = .08; b.inputs["Subsurface Scale"].default_value = .004
     if alfa < 1:
         tr, mx, fr = n.new("ShaderNodeBsdfTransparent"), n.new("ShaderNodeMixShader"), n.new("ShaderNodeLayerWeight")
-        ma = n.new("ShaderNodeMapRange"); ma.inputs["To Min"].default_value, ma.inputs["To Max"].default_value = alfa, .85
+        ma = n.new("ShaderNodeMapRange"); ma.inputs["To Min"].default_value, ma.inputs["To Max"].default_value = alfa, borda
         fr.inputs["Blend"].default_value = .35; nt.links.new(fr.outputs["Facing"], ma.inputs["Value"])
         nt.links.new(ma.outputs[0], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(b.outputs[0], mx.inputs[2])
         nt.links.new(mx.outputs[0], n["Material Output"].inputs[0])
@@ -118,7 +133,7 @@ def mat_osso(alfa=1.0):
 def main():
     a = sys.argv[1:]; op = lambda k, d: type(d)(a[a.index(k) + 1]) if k in a else d
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    r = op("--res", 1200); estudio.preparar((int(r * .8), r), op("--am", 64)); bpy.context.scene.cycles.transparent_max_bounces = 16
+    r = op("--res", 1200); estudio.preparar((int(r * .8), r), op("--am", 64)); bpy.context.scene.cycles.transparent_max_bounces = 64
     bpy.ops.import_scene.gltf(filepath=a[0])
     if "--contexto" in a: bpy.ops.import_scene.gltf(filepath=op("--contexto", ""))
     q = a[1]; alvo = {"umero": ["humerus"], "femur": ["femur"], "patela": ["patella", "femur", "tibia"], "sindesmose": ["tibia", "fibula", "talus", "calcaneus"], "fibula": ["tibia", "fibula", "talus", "calcaneus"], "ponte": ["femur"], **{k: v[0] for k, v in LOTE_04.items()}}[q]
@@ -128,7 +143,7 @@ def main():
             if o.name in [f"bone.{x}.R" for x in alvo]: ossos.append(o)
             else: bpy.data.objects.remove(o)
     for o in ossos:
-        o.data.materials.clear(); o.data.materials.append(mat_osso(.16 if "--raiox" in a else 1.0)); o.data.shade_smooth()
+        o.data.materials.clear(); o.data.materials.append(mat_osso(.16 if "--raiox" in a else 1.0, .4 if q.startswith("h_") else .85)); o.data.shade_smooth()
         w = o.modifiers.new("w", "WELD"); w.merge_threshold = 1e-5
         s = o.modifiers.new("s", "SUBSURF"); s.render_levels = s.levels = 2; s.subdivision_type = "CATMULL_CLARK"
     if q == "protese": mat.cortar("protese_cabeca_radio_22")
@@ -137,6 +152,10 @@ def main():
     if q == "mao": ims += [o for m in DEMAIS for o in mat.montar(m)]
     if q == "artrodese": mat.posar("punho_em_extensao")
     if q in ("mtf", "mtf_rx"): mat.posar("halux_em_artrodese")
+    if q.startswith("h_"):                                                # haste dentro do osso: brilho próprio leve, para não sumir na sombra
+        for m in {m for o in ims for m in o.data.materials if m and m.use_nodes}:
+            b = m.node_tree.nodes.get("Principled BSDF")
+            if b: b.inputs["Emission Color"].default_value = tuple(min(1, .35 + .75 * c) for c in b.inputs["Base Color"].default_value[:3]) + (1,); b.inputs["Emission Strength"].default_value = .45
     bpy.context.view_layer.update()
     P = [o.matrix_world @ Vector(c) for o in ims for c in o.bound_box]
     if q == "umero": P += [Vector((.024, -.02, .024)), Vector((-.03, .02, -.11))]; d = (-.80, -.85, .18)

@@ -1,0 +1,60 @@
+{
+ "id": "haste_umeral",
+ "lote": 12,
+ "nome_pt": "Hastes umerais: curta 8 x 150 e longa 8 x 255",
+ "familia_catalogo": "haste_umeral",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "haste_umeral_curta_8x150",
+  "haste_umeral_longa_8x255"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro e comprimento na fonte",
+   "valor": "curta 8 x 150; longa 7 a 10 mm, 180 a 315",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2-alpha-humeral-nail/resources/T2-Alpha-Humerus-Operative-Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "ponta motora",
+   "valor": "10 mm nas hastes de 7 a 9",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2-alpha-humeral-nail/resources/T2-Alpha-Humerus-Operative-Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos proximais",
+   "valor": "9,5 e 15 mm com 5 graus; 20, 25,5 e 30 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2-alpha-humeral-nail/resources/T2-Alpha-Humerus-Operative-Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos da curta",
+   "valor": "81,5, oblongo de 91,5 a 97,5 e 107,5 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2-alpha-humeral-nail/resources/T2-Alpha-Humerus-Operative-Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos da longa",
+   "valor": "oblongo de 57 a 63 e 74 mm; da ponta, 8,5, 16,8, 25,1 e 37,4",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/t2-alpha-humeral-nail/resources/T2-Alpha-Humerus-Operative-Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "direção de cada furo proximal",
+   "valor": "ver modelo",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "folga até a superfície do osso",
+   "valor": "medida no atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "o atlas não tem canal medular; a haste fica centrada no osso"
+  }
+ ]
+}

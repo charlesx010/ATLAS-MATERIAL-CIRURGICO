@@ -1,0 +1,64 @@
+{
+ "id": "haste_artrodese_tornozelo",
+ "lote": 12,
+ "nome_pt": "Haste retrógrada de artrodese do tornozelo 10 x 200",
+ "familia_catalogo": "haste_retrograda_de_tornozelo",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "haste_artrodese_tornozelo_10x200"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetros e comprimentos",
+   "valor": "10,0 e 11,5 mm; 150 a 300 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/foot-and-ankle/products/valor-hindfoot-fusion-nail/resources/Valor-Nail-Operative-Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafusos",
+   "valor": "5,0 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/foot-and-ankle/products/valor-hindfoot-fusion-nail/resources/Valor-Nail-Operative-Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafuso do calcâneo",
+   "valor": "7 graus fora do eixo AP e 10 para proximal",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/foot-and-ankle/products/valor-hindfoot-fusion-nail/resources/Valor-Nail-Operative-Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "parafuso subtalar",
+   "valor": "57 graus para proximal, a 20 graus do calcâneo",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/foot-and-ankle/products/valor-hindfoot-fusion-nail/resources/Valor-Nail-Operative-Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "furos tibiais",
+   "valor": "oblongo, estático e um a mais na ponta a partir de 200 mm",
+   "status": "confirmada",
+   "fonte": "https://www.stryker.com/content/dam/stryker/foot-and-ankle/products/valor-hindfoot-fusion-nail/resources/Valor-Nail-Operative-Technique.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "distância dos furos",
+   "valor": "10, 20 a 26, 34, 100 a 107, 122 e 180 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "diâmetro da ponta motora",
+   "valor": "11,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "folga até a superfície do osso",
+   "valor": "medida no atlas",
+   "status": "decisao_de_desenho",
+   "observacao": "o atlas não tem canal medular; a haste fica centrada no osso"
+  }
+ ]
+}

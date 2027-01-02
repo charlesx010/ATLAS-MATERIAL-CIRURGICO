@@ -1,0 +1,37 @@
+{
+ "id": "parafuso_bloqueio_haste_3p5",
+ "lote": 12,
+ "nome_pt": "Parafuso sem cabeça 3,5 para haste fina",
+ "familia_catalogo": "haste_de_fibula",
+ "status": "em_aprovacao",
+ "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
+ "pecas": [
+  "parafuso_bloqueio_haste_3p5x12",
+  "parafuso_bloqueio_haste_3p5x14",
+  "parafuso_bloqueio_haste_3p5x16",
+  "parafuso_bloqueio_haste_3p5x24",
+  "parafuso_bloqueio_haste_3p5x26",
+  "parafuso_bloqueio_haste_3p5x34",
+  "parafuso_bloqueio_haste_3p5x40"
+ ],
+ "medidas": [
+  {
+   "medida": "diâmetro e comprimentos",
+   "valor": "3,5 mm; 12 a 65",
+   "status": "confirmada",
+   "fonte": "https://www.acumed.net/wp-content/uploads/2024/04/Acumed-Surgical-Technique-EN-Fibula-Nail-2-FNA10-02-E.pdf",
+   "leitura": "documento aberto e conferido"
+  },
+  {
+   "medida": "núcleo",
+   "valor": "2,5 mm",
+   "status": "a_confirmar"
+  },
+  {
+   "medida": "encaixe",
+   "valor": "sextavado",
+   "status": "decisao_de_desenho",
+   "observacao": "a fonte usa estrela"
+  }
+ ]
+}
