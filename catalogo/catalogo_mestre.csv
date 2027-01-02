@@ -110,13 +110,13 @@ montagem_de_joelho_em_ponte;Montagem de joelho em ponte;knee-spanning frame;trau
 montagem_de_tornozelo_em_delta;Montagem de tornozelo em delta;ankle delta frame;trauma;fixadores_externos;tornozelo;com pino de calcâneo;montagem;B;6;aprovado
 montagem_de_tibia_uniplanar;Montagem de tíbia uniplanar;uniplanar tibia frame;trauma;fixadores_externos;tíbia;4 pinos, 2 barras;montagem;B;6;aprovado
 montagem_pelvica_supra_acetabular;Montagem pélvica supra-acetabular;supra-acetabular pelvic frame;trauma;fixadores_externos;pelve;crista e supra-acetabular;montagem;B;6;aprovado
-grampo_pelvico_em_c;Grampo pélvico em C;pelvic C-clamp;trauma;fixadores_externos;pelve;urgência;aço;B;6;em_aprovacao
+grampo_pelvico_em_c;Grampo pélvico em C;pelvic C-clamp;trauma;fixadores_externos;pelve;urgência;aço;B;6;aprovado
 fixador_de_punho;Fixador de punho;wrist external fixator;trauma;fixadores_externos;punho;articulado e em ponte;alumínio, carbono;B;6;aprovado
 fixador_articulado_de_cotovelo;Fixador articulado de cotovelo;hinged elbow fixator;trauma;fixadores_externos;cotovelo;D/E;alumínio, carbono;C;6;planejado
-fixador_circular_tipo_ilizarov;Fixador circular tipo Ilizarov;Ilizarov circular fixator;trauma;fixadores_externos;tíbia, fêmur, pé;anéis 80-240 mm;aço, carbono;C;6;em_aprovacao
-hexapode;Hexápode;hexapod circular fixator;trauma;fixadores_externos;tíbia, fêmur;6 hastes telescópicas;alumínio, carbono;C;6;em_aprovacao
+fixador_circular_tipo_ilizarov;Fixador circular tipo Ilizarov;Ilizarov circular fixator;trauma;fixadores_externos;tíbia, fêmur, pé;anéis 80-240 mm;aço, carbono;C;6;aprovado
+hexapode;Hexápode;hexapod circular fixator;trauma;fixadores_externos;tíbia, fêmur;6 hastes telescópicas;alumínio, carbono;C;6;aprovado
 fixador_monolateral_de_alongamento;Fixador monolateral de alongamento;monolateral lengthening fixator;trauma;fixadores_externos;fêmur, tíbia;trilho;alumínio;C;6;planejado
-minifixador_de_mao;Minifixador de mão;mini external fixator;trauma;fixadores_externos;mão;falange, metacarpo;aço, titânio;B;6;em_aprovacao
+minifixador_de_mao;Minifixador de mão;mini external fixator;trauma;fixadores_externos;mão;falange, metacarpo;aço, titânio;B;6;aprovado
 cabo_de_bisturi_e_laminas;Cabo de bisturi e lâminas;scalpel handle and blades;instrumental;corte_e_dissecao;geral;"cabos 3, 4, 7; lâminas 10, 11, 15, 20";aço;A;6;aprovado
 tesoura_de_mayo;Tesoura de Mayo;Mayo scissors;instrumental;corte_e_dissecao;geral;reta e curva;aço;B;6;aprovado
 tesoura_de_metzenbaum;Tesoura de Metzenbaum;Metzenbaum scissors;instrumental;corte_e_dissecao;geral;14-23 cm;aço;B;6;aprovado

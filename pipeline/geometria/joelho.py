@@ -103,6 +103,7 @@ D = {**{f"placa_femur_distal_lateral_{n}f": _desviar(femur_lateral(n), 5, 12, 44
      "placa_tibia_proximal_lateral_3p5_6f": _desviar(tibia_lateral_35(6), -7), "placa_tibia_proximal_lateral_4p5_6f": _desviar(tibia_lateral_45(6), -7), "placa_tibia_proximal_medial_3p5_6f": _desviar(tibia_medial_35(6), 6),
      "placa_tibia_posteromedial_4f": tibia_posteromedial(4), "placa_tibia_proximal_posterior_4f": tibia_posterior(4),
      "placa_osteotomia_tibia_padrao": _desviar(osteotomia_tibia(115.0, 11.0), 6, 8, 40), "placa_osteotomia_tibia_pequena": _desviar(osteotomia_tibia(112.0, 9.6), 6, 8, 40),
+     "placa_osteotomia_tibia_cunha10": _desviar(osteotomia_tibia(115.0, 11.0), 6, 8, 40),                  # a mesma placa padrão, dobrada sobre a cunha aberta
      "placa_oito_12": oito(12.0), "placa_oito_16": oito(16.0)}
 INCL = {                                                                # furo: (graus x, graus y, comprimento), calculados por inclinar.py
     "placa_femur_distal_lateral_9f": {0: (-18, -12, 74), 1: (-18, -18, 66), 2: (-6, -18, 66), 3: (-6, -12, 66), 4: (-6, -12, 66), 5: (0, 0, 60)},
@@ -112,6 +113,7 @@ INCL = {                                                                # furo: 
     "placa_tibia_proximal_lateral_4p5_6f": {0: (-18, 0, 56), 1: (-24, 0, 70), 2: (-12, 6, 60), 3: (0, 0, 56)},
     "placa_tibia_proximal_medial_3p5_6f": {0: (-12, -6, 60), 1: (-18, -12, 64), 2: (-12, -12, 60), 3: (-6, -6, 56), 4: (0, -6, 50)},
     "placa_osteotomia_tibia_padrao": {0: (-12, -12, 60), 1: (-18, -6, 60), 2: (-12, -6, 52), 3: (0, -6, 56)},
+    "placa_osteotomia_tibia_cunha10": {0: (-12, 0, 58), 1: (-12, 0, 54), 2: (-18, -6, 56), 3: (-6, -6, 56)},
     "placa_osteotomia_tibia_pequena": {0: (-12, -12, 60), 1: (-12, -6, 60), 2: (-6, -6, 52), 3: (0, -6, 56)},
     "placa_tibia_posteromedial_4f": {0: (-12, 0, 56), 1: (-6, 18, 50), 2: (-6, 0, 50)},
     "placa_tibia_proximal_posterior_4f": {0: (0, 0, 40), 1: (0, 0, 40), 2: (-6, 0, 36)},

@@ -6,6 +6,7 @@
  "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
+  "placa_osteotomia_tibia_cunha10",
   "placa_osteotomia_tibia_padrao",
   "placa_osteotomia_tibia_pequena"
  ],

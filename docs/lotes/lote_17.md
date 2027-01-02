@@ -1,6 +1,6 @@
 # Lote 17: fixadores especiais (Fase 5)
 
-**Situação:** em aprovação. Folha de imagens: `previews/folha_lote_17.jpg`.
+**Situação:** aprovado em 02/01/2027, com os trajetos de fios e pinos mantidos. Folha de imagens: `previews/folha_lote_17.jpg`.
 
 - 55 peças, em 13 famílias: anéis e acessórios de Ilizarov, hexápode, grampo pélvico em C e minifixador de mão.
 - 6 cenas prontas no osso:

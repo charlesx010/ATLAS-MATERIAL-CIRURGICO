@@ -219,6 +219,9 @@ for l in "RL":
             if x > c["profundidade_mm"] - 6 and .3 < h < 2: mov = max(mov, dz)
             if x < 0 and abs(h) < 1: lat = max(lat, dz)
     assert par < 1e-3 and 7 < mov < 11 and lat < 2.5 and len(viz) == 2 and fe.matrix_world != f0, (l, par, mov, lat, len(viz)); print(f"PASS corte e cunha da tíbia lado {l}: abre {mov:.1f} mm na entrada com 10 graus; dobradiça se move {lat:.1f} mm; distal parada")
+    # a placa moldada na cunha aberta encosta nos dois fragmentos sem entrar
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); co = next(x for x in obs if x["parte"] == "cortical"); me = bpy.data.meshes.new_from_object(co.evaluated_get(dg), depsgraph=dg); ab = bpy.data.objects.new("aberta", me); ab.matrix_world = co.matrix_world; bpy.context.scene.collection.objects.link(ab); pl = mat.montar("osteotomia_da_tibia_com_cunha_aberta", side=l)[0]; bpy.context.view_layer.update()
+    L_ = [(r.dot(n) * 1000, dist(ab, p)) for p in (pl.matrix_world @ v.co for v in list(pl.data.vertices)[::5]) for r in (p - H,)]; cima, baixo = min(k for h, k in L_ if h > 12), min(k for h, k in L_ if h < -3); assert -.4 < cima < 1 and -.4 < baixo < 1, (l, cima, baixo); print(f"PASS placa na cunha aberta lado {l}: a {cima:.2f} mm do fragmento proximal e {baixo:.2f} do distal"); bpy.data.objects.remove(ab)
 
 # função original do atlas apontando para a nossa biblioteca
 for pid in mat.listar():

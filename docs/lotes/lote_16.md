@@ -22,7 +22,7 @@
 ## Corte na tíbia, só na cena
 - `mat.serrar("osteotomia_medial_da_tibia", ate=1.0)` abre o traço de 1,3 mm. `ate` de 0 a 1 acompanha o avanço da lâmina. Usa a tíbia com canal, com cortical e esponjoso na face cortada.
 - `mat.abrir_cunha("osteotomia_medial_da_tibia", 10)` gira a parte proximal, o fêmur e a patela em torno da dobradiça lateral. A parte distal fica parada. O osso ganha o shape key `cunha` (0 fechada, 1 aberta), pronto para animar.
-- A placa de osteotomia aprovada está moldada na tíbia fechada. Ela ainda não acompanha a cunha aberta.
+- `osteotomia_da_tibia_com_cunha_aberta`: placa padrão dobrada sobre a cunha de 10 graus, com oito parafusos. Cada um fica inteiro no seu fragmento. Gerar com `encaixar_cunha.py <pasta npz>`, depois de `encaixar_corte.py`.
 
 ## Limites
 - O corte existe só na tíbia. No fêmur, na crista ilíaca e no quinto raio o instrumental aparece na posição de trabalho, com o osso inteiro.

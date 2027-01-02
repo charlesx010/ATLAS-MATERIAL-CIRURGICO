@@ -3,7 +3,7 @@
  "lote": 17,
  "nome_pt": "Grampo pélvico em C e pregos de 190 e 210 mm",
  "familia_catalogo": "grampo_pelvico_em_c",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "grampo_pelvico_em_c",

@@ -162,6 +162,8 @@ LOTE_04 = {
     "sinf_rx": (["hip_bone", "contra"], "placa_na_sinfise", (0, -1, 0.1), 0.03),
     "supra_rx": (["hip_bone", "femur"], "placa_suprapectinea_no_acetabulo", (0.1, -1, 0.1), 0.03),
     "parede_rx": (["hip_bone", "femur"], "placa_na_parede_posterior", (1, 0.1, 0.05), 0.03),
+    "x_t5": (["femur", "tibia", "fibula", "patella"], "osteotomia_da_tibia_com_cunha_aberta", (1, -.75, .12), 0.02),
+    "x_t6": (["tibia", "fibula"], "osteotomia_da_tibia_com_cunha_aberta", (.15, -1, .12), 0.02),
     "z_il": (["tibia", "fibula"], "ilizarov_na_tibia", (.45, -1, .35), 0.0),
     "z_il_l": (["tibia", "fibula"], "ilizarov_na_tibia", (1, .1, .2), 0.0),
     "z_te": (["tibia", "fibula"], "ilizarov_tensionar_fio", (.55, -1, .6), 0.0),
@@ -220,10 +222,11 @@ def main():
     if q == "artrodese": mat.posar("punho_em_extensao")
     if q in ("mtf", "mtf_rx"): mat.posar("halux_em_artrodese")
     if q[:4] in POSICAO: mat.posar(POSICAO[q[:4]])
-    if q in ("x_t2", "x_t3", "x_t4"): mat.serrar("osteotomia_medial_da_tibia", ate=op("--ate", 1.0))
+    if q in ("x_t2", "x_t3", "x_t4", "x_t5", "x_t6"): mat.serrar("osteotomia_medial_da_tibia", ate=op("--ate", 1.0))
     if q == "x_t4":
         mat.abrir_cunha("osteotomia_medial_da_tibia", op("--cunha", 10.0))
         for o in ims: o.hide_render = True
+    if q in ("x_t5", "x_t6"): mat.abrir_cunha("osteotomia_medial_da_tibia", 10.0)
     if "--canal" in a:                                                    # osso com canal, aberto de frente para a câmera; --vazio sem implante, --fresa F só fresado até F
         M_ = LOTE_04[q][1]; n_ = LOTE_04[q][0][0]; T_ = json.load(open(f"{mat.RAIZ}/catalogo/encaixes.json"))["_trajetos"][M_]; novos = mat.osso_com_canal(n_); fr = op("--fresa", 1.0 if "--vazio" not in a else 0.0)
         for o in list(bpy.data.objects):
