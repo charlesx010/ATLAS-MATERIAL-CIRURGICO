@@ -3,7 +3,7 @@
  "lote": 18,
  "nome_pt": "Cabeça bipolar 42, 46, 48 e 52",
  "familia_catalogo": "cabeca_bipolar",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "cabeca_bipolar_42",

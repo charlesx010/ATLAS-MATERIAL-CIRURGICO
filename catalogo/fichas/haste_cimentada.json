@@ -3,7 +3,7 @@
  "lote": 18,
  "nome_pt": "Haste cimentada polida cônica: desvio 30, 37 e 44",
  "familia_catalogo": "haste_femoral_cimentada",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "haste_cimentada_polida_30",

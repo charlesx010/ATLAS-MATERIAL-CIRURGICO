@@ -3,7 +3,7 @@
  "lote": 18,
  "nome_pt": "Copa não cimentada 48, 50, 54 e 58 e multifuros 54 e 62",
  "familia_catalogo": "componente_acetabular_nao_cimentado",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "copa_multifuros_54",

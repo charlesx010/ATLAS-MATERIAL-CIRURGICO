@@ -192,20 +192,20 @@ guia_angulado_de_dhs;Guia angulado de DHS;DHS angle guide;instrumental;kits_de_h
 fresa_tripla_de_dhs;Fresa tripla de DHS;DHS triple reamer;instrumental;kits_de_haste_e_quadril;fêmur proximal;regulável;aço;B;6;aprovado
 impactor_de_lamina_helicoidal;Impactor de lâmina helicoidal;helical blade impactor;instrumental;kits_de_haste_e_quadril;fêmur proximal;com trava;aço;B;6;aprovado
 martelo_deslizante;Martelo deslizante;slide hammer;instrumental;kits_de_haste_e_quadril;geral;extração de haste;aço;B;6;aprovado
-haste_femoral_nao_cimentada;Haste femoral não cimentada;cementless femoral stem;artroplastia;quadril;quadril;cônica, metafisária, colo padrão e lateralizado;titânio poroso;C;7;em_aprovacao
-haste_femoral_cimentada;Haste femoral cimentada;cemented femoral stem;artroplastia;quadril;quadril;polida cônica, com colar;aço, cromo-cobalto;B;7;em_aprovacao
-haste_femoral_de_revisao;Haste femoral de revisão;revision femoral stem;artroplastia;quadril;quadril;modular estriada, longa;titânio;C;7;em_aprovacao
-cabeca_femoral;Cabeça femoral;femoral head;artroplastia;quadril;quadril;"22-40 mm; colo -4 a +12";cromo-cobalto, cerâmica;A;7;em_aprovacao
-componente_acetabular_nao_cimentado;Componente acetabular não cimentado;cementless acetabular cup;artroplastia;quadril;quadril;42-70 mm, hemisférico multifuros;titânio poroso;C;7;em_aprovacao
-inserto_acetabular;Inserto acetabular;acetabular liner;artroplastia;quadril;quadril;polietileno, cerâmica, com rebordo;polietileno, cerâmica;B;7;em_aprovacao
-acetabulo_cimentado;Acetábulo cimentado;cemented cup;artroplastia;quadril;quadril;40-60 mm;polietileno;B;7;em_aprovacao
-cabeca_bipolar;Cabeça bipolar;bipolar head;artroplastia;quadril;quadril;38-58 mm;cromo-cobalto, polietileno;B;7;em_aprovacao
-protese_unipolar;Prótese unipolar;unipolar hemiarthroplasty;artroplastia;quadril;quadril;Thompson, Moore;aço, cromo-cobalto;B;7;em_aprovacao
-dupla_mobilidade;Dupla mobilidade;dual mobility cup;artroplastia;quadril;quadril;44-64 mm;cromo-cobalto, polietileno;B;7;em_aprovacao
-anel_de_reforco_e_gaiola;Anel de reforço e gaiola;reinforcement ring and cage;artroplastia;quadril;quadril;Müller, Burch-Schneider;titânio;C;7;em_aprovacao
-cunha_acetabular_porosa;Cunha acetabular porosa;porous acetabular augment;artroplastia;quadril;quadril;10-20 mm;titânio poroso;B;7;em_aprovacao
-parafuso_acetabular;Parafuso acetabular;acetabular screw;artroplastia;quadril;quadril;6,5 mm, 15-60 mm;titânio;A;7;em_aprovacao
-restritor_de_cimento;Restritor de cimento;cement restrictor;artroplastia;quadril;quadril;8-20 mm;polietileno;A;7;em_aprovacao
+haste_femoral_nao_cimentada;Haste femoral não cimentada;cementless femoral stem;artroplastia;quadril;quadril;cônica, metafisária, colo padrão e lateralizado;titânio poroso;C;7;aprovado
+haste_femoral_cimentada;Haste femoral cimentada;cemented femoral stem;artroplastia;quadril;quadril;polida cônica, com colar;aço, cromo-cobalto;B;7;aprovado
+haste_femoral_de_revisao;Haste femoral de revisão;revision femoral stem;artroplastia;quadril;quadril;modular estriada, longa;titânio;C;7;aprovado
+cabeca_femoral;Cabeça femoral;femoral head;artroplastia;quadril;quadril;"22-40 mm; colo -4 a +12";cromo-cobalto, cerâmica;A;7;aprovado
+componente_acetabular_nao_cimentado;Componente acetabular não cimentado;cementless acetabular cup;artroplastia;quadril;quadril;42-70 mm, hemisférico multifuros;titânio poroso;C;7;aprovado
+inserto_acetabular;Inserto acetabular;acetabular liner;artroplastia;quadril;quadril;polietileno, cerâmica, com rebordo;polietileno, cerâmica;B;7;aprovado
+acetabulo_cimentado;Acetábulo cimentado;cemented cup;artroplastia;quadril;quadril;40-60 mm;polietileno;B;7;aprovado
+cabeca_bipolar;Cabeça bipolar;bipolar head;artroplastia;quadril;quadril;38-58 mm;cromo-cobalto, polietileno;B;7;aprovado
+protese_unipolar;Prótese unipolar;unipolar hemiarthroplasty;artroplastia;quadril;quadril;Thompson, Moore;aço, cromo-cobalto;B;7;aprovado
+dupla_mobilidade;Dupla mobilidade;dual mobility cup;artroplastia;quadril;quadril;44-64 mm;cromo-cobalto, polietileno;B;7;aprovado
+anel_de_reforco_e_gaiola;Anel de reforço e gaiola;reinforcement ring and cage;artroplastia;quadril;quadril;Müller, Burch-Schneider;titânio;C;7;aprovado
+cunha_acetabular_porosa;Cunha acetabular porosa;porous acetabular augment;artroplastia;quadril;quadril;10-20 mm;titânio poroso;B;7;aprovado
+parafuso_acetabular;Parafuso acetabular;acetabular screw;artroplastia;quadril;quadril;6,5 mm, 15-60 mm;titânio;A;7;aprovado
+restritor_de_cimento;Restritor de cimento;cement restrictor;artroplastia;quadril;quadril;8-20 mm;polietileno;A;7;aprovado
 componente_femoral_de_atj;Componente femoral de ATJ;TKA femoral component;artroplastia;joelho;joelho;"CR, PS; tamanhos 1-10, D/E";cromo-cobalto;C;7;planejado
 bandeja_tibial;Bandeja tibial;tibial baseplate;artroplastia;joelho;joelho;fixa, rotatória;titânio, cromo-cobalto;B;7;planejado
 inserto_tibial;Inserto tibial;tibial insert;artroplastia;joelho;joelho;CR, PS, ultracongruente, 9-20 mm;polietileno;C;7;planejado
@@ -226,12 +226,12 @@ protese_de_silicone_mcf;Prótese de silicone MCF;silicone MCP implant;artroplast
 endoprotese_tumoral_modular;Endoprótese tumoral modular;modular tumour endoprosthesis;artroplastia;ombro_cotovelo_outros;fêmur, tíbia, úmero;segmentos;titânio, cromo-cobalto;C;7;planejado
 espacador_de_cimento_com_antibiotico;Espaçador de cimento com antibiótico;antibiotic cement spacer;artroplastia;ombro_cotovelo_outros;quadril, joelho, ombro;estático, articulado;cimento;B;7;planejado
 esferas_de_cimento;Esferas de cimento;cement beads;artroplastia;ombro_cotovelo_outros;geral;7 mm em fio;cimento, aço;A;7;planejado
-fresa_acetabular;Fresa acetabular;acetabular reamer;artroplastia;instrumental_de_artroplastia;quadril;36-70 mm;aço;C;7;em_aprovacao
-raspa_femoral;Raspa femoral;femoral broach;artroplastia;instrumental_de_artroplastia;quadril;tamanhos 0-12;aço;C;7;em_aprovacao
-impactor_de_acetabulo;Impactor de acetábulo;cup impactor;artroplastia;instrumental_de_artroplastia;quadril;reto, curvo;aço, polímero;B;7;em_aprovacao
-extrator_de_cabeca_femoral;Extrator de cabeça femoral;corkscrew head extractor;artroplastia;instrumental_de_artroplastia;quadril;com cabo em T;aço;B;7;em_aprovacao
-misturador_e_pistola_de_cimento;Misturador e pistola de cimento;cement mixer and gun;artroplastia;instrumental_de_artroplastia;geral;a vácuo;polímero, aço;C;7;em_aprovacao
-provas_de_componentes;Provas de componentes;trial components;artroplastia;instrumental_de_artroplastia;geral;coloridas por tamanho;polímero;B;7;em_aprovacao
+fresa_acetabular;Fresa acetabular;acetabular reamer;artroplastia;instrumental_de_artroplastia;quadril;36-70 mm;aço;C;7;aprovado
+raspa_femoral;Raspa femoral;femoral broach;artroplastia;instrumental_de_artroplastia;quadril;tamanhos 0-12;aço;C;7;aprovado
+impactor_de_acetabulo;Impactor de acetábulo;cup impactor;artroplastia;instrumental_de_artroplastia;quadril;reto, curvo;aço, polímero;B;7;aprovado
+extrator_de_cabeca_femoral;Extrator de cabeça femoral;corkscrew head extractor;artroplastia;instrumental_de_artroplastia;quadril;com cabo em T;aço;B;7;aprovado
+misturador_e_pistola_de_cimento;Misturador e pistola de cimento;cement mixer and gun;artroplastia;instrumental_de_artroplastia;geral;a vácuo;polímero, aço;C;7;aprovado
+provas_de_componentes;Provas de componentes;trial components;artroplastia;instrumental_de_artroplastia;geral;coloridas por tamanho;polímero;B;7;aprovado
 parafuso_pedicular_poliaxial;Parafuso pedicular poliaxial;polyaxial pedicle screw;coluna;implantes_de_coluna;toracolombar;4,5-8,5 mm x 25-60 mm;titânio;C;8;planejado
 parafuso_pedicular_monoaxial;Parafuso pedicular monoaxial;monoaxial pedicle screw;coluna;implantes_de_coluna;toracolombar;4,5-7,5 mm;titânio;B;8;planejado
 parafuso_de_reducao_abas_longas;Parafuso de redução (abas longas);reduction screw;coluna;implantes_de_coluna;lombar;5,5-7,5 mm;titânio;C;8;planejado

@@ -111,7 +111,14 @@ def main():
     def suav(G, s): G = np.where(np.isfinite(G), G, np.nanmedian(G)); return gaussian_filter1d(gaussian_filter1d(maximum_filter(G, 3, mode="nearest"), s, axis=0, mode="nearest"), s, axis=1, mode="nearest")
     zs, ys = np.linspace(7, 52, 10), np.linspace(-15, 15, 7); lg = np.sqrt(1 - np.clip((zs - 34) / 20, 0, 1) ** 2); X = suav(np.array([[90 - loc([90.0, y * k, z], [-1, 0, 0]) for y in ys] for z, k in zip(zs, lg)]), 1.2) + .35; borda = np.array([[[24.3 * np.cos(a := np.arcsin(y / 26)), 24.3 * np.sin(a), zz] for y in ys] for zz in (-1.2, 1.8)]); borda[1, :, 0] += 1.5
     G1 = np.concatenate([borda, np.stack([X, lg[:, None] * ys[None], np.tile(zs[:, None], (1, 7))], -1)]); g0 = np.radians(float(np.degrees(np.arctan2(*(H.vertices[Hb.vertices[:, 2] < -45].mean(0)[[1, 0]]))))); u_, w_ = np.array([np.cos(g0), np.sin(g0), 0]), np.array([-np.sin(g0), np.cos(g0), 0])
-    rs, ws = np.linspace(30, 56, 7), np.linspace(-9, 9, 5); Z = suav(-np.array([[loc(u_ * r + w_ * w + [0, 0, -60], [0, 0, 1]) - 60 for w in ws] for r in rs]), 1.0); Z = -Z - .35; b2 = np.array([[u_ * np.sqrt(24.3 ** 2 - w * w) + w_ * w + [0, 0, -1.2] for w in ws]]); G2 = np.concatenate([b2, np.array([[u_ * r + w_ * w + [0, 0, Z[i, j]] for j, w in enumerate(ws)] for i, r in enumerate(rs)])])
+    # aba do ísquio: lâmina que entra no osso, no meio da espessura, sem parafuso
+    def meio(a, r, w):
+        o = np.array([np.cos(a), np.sin(a), 0]) * r + np.array([-np.sin(a), np.cos(a), 0]) * w + [0, 0, -80.0]; s = np.sort((H.ray.intersects_location([o], [[0, 0, 1.0]])[0] - o)[:, 2]) - 80; return (s[0], s[1]) if len(s) > 1 else (0.0, 0.0)
+    rs, ws = np.linspace(34, 54, 6), np.linspace(-7, 7, 5); mi = {(x, r, w): meio(g0 + np.radians(x), r, w) for x in range(0, 60, 4) for r in rs for w in (-7, 0, 7)}
+    def margem(x, a, b): return min(min(z - l, h - z - 2.4) for r in rs for z in [a + (b - a) * (r - 22) / 32] for w in (-7, 0, 7) for l, h in [mi[x, r, w]])
+    gx, za, zb = max(((x, a, b) for x in range(0, 60, 4) for a in range(1, 15) for b in range(-6, 16)), key=lambda k: margem(*k)); gi = g0 + np.radians(gx); u_, w_ = np.array([np.cos(gi), np.sin(gi), 0]), np.array([-np.sin(gi), np.cos(gi), 0])   # lâmina reta, do lado da calota até o meio do osso
+    ra = np.sqrt(24.3 ** 2 - za ** 2); rr = np.linspace(ra, 54, 11); lp = np.sqrt(1 - np.clip((rr - 45) / 12, 0, 1) ** 2); G2 = np.array([[u_ * (r - (ra - np.sqrt(ra ** 2 - w * w) if i == 0 else 0)) + w_ * w * k + [0, 0, za + (zb - za) * (r - 22) / 32] for w in ws] for i, (r, k) in enumerate(zip(rr, lp))])
+    print("  aba do ísquio: ângulo", gx, "altura", za, zb, "folga mínima até a superfície do osso", round(float(margem(gx, za, zb)), 1))
     def livrar(G, d):
         """Empurra cada ponto da aba (e o meio de cada malha) até ficar 0,3 mm fora do osso."""
         G = G.copy()
@@ -120,12 +127,11 @@ def main():
             if max(f.max(), fm.max()) < .05: break
             f[:-1, :-1] = np.maximum(f[:-1, :-1], fm); f[1:, 1:] = np.maximum(f[1:, 1:], fm); f[1:, :-1] = np.maximum(f[1:, :-1], fm); f[:-1, 1:] = np.maximum(f[:-1, 1:], fm); G[2:] += f[..., None] * np.asarray(d)
         print("  aba da gaiola: sobra dentro do osso", round(float(max(f.max(), fm.max())), 2)); return G
-    G1, G2 = livrar(G1, [1.0, 0, 0]), livrar(G2, [0, 0, -1.0])
+    G1 = livrar(G1, [1.0, 0, 0])
     def normal(G, i, j): return un(np.cross(G[i + 1, j] - G[i - 1, j], G[i, j + 1] - G[i, j - 1]))
     f1 = []
     for i, j in ((4, 1), (4, 5), (7, 1), (7, 3), (7, 5), (10, 3)): n = normal(G1, i, j); n = n if n[0] > 0 else -n; f1.append((G1[i, j], n))
     f2 = []
-    for i, j in ((3, 2), (6, 2)): n = normal(G2, i, j); n = n if n[2] < 0 else -n; f2.append((G2[i, j], n))
     md["gaiola_antiprotrusao_50"] = dict(r=25.0, abas=[dict(grade=G.round(3).tolist(), fora=s, furos=[[p.round(3).tolist(), n.round(4).tolist()] for p, n in f]) for G, f, s in ((G1, f1, [1, 0, 0]), (G2, f2, [0, 0, -1]))]); json.dump(md, open(qa.MOLDES, "w", encoding="utf-8"), indent=1)
     def em_furo(p, n, alt): n = Rc @ un(n); a = un(np.cross([.3, .5, .8], n)); return M4(np.c_[np.cross(a, n), a, n], por(MC, [p])[0] + n * alt)
     pg = [parafuso(em_furo(p, n, 3.4)) for p, n in f1 + f2]; print("  parafusos da gaiola", [(x and (x["peca"], x["saida_mm"])) for x in pg])
@@ -141,7 +147,7 @@ def main():
     gravar("quadril_artro_dupla_mobilidade", [copa("copa_dupla_mobilidade_53"), copa("inserto_movel_53x28"), cabeca(co, "cabeca_metalica_28"), item(co, MH[co])], co, 26.5)
     gravar("quadril_artro_revisao", [copa("copa_multifuros_54"), *melhores(54, qa.FUROS["multi"], 4), copa("inserto_polietileno_54x36"), cabeca(rv, "cabeca_metalica_36"), item(rv, MH[rv])], rv, 27)
     gravar("quadril_artro_anel_de_reforco", [item("anel_de_reforco_54", MA), *sem_cruzar(pa), copa("acetabulo_cimentado_44x28"), copa("manto_cimento_acetabulo_44x50")], None, 27)
-    gravar("quadril_artro_gaiola", [copa("gaiola_antiprotrusao_50"), *sem_cruzar(pg), copa("acetabulo_cimentado_40x28"), copa("manto_cimento_acetabulo_40x45")], None, 25)
+    gravar("quadril_artro_gaiola", [copa("gaiola_antiprotrusao_50"), *sem_cruzar(pg), copa("acetabulo_cimentado_40x28"), copa("manto_cimento_acetabulo_40x45")], None, 25, [copa("gaiola_antiprotrusao_50")])
     cu = item("cunha_acetabular_54x15", MC); gravar("quadril_artro_cunha", [copa("copa_multifuros_54"), cu, *melhores(54, [f for f in qa.FUROS["multi"] if f != (74, 0)], 2, ("cunha_acetabular_54x15", MC)), copa("inserto_polietileno_54x36")], None, 27, [cu])
     # ------------------------------------------------------------ passos
     Mn = MH[nc]; pino = mover(Mn, [-qa.NC[11][0] + 2, 0, -qa.VERT + 7]); nk = (Mn @ qa.no_colo(133.0))[:3, 2]; a = un(np.cross([0, 1.0, 0], -nk)); rp = [copa("copa_nao_cimentada_54"), *par, copa("inserto_polietileno_54x36")]

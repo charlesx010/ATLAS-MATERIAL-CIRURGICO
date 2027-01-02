@@ -3,7 +3,7 @@
  "lote": 18,
  "nome_pt": "Impactor de acetábulo e impactor de cabeça",
  "familia_catalogo": "impactor_de_acetabulo",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "impactor_de_acetabulo_54",

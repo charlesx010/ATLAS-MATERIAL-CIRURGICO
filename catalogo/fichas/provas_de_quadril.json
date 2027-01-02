@@ -3,7 +3,7 @@
  "lote": 18,
  "nome_pt": "Provas: cabeças 28, 32 e 36, insertos 54x32 e 54x36, colos 11 e 14",
  "familia_catalogo": "provas_de_componentes",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "prova_cabeca_28",

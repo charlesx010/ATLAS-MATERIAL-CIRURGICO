@@ -29,6 +29,7 @@ Biblioteca 3D genérica de implantes e instrumentais, compatível com o `open-or
 - Lote 15 aprovado em 02/01/2027. Quadril com 15 graus de adução e 15 de flexão; joelho com 100 de flexão. Placa reta moldada na ulna. Lote 16: afastadores e corte.
 - Lote 16 aprovado em 02/01/2027. Úmero afastado 21 mm para o Fukuda, só na cena. Criar o corte no osso só na cena, com abertura da cunha medial da tíbia. Lote 17: fixadores especiais (Ilizarov, hexápode, grampo em C, minifixador).
 - Lote 17 aprovado em 02/01/2027. Trajetos de fios e pinos mantidos. Criar a placa de osteotomia que acompanha a cunha de 10 graus. Lote 18: artroplastia de quadril.
+- Lote 18 aprovado em 02/01/2027. Copa com 45 graus de inclinação e 20 de anteversão. Gaiola com a aba do ísquio encaixada no osso, sem parafuso. Lote 19: artroplastia de joelho.
 - Referências: fontes públicas, inclusive sites de fabricantes e lojas.
 
 ## Regras

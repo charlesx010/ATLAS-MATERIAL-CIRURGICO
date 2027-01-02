@@ -3,7 +3,7 @@
  "lote": 18,
  "nome_pt": "Próteses de Thompson e de Moore 44 e 48",
  "familia_catalogo": "protese_unipolar",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "protese_moore_44",

@@ -178,6 +178,7 @@ LOTE_04 = {
     "a_rvs": (['femur'], "quadril_artro_revisao", (-0.2, -1, 0.05), 0.01),
     "a_an": (['hip_bone', 'contra', 'sacrum'], "quadril_artro_anel_de_reforco", (-1, -0.55, -0.1), 0.02),
     "a_ga": (['hip_bone', 'contra', 'sacrum'], "quadril_artro_gaiola", (-1, -0.35, 0.0), 0.02),
+    "a_gt": (["hip_bone", "contra", "sacrum"], "quadril_artro_gaiola", (-0.75, 1, -0.25), 0.02),
     "a_cu": (['hip_bone', 'contra', 'sacrum'], "quadril_artro_cunha", (-1, -0.55, -0.1), 0.02),
     "a_cp": (['hip_bone', 'contra', 'sacrum'], "quadril_artro_passo_4_inserto", (-1, -0.6, -0.35), 0.02),
     "a_p1": (['femur', 'hip_bone', 'contra', 'sacrum'], "quadril_artro_passo_1_retirar_a_cabeca", (-0.5, -1, 0.1), 0.01),
@@ -256,7 +257,7 @@ def main():
         elif "femur" in alvo: mat.preparar_quadril(M_)
         else:
             b_ = mat.fresar_acetabulo(M_)
-            if "cunha" in M_: mat.abrir_cavidade(M_, "R", b_)
+            if "cunha" in M_ or "gaiola" in M_: mat.abrir_cavidade(M_, "R", b_)
         if "femur" in alvo and q[-1] == "s" or q == "a_p8":
             c_ = json.load(open(f"{mat.RAIZ}/catalogo/encaixes.json"))["_artroplastia"][M_]["corte"]["matriz_mm"]; M0 = mat._matriz(c_); E_ = [list((M0 @ Vector((-.034, 0, z))) * 1000) for z in (.08, -.03, -.19, -.30)]; mat.abrir([o for o in bpy.data.objects if o.name.startswith("bone.femur.R.")], E_, (0, -1, 0))
             for o in ims:

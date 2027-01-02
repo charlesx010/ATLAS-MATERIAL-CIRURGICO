@@ -1,6 +1,6 @@
 # Lote 18: artroplastia de quadril (Fase 7)
 
-**Situação:** aguardando aprovação. Folha de imagens: `previews/folha_lote_18.jpg`.
+**Situação:** aprovado em 02/01/2027, com a copa em 45 e 20 graus. Aba da gaiola refeita a pedido, encaixada no ísquio. Folha de imagens: `previews/folha_lote_18.jpg`.
 
 - 89 peças, em 20 famílias: hastes, copas, insertos, cabeças, bipolar, Thompson e Moore, dupla mobilidade, anel, gaiola, cunha, parafusos, cimento e instrumental.
 - 11 montagens no osso (`quadril_artro_...`): `nao_cimentada`, `com_colar`, `cimentada`, `bipolar`, `thompson`, `moore`, `dupla_mobilidade`, `revisao`, `anel_de_reforco`, `gaiola` e `cunha`.
@@ -36,7 +36,7 @@ O osso do atlas não muda. Os cortes existem só na cena.
 - O canal do fêmur do atlas é estreito. As hastes não cimentadas 14 e 17 entram na cortical e ficam só como peças avulsas.
 - Nas hastes de revisão, a cortical é fresada onde a haste toca. A haste de Moore foi encurtada para caber no canal.
 - O cimento da haste fica mais fino que 2 mm em parte do canal. Perto da ponta, a haste quase encosta na cortical de um lado.
-- A gaiola tem seis parafusos no ílio. Os dois furos do ísquio ficam vazios: na direção do furo, um tem só 6 mm de osso e o outro passa fora do osso.
+- A gaiola tem seis parafusos no ílio. A aba do ísquio é uma lâmina sem parafuso, encaixada numa fenda do osso, a 2,6 mm da superfície no ponto mais próximo.
 - A cunha foi posta em osso íntegro, sem defeito, e parte dela fica fora do osso.
 - O parafuso foi conferido só contra osso. O atlas não tem vaso nem nervo nesta cena.
 - Estão `a_confirmar`, entre outras: cone 12/14, ângulo e comprimento da haste cimentada, diâmetros do acetábulo cimentado e da bipolar, anel e gaiola, e instrumental.

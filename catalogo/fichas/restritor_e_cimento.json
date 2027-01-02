@@ -3,7 +3,7 @@
  "lote": 18,
  "nome_pt": "Restritor de cimento 12, 14 e 16 e camadas de cimento para a cena",
  "familia_catalogo": "restritor_de_cimento",
- "status": "em_aprovacao",
+ "status": "aprovado",
  "aviso": "Modelo didático genérico. Não usar para fabricação, planejamento ou implante.",
  "pecas": [
   "manto_cimento_acetabulo_40x45",
