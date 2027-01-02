@@ -178,7 +178,7 @@ def iniciador(q):
     return {"iniciador": (m - Manifold.cylinder(200, 1.75, 1.75, 24).translate([0, 0, -1]), "aco_escovado"), "punho": (max(g.decompose(), key=lambda k: k.volume()), "silicone_preto")}
 
 
-def haste_reducao(q, d=8.5, comp=400.0):
+def haste_reducao(q, d=8.5, comp=380.0):
     """Haste de redução: ponta curva que conduz o fio guia pelo foco da fratura."""
     a = np.radians(12); P = np.array([[0, 0, 0], [0, 0, 6]], float); R = 90.0; t = np.linspace(0, a, 12); X = np.c_[R * (np.cos(a - t) - math.cos(a)) * -1, np.zeros(12), R * (math.sin(a) - np.sin(a - t))]; X = np.vstack([X, X[-1] + np.outer(np.linspace(6, comp - X[-1, 2], 50 if fino(q) else 12), [0, 0, 1])]); X[:, 0] -= X[-1, 0]
     m = varrer(q, X, d / 2, d / 2, 2.0, (0, 1, 0), 2.6); c, g, _ = cabo_T(q, comp - 20, 78, 6.0, furo=0); return {"haste": (m + c, "aco_escovado"), "punho": (g, "silicone_preto")}
